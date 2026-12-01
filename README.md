@@ -6,7 +6,9 @@ Contextual Bandit Problem* (Allesiardo, Féraud & Bouneffouf, ICONIP 2014), into
 **Neural Bandit++**.
 
 ## How to submit
-1. Copy `students/_template/` to `students/<your UNI>/`.
-2. Add your code, a `requirements.txt`, and your filled-in `README.md`.
-3. Work on a branch named `student/<your UNI>` and open a pull request.
-4. Only edit files inside your own folder.
+1. Fork this repository (Fork button, top right).
+2. In your fork, copy `students/_template/` to `students/<your UNI>/`
+   (for groups, use all members' UNIs, e.g. `ab1234_cd5678`).
+3. Add your code, a `requirements.txt`, your filled-in `README.md`, and your paper PDF.
+4. Commit and push to your fork, then open a pull request to this repository.
+5. Edit only files inside your own folder.
