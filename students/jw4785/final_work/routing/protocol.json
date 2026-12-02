@@ -1,0 +1,15 @@
+{
+  "dataset": "Stage 1 format-filtered, four-model RouterBench GSM8K cache",
+  "training_seeds": [0, 1, 2, 3, 4],
+  "lambdas": [0.0, 0.1, 0.25, 1.0],
+  "primary_lambda": 0.25,
+  "primary_contrast": "Cost-aware NB1 minus uniform-exploration NB1, frozen greedy test utility, at primary_lambda.",
+  "training": "One pass, Stage 2 seed-matched permutations; no update on validation or test.",
+  "parameters": "Use the existing Stage 2 mean-validation-selected configuration at each training lambda for NB1 and LinUCB. The cost-aware policy shares the NB1 configuration. The primary 2x2 factorial uses the single NB1 configuration selected at primary_lambda in all four cells, with reward training lambda 0 or 0.25 and exploration uniform or cost-aware. All factorial cells are evaluated at 0.25.",
+  "cost_exploration": {"beta": 4.0, "uniform_fraction": 0.25, "prior_mean_clipped_cost": 0.5, "prior_count": 1},
+  "cost_scale": "Use Stage 1's frozen max training cost; clip observed cost/cap to 1 for reward and exploration.",
+  "mixtures": "Include all four fixed arms, uniform random, V2/Instant mixtures with V2 weights .25/.5/.75, and best single arm by validation utility. At each lambda, use cost-aware NB1 mean validation cost as a budget to solve the maximum-validation-match fixed-mixture problem over all four arms. If the target is below every fixed arm's mean cost, retain the cheapest arm and flag infeasibility. Freeze these weights before scoring test.",
+  "diagnostic": "Linearly interpolate Instant/V2 test mean costs and match rates to the observed cost-aware NB1 test cost when inside the segment. This test-calibrated descriptive diagnostic is not a deployable or validation-selected comparator.",
+  "uncertainty": "2000 paired question bootstrap samples (seed 7901), percentile 95% intervals. Average predictions over the five trained seeds per question before resampling. Intervals condition on these trained policies and the retained subset. Only the primary utility contrast is prespecified as primary; others are descriptive.",
+  "examples": "For the primary cost-aware router (seed 0), first lexicographic held-out ID for each available case: selected cheaper arm matches while V2 misses; selected cheaper arm misses while V2 matches; both match with cheaper selected arm. Case search occurs after freeze and is illustrative."
+}

@@ -1,0 +1,675 @@
+{
+  "models": [
+    "mistralai/mistral-7b-chat",
+    "WizardLM/WizardLM-13B-V1.2",
+    "claude-instant-v1",
+    "claude-v2"
+  ],
+  "training_questions": 2417,
+  "validation_questions": 798,
+  "test_questions": 813,
+  "cost_cap_usd": 0.013768,
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "policies": [
+    {
+      "policy": "NB1",
+      "key": "NB1_L0",
+      "training_lambda": 0.0,
+      "evaluation_lambda": 0.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "CA-NB1",
+      "key": "CA-NB1_L0",
+      "training_lambda": 0.0,
+      "evaluation_lambda": 0.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "LinUCB",
+      "key": "LinUCB_L0",
+      "training_lambda": 0.0,
+      "evaluation_lambda": 0.0,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "NB1",
+      "key": "NB1_L0p1",
+      "training_lambda": 0.1,
+      "evaluation_lambda": 0.1,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "CA-NB1",
+      "key": "CA-NB1_L0p1",
+      "training_lambda": 0.1,
+      "evaluation_lambda": 0.1,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "LinUCB",
+      "key": "LinUCB_L0p1",
+      "training_lambda": 0.1,
+      "evaluation_lambda": 0.1,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "NB1",
+      "key": "NB1_L0p25",
+      "training_lambda": 0.25,
+      "evaluation_lambda": 0.25,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "CA-NB1",
+      "key": "CA-NB1_L0p25",
+      "training_lambda": 0.25,
+      "evaluation_lambda": 0.25,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "LinUCB",
+      "key": "LinUCB_L0p25",
+      "training_lambda": 0.25,
+      "evaluation_lambda": 0.25,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "NB1",
+      "key": "NB1_L1",
+      "training_lambda": 1.0,
+      "evaluation_lambda": 1.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "CA-NB1",
+      "key": "CA-NB1_L1",
+      "training_lambda": 1.0,
+      "evaluation_lambda": 1.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "LinUCB",
+      "key": "LinUCB_L1",
+      "training_lambda": 1.0,
+      "evaluation_lambda": 1.0,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "NB1-accuracy-only",
+      "key": "NB1-accuracy-only_L0p25",
+      "training_lambda": 0.0,
+      "evaluation_lambda": 0.25,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "CA-NB1-accuracy-only",
+      "key": "CA-NB1-accuracy-only_L0p25",
+      "training_lambda": 0.0,
+      "evaluation_lambda": 0.25,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "kind": "learned"
+    },
+    {
+      "policy": "Fixed-Mistral",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-Wizard",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-Instant",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-V2",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "policy": "Uniform",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "policy": "Validation-best fixed",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "policy": "Mix-V2-25pct",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "policy": "Mix-V2-50pct",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "policy": "Mix-V2-75pct",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ]
+    },
+    {
+      "policy": "Validation-budget mixture",
+      "evaluation_lambda": 0.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.06677811490780261,
+        0.9332218850921974
+      ]
+    },
+    {
+      "policy": "Fixed-Mistral",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-Wizard",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-Instant",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-V2",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "policy": "Uniform",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "policy": "Validation-best fixed",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "policy": "Mix-V2-25pct",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "policy": "Mix-V2-50pct",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "policy": "Mix-V2-75pct",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ]
+    },
+    {
+      "policy": "Validation-budget mixture",
+      "evaluation_lambda": 0.1,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.26838803738236605,
+        0.731611962617634
+      ]
+    },
+    {
+      "policy": "Fixed-Mistral",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-Wizard",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-Instant",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-V2",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "policy": "Uniform",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "policy": "Validation-best fixed",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "policy": "Mix-V2-25pct",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "policy": "Mix-V2-50pct",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "policy": "Mix-V2-75pct",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ]
+    },
+    {
+      "policy": "Validation-budget mixture",
+      "evaluation_lambda": 0.25,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.43161624908844665,
+        0.5683837509115534
+      ]
+    },
+    {
+      "policy": "Fixed-Mistral",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-Wizard",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-Instant",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Fixed-V2",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "policy": "Uniform",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "policy": "Validation-best fixed",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "policy": "Mix-V2-25pct",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "policy": "Mix-V2-50pct",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "policy": "Mix-V2-75pct",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ]
+    },
+    {
+      "policy": "Validation-budget mixture",
+      "evaluation_lambda": 1.0,
+      "kind": "static",
+      "weights": [
+        0.0,
+        0.0025859380914512453,
+        0.9974140619085488,
+        0.0
+      ]
+    }
+  ],
+  "budget_mixtures": [
+    {
+      "evaluation_lambda": 0.0,
+      "target_val_cost_per_1000": 5.764152581453635,
+      "validation_budget_feasible": true,
+      "mixture_weights": [
+        0.0,
+        0.0,
+        0.06677811490780261,
+        0.9332218850921974
+      ]
+    },
+    {
+      "evaluation_lambda": 0.1,
+      "target_val_cost_per_1000": 4.646652731829574,
+      "validation_budget_feasible": true,
+      "mixture_weights": [
+        0.0,
+        0.0,
+        0.26838803738236605,
+        0.731611962617634
+      ]
+    },
+    {
+      "evaluation_lambda": 0.25,
+      "target_val_cost_per_1000": 3.741898145363409,
+      "validation_budget_feasible": true,
+      "mixture_weights": [
+        0.0,
+        0.0,
+        0.43161624908844665,
+        0.5683837509115534
+      ]
+    },
+    {
+      "evaluation_lambda": 1.0,
+      "target_val_cost_per_1000": 0.5902973433583959,
+      "validation_budget_feasible": true,
+      "mixture_weights": [
+        0.0,
+        0.0025859380914512453,
+        0.9974140619085488,
+        0.0
+      ]
+    }
+  ],
+  "input_digests": {
+    "protocol.json": "291f4e8ec73c0443df9ea376b222bf8591c701d9519b3b3fb46543e92b54325e",
+    "common.py": "65bc6f04a81a8fbf173a4e408ed2b61a705df63207b58b601237e54e51c6480a",
+    "freeze.py": "4b72833137c7bb85957355b6e39298ceb190eb2385bd0d495e83b2287678e8d4",
+    "router_summary.json": "c7460b6ccd54673d26b47fbb2c0d799c63447c943faa924ae7cbabcba638decb",
+    "frozen_actions.npz": "1b6f2a651c01a3a8a73d656117fdc0b2c62094b6c36db396bbbb24f0a81cb40e"
+  },
+  "procedure": "All test predictions and all static mixture weights fixed without reading test outcomes."
+}

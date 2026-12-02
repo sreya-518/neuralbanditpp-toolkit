@@ -1,0 +1,12 @@
+{
+  "source_stage1_manifest_sha256": "0070226dbb30a2220cd3356988c60da38f93a1730f002004604f98f8896478e1",
+  "exported_questions": 3215,
+  "exported_selected_model_rows": 12860,
+  "excluded_test_questions": 813,
+  "test_outcomes_aggregated": false,
+  "feature_fit_ids_sha256": "981ebb8f15fcb85355fc7fee93dec04945274aaddde701985a432e61778cf919",
+  "features": 71,
+  "vectorizer_vocabulary_size": 3000,
+  "svd_explained_variance_ratio_sum": 0.21652971985808178,
+  "feature_roundtrip_verified": true
+}

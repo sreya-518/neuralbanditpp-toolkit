@@ -1,0 +1,12 @@
+{
+  "families": ["NB2", "NB3"],
+  "members": [[1, 0.01], [5, 0.01], [5, 0.1], [25, 0.01]],
+  "gamma_model": 0.1,
+  "action_epsilon": "Use the uniform NB1 action epsilon selected in Stage 2 per lambda: 0.05 at lambda 0.1, otherwise 0.1.",
+  "lambdas": [0, 0.1, 0.25, 1],
+  "seeds": [0, 1, 2, 3, 4],
+  "freeze": "Take the first most-weighted EXP3 configuration (one global for NB2, one per arm for NB3), then choose the highest predicted action reward without epsilon exploration. Lock test actions before scoring.",
+  "comparison": "Same one-pass 2417-row training order, 71-dimensional question-only features, selected feedback, frozen 798/813 validation/test sets, cost cap and utility as the extension. Fixed committee grid matches the Forest subset; no router-specific tuning of committee configurations.",
+  "model_update": "All candidates update only their played-action network, using its executed probability conditional on the sampled expert choice(s). NB3 updates every selector with the single shared team reward following the literal final line of Algorithm 3.",
+  "source": "Allesiardo, Feraud and Bouneffouf (2014), Algorithms 2 and 3; https://arxiv.org/abs/1409.8191"
+}

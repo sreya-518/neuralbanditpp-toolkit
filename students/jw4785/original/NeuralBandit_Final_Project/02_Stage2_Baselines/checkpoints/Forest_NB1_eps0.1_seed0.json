@@ -1,0 +1,12 @@
+{
+  "family": "NeuralBandit1",
+  "parameters": {
+    "epsilon": 0.1,
+    "hidden_size": 25,
+    "learning_rate": 0.01
+  },
+  "n_features": 94,
+  "n_actions": 7,
+  "seed": 0,
+  "scope": "50k stationary pilot"
+}

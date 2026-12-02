@@ -1,0 +1,45 @@
+{
+  "audit_type": "assistant spotcheck of33trainresponses; nothumanvalidation orproofverification",
+  "sample_count": 33,
+  "models": 11,
+  "definite_reward_misclassifications": 2,
+  "additional_wrong_target_extractions": 1,
+  "issues": [
+    {
+      "sample_id": "grade-school-math.dev.4472",
+      "model": "mistralai/mixtral-8x7b-chat",
+      "issue": "Last numeric token500 describes totalcalories, while finalanswer10 describes requestedcrackers.",
+      "extracted": "500",
+      "intended_numerical_answer": "10",
+      "gold": "10",
+      "effect": "Definitefalse-negative: should be1under numericalmatch."
+    },
+    {
+      "sample_id": "grade-school-math.dev.2364",
+      "model": "zero-one-ai/Yi-34B-Chat",
+      "issue": "Last numeric token75 is class-average threshold, while finalanswer27 is requestedgrade.",
+      "extracted": "75",
+      "intended_numerical_answer": "27",
+      "gold": "27",
+      "effect": "Definitefalse-negative under standardgoldnumericalmatch. Originalquestion hasstrict higherthan75 ambiguity, butdatasetgold27preserved."
+    },
+    {
+      "sample_id": "grade-school-math.dev.3526",
+      "model": "meta/llama-2-70b-chat",
+      "issue": "Last numeric token12 restates number ofapples, while intended monetaryanswer2.40 is given earlier infinalsentence. Askedunitcents is240; responsemixed wording \"$2.40 in cents\" ambiguous.",
+      "extracted": "12",
+      "intended_numerical_answer": "2.40",
+      "gold": "240",
+      "effect": "Extracted targetwrong; strictnumeric rewardremains0. Unit-normalization policy must beexplicit."
+    }
+  ],
+  "all_other30_cases": "No answer-extraction issues observed in thissample; mathematicalreasoningvaliditynotverified.",
+  "units_case": {
+    "sample_id": "grade-school-math.dev.1447",
+    "model": "WizardLM/WizardLM-13B-V1.2",
+    "response_answer": "780seconds",
+    "gold_answer": "13minutes",
+    "comment": "Equivalentquantitiesbut strictnumerical exactmatchmarks0. Reportnumericmatchmetric, notsemanticmathematicalcorrectness."
+  },
+  "method_recommendation": "Do not use unrestrictedlastnumeric-tokenalone as validatedcorrectness. Needfinalanswercueprioritization, explicit ambiguity handling, andadditional heldoutparseraudit. Avoid tuning extractor using gold values."
+}

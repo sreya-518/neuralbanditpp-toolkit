@@ -1,0 +1,30 @@
+nb2_lit algo=nb2 configs=GRID
+nb3_lit algo=nb3 configs=GRID
+nb2_c05 algo=nb2 configs=GRID clip=0.05
+nb2_c1 algo=nb2 configs=GRID clip=1
+nb3_c1 algo=nb3 configs=GRID clip=1
+nb2_c1_s3 algo=nb2 configs=GRID clip=1 share=0.001
+nb3_c1_s3 algo=nb3 configs=GRID clip=1 share=0.001
+ltcL_e4_s3 algo=ltc act=leader configs=GRID clip=1 eta=4 share=0.001
+ltcL_e16_s3 algo=ltc act=leader configs=GRID clip=1 eta=16 share=0.001
+ltcL_e4_s0 algo=ltc act=leader configs=GRID clip=1 eta=4 share=0
+ltcLg_e4_s3 algo=ltc act=leader scope=global configs=GRID clip=1 eta=4 share=0.001
+ltcS_e4_s3 algo=ltc act=sample configs=GRID clip=1 eta=4 share=0.001
+nb1_100_1 algo=nb1 configs=GRID clip=1
+nb1_100_01 algo=nb1 configs=GRID clip=1
+nb1_25_01 algo=nb1 configs=GRID clip=1
+linucb_1 algo=linucb alpha=1
+linucb_01 algo=linucb alpha=0.1
+banditron algo=banditron
+ltcM_e4_s3 algo=ltc act=mean configs=GRID clip=1 eta=4 share=0.001
+ltcM_e16_s3 algo=ltc act=mean configs=GRID clip=1 eta=16 share=0.001
+ltcM_e1_s3 algo=ltc act=mean configs=GRID clip=1 eta=1 share=0.001
+ltcM_e4_s0 algo=ltc act=mean configs=GRID clip=1 eta=4 share=0
+ltcM_e4_s2 algo=ltc act=mean configs=GRID clip=1 eta=4 share=0.01
+ltcMg_e4_s3 algo=ltc act=mean scope=global configs=GRID clip=1 eta=4 share=0.001
+ltcL_e1_s3 algo=ltc act=leader configs=GRID clip=1 eta=1 share=0.001
+ltcL_e4_s4 algo=ltc act=leader configs=GRID clip=1 eta=4 share=0.0001
+ltcL_e4_s2 algo=ltc act=leader configs=GRID clip=1 eta=4 share=0.01
+ltcL_e4_s3_c05 algo=ltc act=leader configs=GRID clip=0.05 eta=4 share=0.001
+ltcL_e4_s3_c0 algo=ltc act=leader configs=GRID clip=0 eta=4 share=0.001
+nb3_c05 algo=nb3 configs=GRID clip=0.05

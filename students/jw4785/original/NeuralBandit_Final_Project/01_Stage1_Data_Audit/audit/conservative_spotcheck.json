@@ -1,0 +1,201 @@
+{
+  "audit_type": "Independent assistant spotcheck; not human validation or proof verification",
+  "sample_file": "/workspace/scratch/7768cc642296/routerbench_stage1/intermediate/conservative_audit_sample.jsonl",
+  "sample_sha256": "688fa1decf1522264a103fb4c3947ced3a14d04a3a70994e5ccca9c9783dd93a",
+  "sample_seed": 131,
+  "sample_count": 32,
+  "split": "train",
+  "per_model_counts": {
+    "WizardLM/WizardLM-13B-V1.2": 8,
+    "claude-instant-v1": 8,
+    "claude-v2": 8,
+    "mistralai/mistral-7b-chat": 8
+  },
+  "scorer_reason_counts": {
+    "single_value_final_paragraph": 29,
+    "final_equation_rhs": 2,
+    "explicit_answer_cue": 1
+  },
+  "definite_extraction_errors_observed": 0,
+  "definite_numeric_match_label_errors_observed": 0,
+  "explicit_unit_ambiguities_observed": 0,
+  "reviewed_cases": [
+    {
+      "sample_id": "grade-school-math.dev.6751",
+      "model": "WizardLM/WizardLM-13B-V1.2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.25",
+      "model": "WizardLM/WizardLM-13B-V1.2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.5158",
+      "model": "WizardLM/WizardLM-13B-V1.2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.468",
+      "model": "WizardLM/WizardLM-13B-V1.2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.4850",
+      "model": "WizardLM/WizardLM-13B-V1.2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.508",
+      "model": "WizardLM/WizardLM-13B-V1.2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.4673",
+      "model": "WizardLM/WizardLM-13B-V1.2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.4178",
+      "model": "WizardLM/WizardLM-13B-V1.2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.485",
+      "model": "claude-instant-v1",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.2549",
+      "model": "claude-instant-v1",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.3004",
+      "model": "claude-instant-v1",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.1822",
+      "model": "claude-instant-v1",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.1979",
+      "model": "claude-instant-v1",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.2718",
+      "model": "claude-instant-v1",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.2507",
+      "model": "claude-instant-v1",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.896",
+      "model": "claude-instant-v1",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.3386",
+      "model": "claude-v2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.2716",
+      "model": "claude-v2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.2108",
+      "model": "claude-v2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.4310",
+      "model": "claude-v2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.7059",
+      "model": "claude-v2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.7239",
+      "model": "claude-v2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.2463",
+      "model": "claude-v2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.5884",
+      "model": "claude-v2",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.3414",
+      "model": "mistralai/mistral-7b-chat",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.5229",
+      "model": "mistralai/mistral-7b-chat",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.6420",
+      "model": "mistralai/mistral-7b-chat",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.1726",
+      "model": "mistralai/mistral-7b-chat",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.2132",
+      "model": "mistralai/mistral-7b-chat",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.5266",
+      "model": "mistralai/mistral-7b-chat",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.1486",
+      "model": "mistralai/mistral-7b-chat",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    },
+    {
+      "sample_id": "grade-school-math.dev.7466",
+      "model": "mistralai/mistral-7b-chat",
+      "extraction_review": "Matches response final numerical conclusion; strict comparison agrees gold matching rule."
+    }
+  ],
+  "generation_caveats": [
+    {
+      "sample_id": "grade-school-math.dev.6420",
+      "model": "mistralai/mistral-7b-chat",
+      "description": "Opening answer says520feet but final equation says820feet. Parser follows final statement820; both differ gold1980. Internal contradiction is not a parsing defect under declared final-paragraph rule."
+    }
+  ],
+  "limitations": [
+    "32 observations cannot establish population error rate; accepted subset remains exploratory pending broader extraction audit.",
+    "Spotcheck concerns extracting final numerical answer, not correctness of reasoning or alternate semantically equivalent quantities.",
+    "Format-based common-subset selection and unit caveats remain as previously documented."
+  ],
+  "code_review": [
+    "Explicit numeric cues and simple boxed values correctly handle sampled punctuation cases.",
+    "Final equation RHS correctly extracts245pounds and820feet from sampled final equations.",
+    "No exponent caret rejection in prototype; eligible final paragraphs should be scanned for power notation such as10^10 before claiming robust extraction."
+  ]
+}

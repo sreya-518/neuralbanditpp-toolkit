@@ -1,0 +1,10 @@
+family,configuration,seed,train_online_accuracy,validation_greedy_accuracy,validation_exploration_accuracy
+NeuralBandit1,NB1_eps0.005,0,0.47912,0.4858,0.4840852857142856
+NeuralBandit1,NB1_eps0.005,1,0.3606,0.3658,0.3646852857142857
+NeuralBandit1,NB1_eps0.005,2,0.19022,0.1779,0.17772478571428568
+NeuralBandit1,NB1_eps0.1,0,0.54964,0.66155,0.6096807142857144
+NeuralBandit1,NB1_eps0.1,1,0.51388,0.6537,0.6026157142857143
+NeuralBandit1,NB1_eps0.1,2,0.5342,0.64505,0.5948307142857142
+LinUCB,LinUCB_alpha1,0,0.68712,0.71825,0.7136
+LinUCB,LinUCB_alpha1,1,0.68438,0.71835,0.711
+LinUCB,LinUCB_alpha1,2,0.68882,0.7177,0.7123

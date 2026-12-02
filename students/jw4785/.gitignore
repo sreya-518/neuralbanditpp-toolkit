@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.ipynb_checkpoints/
+original/NeuralBandit_Final_Project/01_Stage1_Data_Audit/data/evaluator_feedback.jsonl.gz
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.log
+*.blg
+*.out
+*.cut
+*.part

@@ -1,0 +1,328 @@
+{
+  "dataset": "UCI Covertype",
+  "citation": "Blackard, J. (1998). Covertype [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C50K5N",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "landing_page": "https://archive.ics.uci.edu/dataset/31/covertype",
+  "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/covtype/covtype.data.gz",
+  "source_sha256": "614360d0257557dd1792834a85a1cdebfadc3c4f30b011d56afee7ffb5b15771",
+  "source_bytes": 11240707,
+  "source_rows": 581012,
+  "source_features": 54,
+  "prepared_features": 94,
+  "actions": 7,
+  "class_mapping": {
+    "0": {
+      "original_class": 1,
+      "name": "Spruce/Fir"
+    },
+    "1": {
+      "original_class": 2,
+      "name": "Lodgepole Pine"
+    },
+    "2": {
+      "original_class": 3,
+      "name": "Ponderosa Pine"
+    },
+    "3": {
+      "original_class": 4,
+      "name": "Cottonwood/Willow"
+    },
+    "4": {
+      "original_class": 5,
+      "name": "Aspen"
+    },
+    "5": {
+      "original_class": 6,
+      "name": "Douglas-fir"
+    },
+    "6": {
+      "original_class": 7,
+      "name": "Krummholz"
+    }
+  },
+  "split": {
+    "seed": 42,
+    "rng": "numpy.random.Generator(PCG64(42)).permutation(581012)",
+    "method": "First floor(0.6*N) training, next floor(0.2*N) validation, remaining test",
+    "sizes": {
+      "train": 348607,
+      "validation": 116202,
+      "test": 116203
+    },
+    "row_disjoint": true,
+    "all_source_rows_used": true,
+    "scope": "Row-disjoint random holdout; this is not a spatial holdout or a unique-encoded-context holdout."
+  },
+  "encoding": {
+    "continuous": "Ten source columns; four training-only 20/40/60/80 percentile edges; five one-hot bins each",
+    "quantile_method": "numpy.quantile(method='linear')",
+    "ties": "searchsorted(side='right'); retain duplicate edges and all five columns",
+    "binary": "Preserve source columns 10:54 (four wilderness and forty soil indicators)",
+    "features": [
+      {
+        "name": "Elevation",
+        "interior_edges": [
+          2751.0,
+          2938.0,
+          3059.0,
+          3198.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          69626,
+          69555,
+          69840,
+          69734,
+          69852
+        ]
+      },
+      {
+        "name": "Aspect",
+        "interior_edges": [
+          47.0,
+          96.0,
+          169.0,
+          289.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          69219,
+          69523,
+          69817,
+          70069,
+          69979
+        ]
+      },
+      {
+        "name": "Slope",
+        "interior_edges": [
+          8.0,
+          11.0,
+          15.0,
+          20.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          67033,
+          57686,
+          77714,
+          71284,
+          74890
+        ]
+      },
+      {
+        "name": "Horizontal_Distance_To_Hydrology",
+        "interior_edges": [
+          85.0,
+          175.0,
+          277.0,
+          430.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          64703,
+          72466,
+          69110,
+          71842,
+          70486
+        ]
+      },
+      {
+        "name": "Vertical_Distance_To_Hydrology",
+        "interior_edges": [
+          3.0,
+          19.0,
+          42.0,
+          82.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          64721,
+          71636,
+          70799,
+          71659,
+          69792
+        ]
+      },
+      {
+        "name": "Horizontal_Distance_To_Roadways",
+        "interior_edges": [
+          942.0,
+          1595.0,
+          2461.0,
+          3743.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          69489,
+          69741,
+          69850,
+          69772,
+          69755
+        ]
+      },
+      {
+        "name": "Hillshade_9am",
+        "interior_edges": [
+          193.0,
+          211.0,
+          223.0,
+          234.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          68588,
+          67598,
+          67383,
+          70984,
+          74054
+        ]
+      },
+      {
+        "name": "Hillshade_Noon",
+        "interior_edges": [
+          209.0,
+          221.0,
+          230.0,
+          240.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          67071,
+          66190,
+          68626,
+          72786,
+          73934
+        ]
+      },
+      {
+        "name": "Hillshade_3pm",
+        "interior_edges": [
+          113.0,
+          134.0,
+          152.0,
+          175.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          68619,
+          68295,
+          71567,
+          69225,
+          70901
+        ]
+      },
+      {
+        "name": "Horizontal_Distance_To_Fire_Points",
+        "interior_edges": [
+          888.0,
+          1429.0,
+          2018.0,
+          2761.0
+        ],
+        "unique_edge_count": 4,
+        "duplicate_edge_count": 0,
+        "train_bin_counts": [
+          69660,
+          69698,
+          69674,
+          69743,
+          69832
+        ]
+      }
+    ]
+  },
+  "paper": "https://arxiv.org/html/1409.8191v1",
+  "protocol_status": "Bounded Stage 2 pilot preparation, not the paper's full ten-run looping/drift replication",
+  "test_outcome_metrics_computed": false,
+  "numpy_version": "2.3.5",
+  "prepared_file": "forest_prepared.npz",
+  "prepared_file_bytes": 6927181,
+  "prepared_file_sha256": "a1b8ac2bd2d71fcada5034c9e27ffe34dc268d116fb990dd5f15c373d9241b9e",
+  "arrays": {
+    "quantile_edges": {
+      "shape": [
+        10,
+        4
+      ],
+      "dtype": "float64",
+      "sha256_c_order_bytes": "5042c7dae51b6d4aaf41debd259a07013021f755ef5890ced1de177661d6bf18"
+    },
+    "X_train": {
+      "shape": [
+        348607,
+        94
+      ],
+      "dtype": "uint8",
+      "sha256_c_order_bytes": "675570a24882d0ce31f3fba4813b9e894e45b0c0ba62f87537ede3dd2a46d99b"
+    },
+    "y_train": {
+      "shape": [
+        348607
+      ],
+      "dtype": "uint8",
+      "sha256_c_order_bytes": "7dc79609f7d435415f7ee7ea2cc8c4af7ac077b3fe1d714e6bd617b939bcf415"
+    },
+    "row_index_train": {
+      "shape": [
+        348607
+      ],
+      "dtype": "int32",
+      "sha256_c_order_bytes": "7bce929d304ab331d1d0a3829c98d41d0b649a3a43e5b0bc63818c86da53d70e"
+    },
+    "X_validation": {
+      "shape": [
+        116202,
+        94
+      ],
+      "dtype": "uint8",
+      "sha256_c_order_bytes": "bff9ff588803c06ba26d0e6f9cd4b26b9be091d9ec51d3aa69a16d10e58c7aed"
+    },
+    "y_validation": {
+      "shape": [
+        116202
+      ],
+      "dtype": "uint8",
+      "sha256_c_order_bytes": "2faaf7e114f03be78fd4c55f2fbcd13346d7243834f6b52c4130f39d3b56ab5b"
+    },
+    "row_index_validation": {
+      "shape": [
+        116202
+      ],
+      "dtype": "int32",
+      "sha256_c_order_bytes": "ba712bd68acff1b384efdeacd4e879cb3c18b18e42b3e9e029746b65d5e9e848"
+    },
+    "X_test": {
+      "shape": [
+        116203,
+        94
+      ],
+      "dtype": "uint8",
+      "sha256_c_order_bytes": "00b7af5687a686c4cbe4d69dbafeece9a62c4bdaa4c38b31e6442dffc5e561d2"
+    },
+    "y_test": {
+      "shape": [
+        116203
+      ],
+      "dtype": "uint8",
+      "sha256_c_order_bytes": "a3c20b96e3ca4820fd9c37f04c8b954edd83a6cde3002e512b484953d3799298"
+    },
+    "row_index_test": {
+      "shape": [
+        116203
+      ],
+      "dtype": "int32",
+      "sha256_c_order_bytes": "143046ddcc6a659044d20b954ce0c175b6ab8e84a7bdf2d0bcc4991eab2f8850"
+    }
+  }
+}

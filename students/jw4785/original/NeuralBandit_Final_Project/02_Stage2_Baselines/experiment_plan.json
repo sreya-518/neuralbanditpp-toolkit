@@ -1,0 +1,29 @@
+{
+  "stage": 2,
+  "purpose": "Implementation and baseline validation; not final method evaluation",
+  "router": {
+    "seeds": [0, 1, 2, 3, 4],
+    "cost_penalties": [0.0, 0.1, 0.25, 1.0],
+    "epochs": 1,
+    "nb1_hidden_size": 25,
+    "nb1_learning_rates": [0.01, 0.1],
+    "nb1_epsilons": [0.05, 0.1],
+    "linucb_alphas": [0.1, 1.0],
+    "selection_metric": "mean validation expected bounded utility across five seeds, frozen greedy policy",
+    "validation_policy": "No updates; report both greedy and original exploration for NeuralBandit1",
+    "features": "64 train-fitted TFIDF/SVD + 6 question statistics + intercept",
+    "training_order": "one shared question permutation per seed for every algorithm and penalty",
+    "test": "excluded from stage2 export and runners"
+  },
+  "forest": {
+    "seeds": [0, 1, 2],
+    "training_rows": 50000,
+    "validation_rows": 20000,
+    "epochs": 1,
+    "nb1_hidden_size": 25,
+    "nb1_learning_rate": 0.01,
+    "nb1_epsilons": [0.005, 0.1],
+    "linucb_alpha": 1.0,
+    "scope": "Stationary pilot; not full repeated-stream paper replication"
+  }
+}

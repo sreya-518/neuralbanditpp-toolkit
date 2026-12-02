@@ -1,0 +1,1227 @@
+{
+  "stage": 2,
+  "training_questions": 2417,
+  "validation_questions": 798,
+  "test_questions_excluded": 813,
+  "test_evaluated": false,
+  "training_epochs": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_trained_runs": 120,
+  "feature_dimensions": 71,
+  "historical_cost_cap": 0.013768,
+  "models": [
+    "mistralai/mistral-7b-chat",
+    "WizardLM/WizardLM-13B-V1.2",
+    "claude-instant-v1",
+    "claude-v2"
+  ],
+  "selection": "per penalty/family maximum mean validation frozen-greedy utility across seeds; optimistic validation selection, no test result",
+  "seed_sd_meaning": "variation due to random stream order/initialization/exploration; not independent question samples or a generalization confidence interval",
+  "validation_metrics": "conditional numeric final-answer matching on Stage 1 format-filtered subset; full-cache expected scoring only after policy frozen",
+  "feature_training": "vocabulary, IDF, SVD and structure scales fit only 2417 training questions; no gold/response/cost used as feature",
+  "aggregate_configurations": [
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.05",
+      "penalty": 0.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8699248120300751,
+      "validation_reward_seed_sd": 0.017775060878693877,
+      "validation_match_rate_mean": 0.8699248120300751,
+      "validation_match_rate_seed_sd": 0.017775060878693877,
+      "validation_cost_per_1000_mean": 5.08414596491228,
+      "validation_cost_per_1000_seed_sd": 1.1012843961393182,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.0,
+        0.18721804511278192,
+        0.812781954887218
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.1",
+      "penalty": 0.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8779448621553886,
+      "validation_reward_seed_sd": 0.01399923813911674,
+      "validation_match_rate_mean": 0.8779448621553886,
+      "validation_match_rate_seed_sd": 0.01399923813911674,
+      "validation_cost_per_1000_mean": 5.543619649122808,
+      "validation_cost_per_1000_seed_sd": 0.7036224770069234,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.0,
+        0.10551378446115289,
+        0.8944862155388471
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.1_eps0.05",
+      "penalty": 0.0,
+      "parameters": {
+        "learning_rate": 0.1,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8203007518796992,
+      "validation_reward_seed_sd": 0.06741691587597082,
+      "validation_match_rate_mean": 0.8203007518796992,
+      "validation_match_rate_seed_sd": 0.06741691587597082,
+      "validation_cost_per_1000_mean": 3.5645055137844617,
+      "validation_cost_per_1000_seed_sd": 2.8338990274688727,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.11804511278195488,
+        0.33533834586466166,
+        0.5466165413533834
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.1_eps0.1",
+      "penalty": 0.0,
+      "parameters": {
+        "learning_rate": 0.1,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8629072681704262,
+      "validation_reward_seed_sd": 0.014304389147996007,
+      "validation_match_rate_mean": 0.8629072681704262,
+      "validation_match_rate_seed_sd": 0.014304389147996007,
+      "validation_cost_per_1000_mean": 4.660337844611529,
+      "validation_cost_per_1000_seed_sd": 0.853845597285375,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.0002506265664160401,
+        0.2671679197994988,
+        0.7325814536340852
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha0.1",
+      "penalty": 0.0,
+      "parameters": {
+        "alpha": 0.1
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8007518796992482,
+      "validation_reward_seed_sd": 0.04929608587160638,
+      "validation_match_rate_mean": 0.8007518796992482,
+      "validation_match_rate_seed_sd": 0.04929608587160638,
+      "validation_cost_per_1000_mean": 1.6894358646616545,
+      "validation_cost_per_1000_seed_sd": 2.4847866062832122,
+      "validation_action_fractions_mean": [
+        0.0005012531328320802,
+        0.024060150375939848,
+        0.775438596491228,
+        0.2
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha1.0",
+      "penalty": 0.0,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.862907268170426,
+      "validation_reward_seed_sd": 0.009402672422207574,
+      "validation_match_rate_mean": 0.862907268170426,
+      "validation_match_rate_seed_sd": 0.009402672422207574,
+      "validation_cost_per_1000_mean": 4.852626716791979,
+      "validation_cost_per_1000_seed_sd": 0.3980017257439361,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.020300751879699246,
+        0.212531328320802,
+        0.7671679197994987
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.05",
+      "penalty": 0.1,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8405206622612734,
+      "validation_reward_seed_sd": 0.011387868876756435,
+      "validation_match_rate_mean": 0.8581453634085212,
+      "validation_match_rate_seed_sd": 0.019542444801621973,
+      "validation_cost_per_1000_mean": 4.62228037593985,
+      "validation_cost_per_1000_seed_sd": 1.0894862177970104,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.002756892230576441,
+        0.2671679197994988,
+        0.7300751879699248
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.1",
+      "penalty": 0.1,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8355330285991773,
+      "validation_reward_seed_sd": 0.008669732901069238,
+      "validation_match_rate_mean": 0.8493734335839598,
+      "validation_match_rate_seed_sd": 0.015152029072874024,
+      "validation_cost_per_1000_mean": 4.169928220551379,
+      "validation_cost_per_1000_seed_sd": 0.9172625836304434,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.0,
+        0.3526315789473684,
+        0.6473684210526315
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.1_eps0.05",
+      "penalty": 0.1,
+      "parameters": {
+        "learning_rate": 0.1,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.7820576365309767,
+      "validation_reward_seed_sd": 0.09797188320758385,
+      "validation_match_rate_mean": 0.7799498746867167,
+      "validation_match_rate_seed_sd": 0.125568662084466,
+      "validation_cost_per_1000_mean": 2.71043380952381,
+      "validation_cost_per_1000_seed_sd": 3.129321011821552,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.2363408521303258,
+        0.36290726817042607,
+        0.4007518796992481
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.1_eps0.1",
+      "penalty": 0.1,
+      "parameters": {
+        "learning_rate": 0.1,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8400216307897734,
+      "validation_reward_seed_sd": 0.00970269363452611,
+      "validation_match_rate_mean": 0.8556390977443609,
+      "validation_match_rate_seed_sd": 0.02027211074059465,
+      "validation_cost_per_1000_mean": 4.352795037593984,
+      "validation_cost_per_1000_seed_sd": 1.4407471948336161,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.006265664160401002,
+        0.3137844611528822,
+        0.6799498746867167
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha0.1",
+      "penalty": 0.1,
+      "parameters": {
+        "alpha": 0.1
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.7672786227427424,
+      "validation_reward_seed_sd": 0.09437822329133233,
+      "validation_match_rate_mean": 0.7556390977443609,
+      "validation_match_rate_seed_sd": 0.11578092928146236,
+      "validation_cost_per_1000_mean": 1.601578120300752,
+      "validation_cost_per_1000_seed_sd": 2.5403898866595616,
+      "validation_action_fractions_mean": [
+        0.015538847117794486,
+        0.2107769423558897,
+        0.5736842105263158,
+        0.2
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha1.0",
+      "penalty": 0.1,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8411408837449388,
+      "validation_reward_seed_sd": 0.0090826698455835,
+      "validation_match_rate_mean": 0.8578947368421053,
+      "validation_match_rate_seed_sd": 0.013687285635000643,
+      "validation_cost_per_1000_mean": 4.493842807017544,
+      "validation_cost_per_1000_seed_sd": 0.5352477143394149,
+      "validation_action_fractions_mean": [
+        0.0010025062656641604,
+        0.03032581453634085,
+        0.2636591478696742,
+        0.7050125313283208
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.05",
+      "penalty": 0.25,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8197738819739646,
+      "validation_reward_seed_sd": 0.00411829801595933,
+      "validation_match_rate_mean": 0.8353383458646617,
+      "validation_match_rate_seed_sd": 0.02852907646760049,
+      "validation_cost_per_1000_mean": 3.3385193483709275,
+      "validation_cost_per_1000_seed_sd": 1.6509082312086547,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.011528822055137843,
+        0.4914786967418546,
+        0.4969924812030075
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.1",
+      "penalty": 0.25,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8212724955910986,
+      "validation_reward_seed_sd": 0.0043211009332865934,
+      "validation_match_rate_mean": 0.8223057644110275,
+      "validation_match_rate_seed_sd": 0.0251002224732918,
+      "validation_cost_per_1000_mean": 2.5176244611528817,
+      "validation_cost_per_1000_seed_sd": 1.245387578835603,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.0,
+        0.6511278195488722,
+        0.3488721804511278
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.1_eps0.05",
+      "penalty": 0.25,
+      "parameters": {
+        "learning_rate": 0.1,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.7869661286423497,
+      "validation_reward_seed_sd": 0.06888231844417561,
+      "validation_match_rate_mean": 0.7872180451127819,
+      "validation_match_rate_seed_sd": 0.12099515024578507,
+      "validation_cost_per_1000_mean": 2.9469238847117794,
+      "validation_cost_per_1000_seed_sd": 2.6307536586813796,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.2,
+        0.3611528822055138,
+        0.43884711779448615
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.1_eps0.1",
+      "penalty": 0.25,
+      "parameters": {
+        "learning_rate": 0.1,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.796740619707316,
+      "validation_reward_seed_sd": 0.03418097899592844,
+      "validation_match_rate_mean": 0.7892230576441103,
+      "validation_match_rate_seed_sd": 0.048374822911165356,
+      "validation_cost_per_1000_mean": 2.384467969924812,
+      "validation_cost_per_1000_seed_sd": 1.0348211780779566,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.1518796992481203,
+        0.5165413533834586,
+        0.3315789473684211
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha0.1",
+      "penalty": 0.25,
+      "parameters": {
+        "alpha": 0.1
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.6501183820970207,
+      "validation_reward_seed_sd": 0.008078386411147404,
+      "validation_match_rate_mean": 0.5654135338345865,
+      "validation_match_rate_seed_sd": 0.010157335403087426,
+      "validation_cost_per_1000_mean": 0.15230471177944863,
+      "validation_cost_per_1000_seed_sd": 0.003673950381113034,
+      "validation_action_fractions_mean": [
+        0.09899749373433583,
+        0.9010025062656641,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha1.0",
+      "penalty": 0.25,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8180000025484979,
+      "validation_reward_seed_sd": 0.0042647960631361425,
+      "validation_match_rate_mean": 0.8395989974937343,
+      "validation_match_rate_seed_sd": 0.008406270592104493,
+      "validation_cost_per_1000_mean": 3.6952758145363402,
+      "validation_cost_per_1000_seed_sd": 0.3823010466452828,
+      "validation_action_fractions_mean": [
+        0.0022556390977443606,
+        0.043859649122807015,
+        0.3987468671679198,
+        0.5551378446115287
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.05",
+      "penalty": 1.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8607166403443239,
+      "validation_reward_seed_sd": 0.01195704037480471,
+      "validation_match_rate_mean": 0.7604010025062656,
+      "validation_match_rate_seed_sd": 0.028786618729987487,
+      "validation_cost_per_1000_mean": 0.5365075939849624,
+      "validation_cost_per_1000_seed_sd": 0.06725973304826592,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.12781954887218044,
+        0.8721804511278195,
+        0.0
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.1",
+      "penalty": 1.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8707757682264929,
+      "validation_reward_seed_sd": 3.254428839250157e-05,
+      "validation_match_rate_mean": 0.7844611528822055,
+      "validation_match_rate_seed_sd": 0.0,
+      "validation_cost_per_1000_mean": 0.5907795989974937,
+      "validation_cost_per_1000_seed_sd": 0.000896139525174538,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.0015037593984962405,
+        0.9984962406015038,
+        0.0
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.1_eps0.05",
+      "penalty": 1.0,
+      "parameters": {
+        "learning_rate": 0.1,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.7900272416223593,
+      "validation_reward_seed_sd": 0.06456796953524631,
+      "validation_match_rate_mean": 0.6010025062656641,
+      "validation_match_rate_seed_sd": 0.14265804179475133,
+      "validation_cost_per_1000_mean": 0.288412380952381,
+      "validation_cost_per_1000_seed_sd": 0.21212181931216087,
+      "validation_action_fractions_mean": [
+        0.2521303258145363,
+        0.41253132832080197,
+        0.33533834586466166,
+        0.0
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.1_eps0.1",
+      "penalty": 1.0,
+      "parameters": {
+        "learning_rate": 0.1,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8428729444543958,
+      "validation_reward_seed_sd": 0.023229412809194737,
+      "validation_match_rate_mean": 0.7205513784461154,
+      "validation_match_rate_seed_sd": 0.05233986468786243,
+      "validation_cost_per_1000_mean": 0.4792019799498747,
+      "validation_cost_per_1000_seed_sd": 0.09465316621195026,
+      "validation_action_fractions_mean": [
+        0.04887218045112782,
+        0.2070175438596491,
+        0.7441102756892232,
+        0.0
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha0.1",
+      "penalty": 1.0,
+      "parameters": {
+        "alpha": 0.1
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.6909049752504445,
+      "validation_reward_seed_sd": 0.0,
+      "validation_match_rate_mean": 0.38847117794486213,
+      "validation_match_rate_seed_sd": 0.0,
+      "validation_cost_per_1000_mean": 0.09171177944862155,
+      "validation_cost_per_1000_seed_sd": 0.0,
+      "validation_action_fractions_mean": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha1.0",
+      "penalty": 1.0,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8598097946784451,
+      "validation_reward_seed_sd": 0.0017870713717181399,
+      "validation_match_rate_mean": 0.7661654135338346,
+      "validation_match_rate_seed_sd": 0.006607231241335366,
+      "validation_cost_per_1000_mean": 0.6408429072681704,
+      "validation_cost_per_1000_seed_sd": 0.0451919716536093,
+      "validation_action_fractions_mean": [
+        0.007769423558897243,
+        0.11403508771929824,
+        0.8598997493734336,
+        0.018295739348370928
+      ]
+    }
+  ],
+  "selected_configurations": [
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.1",
+      "penalty": 0.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8779448621553886,
+      "validation_reward_seed_sd": 0.01399923813911674,
+      "validation_match_rate_mean": 0.8779448621553886,
+      "validation_match_rate_seed_sd": 0.01399923813911674,
+      "validation_cost_per_1000_mean": 5.543619649122808,
+      "validation_cost_per_1000_seed_sd": 0.7036224770069234,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.0,
+        0.10551378446115289,
+        0.8944862155388471
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha1.0",
+      "penalty": 0.0,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.862907268170426,
+      "validation_reward_seed_sd": 0.009402672422207574,
+      "validation_match_rate_mean": 0.862907268170426,
+      "validation_match_rate_seed_sd": 0.009402672422207574,
+      "validation_cost_per_1000_mean": 4.852626716791979,
+      "validation_cost_per_1000_seed_sd": 0.3980017257439361,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.020300751879699246,
+        0.212531328320802,
+        0.7671679197994987
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.05",
+      "penalty": 0.1,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.05,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8405206622612734,
+      "validation_reward_seed_sd": 0.011387868876756435,
+      "validation_match_rate_mean": 0.8581453634085212,
+      "validation_match_rate_seed_sd": 0.019542444801621973,
+      "validation_cost_per_1000_mean": 4.62228037593985,
+      "validation_cost_per_1000_seed_sd": 1.0894862177970104,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.002756892230576441,
+        0.2671679197994988,
+        0.7300751879699248
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha1.0",
+      "penalty": 0.1,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8411408837449388,
+      "validation_reward_seed_sd": 0.0090826698455835,
+      "validation_match_rate_mean": 0.8578947368421053,
+      "validation_match_rate_seed_sd": 0.013687285635000643,
+      "validation_cost_per_1000_mean": 4.493842807017544,
+      "validation_cost_per_1000_seed_sd": 0.5352477143394149,
+      "validation_action_fractions_mean": [
+        0.0010025062656641604,
+        0.03032581453634085,
+        0.2636591478696742,
+        0.7050125313283208
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.1",
+      "penalty": 0.25,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8212724955910986,
+      "validation_reward_seed_sd": 0.0043211009332865934,
+      "validation_match_rate_mean": 0.8223057644110275,
+      "validation_match_rate_seed_sd": 0.0251002224732918,
+      "validation_cost_per_1000_mean": 2.5176244611528817,
+      "validation_cost_per_1000_seed_sd": 1.245387578835603,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.0,
+        0.6511278195488722,
+        0.3488721804511278
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha1.0",
+      "penalty": 0.25,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8180000025484979,
+      "validation_reward_seed_sd": 0.0042647960631361425,
+      "validation_match_rate_mean": 0.8395989974937343,
+      "validation_match_rate_seed_sd": 0.008406270592104493,
+      "validation_cost_per_1000_mean": 3.6952758145363402,
+      "validation_cost_per_1000_seed_sd": 0.3823010466452828,
+      "validation_action_fractions_mean": [
+        0.0022556390977443606,
+        0.043859649122807015,
+        0.3987468671679198,
+        0.5551378446115287
+      ]
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_lr0.01_eps0.1",
+      "penalty": 1.0,
+      "parameters": {
+        "learning_rate": 0.01,
+        "epsilon": 0.1,
+        "hidden_size": 25
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8707757682264929,
+      "validation_reward_seed_sd": 3.254428839250157e-05,
+      "validation_match_rate_mean": 0.7844611528822055,
+      "validation_match_rate_seed_sd": 0.0,
+      "validation_cost_per_1000_mean": 0.5907795989974937,
+      "validation_cost_per_1000_seed_sd": 0.000896139525174538,
+      "validation_action_fractions_mean": [
+        0.0,
+        0.0015037593984962405,
+        0.9984962406015038,
+        0.0
+      ]
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha1.0",
+      "penalty": 1.0,
+      "parameters": {
+        "alpha": 1.0
+      },
+      "seeds": 5,
+      "validation_reward_mean": 0.8598097946784451,
+      "validation_reward_seed_sd": 0.0017870713717181399,
+      "validation_match_rate_mean": 0.7661654135338346,
+      "validation_match_rate_seed_sd": 0.006607231241335366,
+      "validation_cost_per_1000_mean": 0.6408429072681704,
+      "validation_cost_per_1000_seed_sd": 0.0451919716536093,
+      "validation_action_fractions_mean": [
+        0.007769423558897243,
+        0.11403508771929824,
+        0.8598997493734336,
+        0.018295739348370928
+      ]
+    }
+  ],
+  "static_baselines": [
+    {
+      "name": "Fixed: mistralai/mistral-7b-chat",
+      "penalty": 0.0,
+      "n": 798,
+      "reward": 0.38847117794486213,
+      "match_rate": 0.38847117794486213,
+      "cost_per_1000": 0.09171177944862155,
+      "action_fractions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: WizardLM/WizardLM-13B-V1.2",
+      "penalty": 0.0,
+      "n": 798,
+      "reward": 0.5827067669172933,
+      "match_rate": 0.5827067669172933,
+      "cost_per_1000": 0.15938834586466163,
+      "action_fractions": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: claude-instant-v1",
+      "penalty": 0.0,
+      "n": 798,
+      "reward": 0.7844611528822055,
+      "match_rate": 0.7844611528822055,
+      "cost_per_1000": 0.5914145363408521,
+      "action_fractions": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: claude-v2",
+      "penalty": 0.0,
+      "n": 798,
+      "reward": 0.8884711779448622,
+      "match_rate": 0.8884711779448622,
+      "cost_per_1000": 6.134295739348372,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Uniform random",
+      "penalty": 0.0,
+      "n": 798,
+      "reward": 0.6610275689223057,
+      "match_rate": 0.6610275689223057,
+      "cost_per_1000": 1.7442026002506266,
+      "action_fractions": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.25",
+      "penalty": 0.0,
+      "n": 798,
+      "reward": 0.8104636591478697,
+      "match_rate": 0.8104636591478697,
+      "cost_per_1000": 1.9771348370927317,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.75,
+        0.25
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.5",
+      "penalty": 0.0,
+      "n": 798,
+      "reward": 0.8364661654135338,
+      "match_rate": 0.8364661654135338,
+      "cost_per_1000": 3.3628551378446114,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.75",
+      "penalty": 0.0,
+      "n": 798,
+      "reward": 0.8624686716791979,
+      "match_rate": 0.8624686716791979,
+      "cost_per_1000": 4.748575438596491,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: mistralai/mistral-7b-chat",
+      "penalty": 0.1,
+      "n": 798,
+      "reward": 0.4434591410913316,
+      "match_rate": 0.38847117794486213,
+      "cost_per_1000": 0.09171177944862155,
+      "action_fractions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: WizardLM/WizardLM-13B-V1.2",
+      "penalty": 0.1,
+      "n": 798,
+      "reward": 0.6195900858598876,
+      "match_rate": 0.5827067669172933,
+      "cost_per_1000": 0.15938834586466163,
+      "action_fractions": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: claude-instant-v1",
+      "penalty": 0.1,
+      "n": 798,
+      "reward": 0.800150526863882,
+      "match_rate": 0.7844611528822055,
+      "cost_per_1000": 0.5914145363408521,
+      "action_fractions": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: claude-v2",
+      "penalty": 0.1,
+      "n": 798,
+      "reward": 0.8581058583810961,
+      "match_rate": 0.8884711779448622,
+      "cost_per_1000": 6.134295739348372,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Uniform random",
+      "penalty": 0.1,
+      "n": 798,
+      "reward": 0.6803264030490492,
+      "match_rate": 0.6610275689223057,
+      "cost_per_1000": 1.7442026002506266,
+      "action_fractions": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.25",
+      "penalty": 0.1,
+      "n": 798,
+      "reward": 0.8146393597431856,
+      "match_rate": 0.8104636591478697,
+      "cost_per_1000": 1.9771348370927317,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.75,
+        0.25
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.5",
+      "penalty": 0.1,
+      "n": 798,
+      "reward": 0.829128192622489,
+      "match_rate": 0.8364661654135338,
+      "cost_per_1000": 3.3628551378446114,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.75",
+      "penalty": 0.1,
+      "n": 798,
+      "reward": 0.8436170255017925,
+      "match_rate": 0.8624686716791979,
+      "cost_per_1000": 4.748575438596491,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: mistralai/mistral-7b-chat",
+      "penalty": 0.25,
+      "n": 798,
+      "reward": 0.5094446968670951,
+      "match_rate": 0.38847117794486213,
+      "cost_per_1000": 0.09171177944862155,
+      "action_fractions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: WizardLM/WizardLM-13B-V1.2",
+      "penalty": 0.25,
+      "n": 798,
+      "reward": 0.663850068591001,
+      "match_rate": 0.5827067669172933,
+      "cost_per_1000": 0.15938834586466163,
+      "action_fractions": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: claude-instant-v1",
+      "penalty": 0.25,
+      "n": 798,
+      "reward": 0.8189777756418937,
+      "match_rate": 0.7844611528822055,
+      "cost_per_1000": 0.5914145363408521,
+      "action_fractions": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: claude-v2",
+      "penalty": 0.25,
+      "n": 798,
+      "reward": 0.8216674749045769,
+      "match_rate": 0.8884711779448622,
+      "cost_per_1000": 6.134295739348372,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Uniform random",
+      "penalty": 0.25,
+      "n": 798,
+      "reward": 0.7034850040011418,
+      "match_rate": 0.6610275689223057,
+      "cost_per_1000": 1.7442026002506266,
+      "action_fractions": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.25",
+      "penalty": 0.25,
+      "n": 798,
+      "reward": 0.8196502004575646,
+      "match_rate": 0.8104636591478697,
+      "cost_per_1000": 1.9771348370927317,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.75,
+        0.25
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.5",
+      "penalty": 0.25,
+      "n": 798,
+      "reward": 0.8203226252732353,
+      "match_rate": 0.8364661654135338,
+      "cost_per_1000": 3.3628551378446114,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.75",
+      "penalty": 0.25,
+      "n": 798,
+      "reward": 0.8209950500889063,
+      "match_rate": 0.8624686716791979,
+      "cost_per_1000": 4.748575438596491,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: mistralai/mistral-7b-chat",
+      "penalty": 1.0,
+      "n": 798,
+      "reward": 0.6909049752504445,
+      "match_rate": 0.38847117794486213,
+      "cost_per_1000": 0.09171177944862155,
+      "action_fractions": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: WizardLM/WizardLM-13B-V1.2",
+      "penalty": 1.0,
+      "n": 798,
+      "reward": 0.7855650211015628,
+      "match_rate": 0.5827067669172933,
+      "cost_per_1000": 0.15938834586466163,
+      "action_fractions": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: claude-instant-v1",
+      "penalty": 1.0,
+      "n": 798,
+      "reward": 0.8707527097814263,
+      "match_rate": 0.7844611528822055,
+      "cost_per_1000": 0.5914145363408521,
+      "action_fractions": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Fixed: claude-v2",
+      "penalty": 1.0,
+      "n": 798,
+      "reward": 0.7214619203441492,
+      "match_rate": 0.8884711779448622,
+      "cost_per_1000": 6.134295739348372,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Uniform random",
+      "penalty": 1.0,
+      "n": 798,
+      "reward": 0.7671711566193956,
+      "match_rate": 0.6610275689223057,
+      "cost_per_1000": 1.7442026002506266,
+      "action_fractions": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.25",
+      "penalty": 1.0,
+      "n": 798,
+      "reward": 0.833430012422107,
+      "match_rate": 0.8104636591478697,
+      "cost_per_1000": 1.9771348370927317,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.75,
+        0.25
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.5",
+      "penalty": 1.0,
+      "n": 798,
+      "reward": 0.7961073150627875,
+      "match_rate": 0.8364661654135338,
+      "cost_per_1000": 3.3628551378446114,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    },
+    {
+      "name": "Instant/V2 mixture: V2=0.75",
+      "penalty": 1.0,
+      "n": 798,
+      "reward": 0.7587846177034684,
+      "match_rate": 0.8624686716791979,
+      "cost_per_1000": 4.748575438596491,
+      "action_fractions": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ],
+      "evaluation": "exact conditional expectation under frozen policy; evaluator-only full cache"
+    }
+  ],
+  "seconds": 30.245488166809082
+}

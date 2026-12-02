@@ -1,0 +1,254 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{17}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Agarwal et~al\mbox{.}(2017)]%
+        {corral}
+\bibfield{author}{\bibinfo{person}{Alekh Agarwal}, \bibinfo{person}{Haipeng
+  Luo}, \bibinfo{person}{Behnam Neyshabur}, {and} \bibinfo{person}{Robert~E.
+  Schapire}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Corralling a Band of Bandit Algorithms}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2017 Conference on Learning
+  Theory}} \emph{(\bibinfo{series}{Proceedings of Machine Learning Research},
+  Vol.~\bibinfo{volume}{65})}. \bibinfo{publisher}{PMLR},
+  \bibinfo{pages}{12--38}.
+\newblock
+
+
+\bibitem[Allesiardo et~al\mbox{.}(2014)]%
+        {neuralbandit}
+\bibfield{author}{\bibinfo{person}{Robin Allesiardo},
+  \bibinfo{person}{Rapha{\"e}l F{\'e}raud}, {and} \bibinfo{person}{Djallel
+  Bouneffouf}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{A Neural Networks Committee for the Contextual
+  Bandit Problem}. In \bibinfo{booktitle}{\emph{Neural Information
+  Processing}}. \bibinfo{publisher}{Springer}, \bibinfo{address}{Cham,
+  Switzerland}, \bibinfo{pages}{374--381}.
+\newblock
+\href{https://doi.org/10.1007/978-3-319-12637-1_47}{doi:\nolinkurl{10.1007/978-3-319-12637-1_47}}
+
+
+\bibitem[Auer et~al\mbox{.}(2002)]%
+        {exp3}
+\bibfield{author}{\bibinfo{person}{Peter Auer}, \bibinfo{person}{Nicol{\`o}
+  Cesa-Bianchi}, \bibinfo{person}{Yoav Freund}, {and}
+  \bibinfo{person}{Robert~E. Schapire}.} \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{The Nonstochastic Multiarmed Bandit Problem}.
+\newblock \bibinfo{journal}{\emph{SIAM J. Comput.}} \bibinfo{volume}{32},
+  \bibinfo{number}{1} (\bibinfo{year}{2002}), \bibinfo{pages}{48--77}.
+\newblock
+\href{https://doi.org/10.1137/S0097539701398375}{doi:\nolinkurl{10.1137/S0097539701398375}}
+
+
+\bibitem[Bietti et~al\mbox{.}(2021)]%
+        {bakeoff}
+\bibfield{author}{\bibinfo{person}{Alberto Bietti}, \bibinfo{person}{Alekh
+  Agarwal}, {and} \bibinfo{person}{John Langford}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{A Contextual Bandit Bake-off}.
+\newblock \bibinfo{journal}{\emph{Journal of Machine Learning Research}}
+  \bibinfo{volume}{22}, \bibinfo{number}{133} (\bibinfo{year}{2021}),
+  \bibinfo{pages}{1--49}.
+\newblock
+
+
+\bibitem[Blackard(1998)]%
+        {forest}
+\bibfield{author}{\bibinfo{person}{Jock Blackard}.}
+  \bibinfo{year}{1998}\natexlab{}.
+\newblock \bibinfo{title}{Covertype}.
+\newblock \bibinfo{howpublished}{UCI Machine Learning Repository, dataset}.
+\newblock
+\href{https://doi.org/10.24432/C50K5N}{doi:\nolinkurl{10.24432/C50K5N}}
+
+
+\bibitem[Cesa-Bianchi and Lugosi(2006)]%
+        {plg}
+\bibfield{author}{\bibinfo{person}{Nicol{\`o} Cesa-Bianchi} {and}
+  \bibinfo{person}{G{\'a}bor Lugosi}.} \bibinfo{year}{2006}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Prediction, Learning, and Games}}.
+\newblock \bibinfo{publisher}{Cambridge University Press},
+  \bibinfo{address}{Cambridge, UK}.
+\newblock
+\href{https://doi.org/10.1017/CBO9780511546921}{doi:\nolinkurl{10.1017/CBO9780511546921}}
+
+
+\bibitem[Chen et~al\mbox{.}(2023)]%
+        {frugalgpt}
+\bibfield{author}{\bibinfo{person}{Lingjiao Chen}, \bibinfo{person}{Matei
+  Zaharia}, {and} \bibinfo{person}{James Zou}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{{FrugalGPT}: How to Use Large Language Models While
+  Reducing Cost and Improving Performance}.
+\newblock \bibinfo{howpublished}{arXiv:2305.05176}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2305.05176}{doi:\nolinkurl{10.48550/arXiv.2305.05176}}
+
+
+\bibitem[Cobbe et~al\mbox{.}(2021)]%
+        {gsm8k}
+\bibfield{author}{\bibinfo{person}{Karl Cobbe}, \bibinfo{person}{Vineet
+  Kosaraju}, \bibinfo{person}{Mohammad Bavarian}, \bibinfo{person}{Mark Chen},
+  \bibinfo{person}{Heewoo Jun}, \bibinfo{person}{Lukasz Kaiser},
+  \bibinfo{person}{Matthias Plappert}, \bibinfo{person}{Jerry Tworek},
+  \bibinfo{person}{Jacob Hilton}, \bibinfo{person}{Reiichiro Nakano},
+  \bibinfo{person}{Christopher Hesse}, {and} \bibinfo{person}{John Schulman}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{Training Verifiers to Solve Math Word Problems}.
+\newblock \bibinfo{howpublished}{arXiv:2110.14168}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2110.14168}{doi:\nolinkurl{10.48550/arXiv.2110.14168}}
+
+
+\bibitem[Garivier and Moulines(2011)]%
+        {ducb}
+\bibfield{author}{\bibinfo{person}{Aur{\'e}lien Garivier} {and}
+  \bibinfo{person}{Eric Moulines}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{On Upper-Confidence Bound Policies for Switching
+  Bandit Problems}. In \bibinfo{booktitle}{\emph{Algorithmic Learning Theory}}.
+  \bibinfo{publisher}{Springer}, \bibinfo{address}{Berlin, Heidelberg},
+  \bibinfo{pages}{174--188}.
+\newblock
+\href{https://doi.org/10.1007/978-3-642-24412-4_16}{doi:\nolinkurl{10.1007/978-3-642-24412-4_16}}
+
+
+\bibitem[Herbster and Warmuth(1998)]%
+        {fixedshare}
+\bibfield{author}{\bibinfo{person}{Mark Herbster} {and}
+  \bibinfo{person}{Manfred~K. Warmuth}.} \bibinfo{year}{1998}\natexlab{}.
+\newblock \showarticletitle{Tracking the Best Expert}.
+\newblock \bibinfo{journal}{\emph{Machine Learning}} \bibinfo{volume}{32},
+  \bibinfo{number}{2} (\bibinfo{year}{1998}), \bibinfo{pages}{151--178}.
+\newblock
+\href{https://doi.org/10.1023/A:1007424614876}{doi:\nolinkurl{10.1023/A:1007424614876}}
+
+
+\bibitem[Hu et~al\mbox{.}(2024)]%
+        {routerbench}
+\bibfield{author}{\bibinfo{person}{Qitian~Jason Hu}, \bibinfo{person}{Jacob
+  Bieker}, \bibinfo{person}{Xiuyu Li}, \bibinfo{person}{Nan Jiang},
+  \bibinfo{person}{Benjamin Keigwin}, \bibinfo{person}{Gaurav Ranganath},
+  \bibinfo{person}{Kurt Keutzer}, {and} \bibinfo{person}{Shriyash~Kaustubh
+  Upadhyay}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{RouterBench}: A Benchmark for Multi-{LLM} Routing
+  System}.
+\newblock \bibinfo{howpublished}{arXiv:2403.12031}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2403.12031}{doi:\nolinkurl{10.48550/arXiv.2403.12031}}
+
+
+\bibitem[Kakade et~al\mbox{.}(2008)]%
+        {banditron}
+\bibfield{author}{\bibinfo{person}{Sham~M. Kakade}, \bibinfo{person}{Shai
+  Shalev-Shwartz}, {and} \bibinfo{person}{Ambuj Tewari}.}
+  \bibinfo{year}{2008}\natexlab{}.
+\newblock \showarticletitle{Efficient Bandit Algorithms for Online Multiclass
+  Prediction}. In \bibinfo{booktitle}{\emph{Proceedings of the 25th
+  International Conference on Machine Learning}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{440--447}.
+\newblock
+\href{https://doi.org/10.1145/1390156.1390212}{doi:\nolinkurl{10.1145/1390156.1390212}}
+
+
+\bibitem[Lakshminarayanan et~al\mbox{.}(2017)]%
+        {deepensembles}
+\bibfield{author}{\bibinfo{person}{Balaji Lakshminarayanan},
+  \bibinfo{person}{Alexander Pritzel}, {and} \bibinfo{person}{Charles
+  Blundell}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Simple and Scalable Predictive Uncertainty
+  Estimation using Deep Ensembles}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems}}, Vol.~\bibinfo{volume}{30}.
+\newblock
+
+
+\bibitem[Li et~al\mbox{.}(2010)]%
+        {linucb}
+\bibfield{author}{\bibinfo{person}{Lihong Li}, \bibinfo{person}{Wei Chu},
+  \bibinfo{person}{John Langford}, {and} \bibinfo{person}{Robert~E. Schapire}.}
+  \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{A Contextual-Bandit Approach to Personalized News
+  Article Recommendation}. In \bibinfo{booktitle}{\emph{Proceedings of the 19th
+  International Conference on World Wide Web}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{661--670}.
+\newblock
+\href{https://doi.org/10.1145/1772690.1772758}{doi:\nolinkurl{10.1145/1772690.1772758}}
+
+
+\bibitem[Ong et~al\mbox{.}(2024)]%
+        {routellm}
+\bibfield{author}{\bibinfo{person}{Isaac Ong}, \bibinfo{person}{Amjad
+  Almahairi}, \bibinfo{person}{Vincent Wu}, \bibinfo{person}{Wei-Lin Chiang},
+  \bibinfo{person}{Tianhao Wu}, \bibinfo{person}{Joseph~E. Gonzalez},
+  \bibinfo{person}{M.~Waleed Kadous}, {and} \bibinfo{person}{Ion Stoica}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{RouteLLM}: Learning to Route {LLMs} with Preference
+  Data}.
+\newblock \bibinfo{howpublished}{arXiv:2406.18665}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2406.18665}{doi:\nolinkurl{10.48550/arXiv.2406.18665}}
+
+
+\bibitem[Riquelme et~al\mbox{.}(2018)]%
+        {showdown}
+\bibfield{author}{\bibinfo{person}{Carlos Riquelme}, \bibinfo{person}{George
+  Tucker}, {and} \bibinfo{person}{Jasper Snoek}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Deep {Bayesian} Bandits Showdown: An Empirical
+  Comparison of {Bayesian} Deep Networks for {Thompson} Sampling}. In
+  \bibinfo{booktitle}{\emph{6th International Conference on Learning
+  Representations}}.
+\newblock
+
+
+\bibitem[Zhou et~al\mbox{.}(2020)]%
+        {neuralucb}
+\bibfield{author}{\bibinfo{person}{Dongruo Zhou}, \bibinfo{person}{Lihong Li},
+  {and} \bibinfo{person}{Quanquan Gu}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Neural Contextual Bandits with {UCB}-based
+  Exploration}. In \bibinfo{booktitle}{\emph{Proceedings of the 37th
+  International Conference on Machine Learning}}
+  \emph{(\bibinfo{series}{Proceedings of Machine Learning Research},
+  Vol.~\bibinfo{volume}{119})}. \bibinfo{publisher}{PMLR},
+  \bibinfo{pages}{11492--11502}.
+\newblock
+
+
+\end{thebibliography}

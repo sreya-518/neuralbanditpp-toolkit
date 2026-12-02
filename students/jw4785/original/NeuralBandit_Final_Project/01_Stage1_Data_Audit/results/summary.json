@@ -1,0 +1,49 @@
+{
+  "source_revision": "784021482c3f320c6619ed4b3bb3b41a21424fcb",
+  "source_sha256": "ba4f77f19517610a707c374e99322d7750c30fc4ae7ff5527888595a1e65d36d",
+  "gold_revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "gold_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "source_urls": {
+    "cache": "https://huggingface.co/datasets/withmartian/routerbench/resolve/784021482c3f320c6619ed4b3bb3b41a21424fcb/routerbench_0shot.pkl",
+    "gold": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl"
+  },
+  "source_questions": 7450,
+  "source_models": 11,
+  "source_rows_complete": 81950,
+  "original_gsm8k_split": "train",
+  "fixed_prompt_demonstrations": 5,
+  "primary_models": [
+    "mistralai/mistral-7b-chat",
+    "WizardLM/WizardLM-13B-V1.2",
+    "claude-instant-v1",
+    "claude-v2"
+  ],
+  "primary_questions": 4028,
+  "full_split_counts": {
+    "train": 4470,
+    "test": 1490,
+    "validation": 1490
+  },
+  "primary_split_counts": {
+    "train": 2417,
+    "test": 813,
+    "validation": 798
+  },
+  "scorer": "conservative_numeric_final_match_v1",
+  "metric_scope": "conditional numeric final-answer match on the format-filtered common subset",
+  "best_fixed_train_model": "claude-v2",
+  "best_fixed_train_match_rate": 0.9122879602813405,
+  "hindsight_train_oracle_match_rate": 0.9573851882498966,
+  "training_rescue_questions": 109,
+  "hindsight_train_oracle_cost_per_1000": 0.6006872983036823,
+  "uniform_random_expected_train_match_rate": 0.6944559371121225,
+  "uniform_random_expected_train_cost_per_1000": 1.7229892118328507,
+  "train_cost_cap_usd": 0.013768,
+  "scoring_status": "exploratory; 32 training responses independently inspected; no definite extraction errors observed",
+  "heldout_outcome_metrics_computed": false,
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8"
+  }
+}

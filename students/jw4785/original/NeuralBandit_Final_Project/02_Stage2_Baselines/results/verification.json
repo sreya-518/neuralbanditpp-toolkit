@@ -1,0 +1,16 @@
+{
+  "tests_run": 16,
+  "failures": 0,
+  "errors": 0,
+  "checkpoint_restore_and_full_one_pass_repeat_exact": true,
+  "reference_checkpoint": "NeuralBandit1_lambda0p25_seed0.npz",
+  "reproduced_state_sha256": "c9ef4dc407286da9f9aaf350cf22f271f9c81b19ae9c08128e5ff584be42d4a5",
+  "router_test_outcomes_in_stage2": false,
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  }
+}
