@@ -1,0 +1,289 @@
+scenario,lambda,algorithm,runs,reward,reward_ci95,accuracy,cost_per_query,share_to_priciest_model,models_unused
+stationary,1,CTS,5,0.8207,0.0011,0.6954,0.000472,0.190,0.0
+stationary,1,CTS-v0.05,5,0.6706,0.0575,0.5078,0.001452,0.000,9.8
+stationary,1,CTS-v0.1,5,0.7858,0.0158,0.6328,0.000537,0.117,7.4
+stationary,1,CTS-v0.5,5,0.8032,0.0006,0.6603,0.000471,0.147,0.0
+stationary,1,CTS-v1,5,0.7783,0.0010,0.6136,0.000499,0.115,0.0
+stationary,1,DisCo,5,0.7969,0.0125,0.6200,0.000227,0.000,9.6
+stationary,1,DisCo+Opt,5,0.8204,0.0019,0.6700,0.000255,0.021,5.4
+stationary,1,DisCo+Opt-noBonus,5,0.8193,0.0035,0.6635,0.000216,0.002,8.4
+stationary,1,DisCo+S,5,0.8198,0.0008,0.6689,0.000256,0.018,5.4
+stationary,1,DisCo-homo,5,0.8042,0.0125,0.6339,0.000220,0.000,9.2
+stationary,1,DisCo-homo+Boot,5,0.8038,0.0127,0.6347,0.000236,0.007,9.0
+stationary,1,DisCo-homo-noBonus,5,0.8035,0.0154,0.6332,0.000228,0.002,8.2
+stationary,1,DisCo-noBonus,5,0.8037,0.0134,0.6324,0.000217,0.001,8.0
+stationary,1,LinUCB,5,0.8217,0.0011,0.6986,0.000482,0.195,0.0
+stationary,1,LinUCB-a0.05,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+stationary,1,LinUCB-a0.1,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+stationary,1,LinUCB-a0.25,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+stationary,1,LinUCB-a1,5,0.8144,0.0008,0.6824,0.000469,0.160,0.0
+stationary,1,LinUCB-a2,5,0.8014,0.0003,0.6546,0.000451,0.131,0.0
+stationary,1,NB1-noIPS,5,0.8027,0.0133,0.6568,0.000456,0.141,8.2
+stationary,1,NeuralUCB-nu0.001,5,0.7976,0.0187,0.6505,0.000491,0.154,9.6
+stationary,1,NeuralUCB-nu0.01,5,0.7977,0.0186,0.6511,0.000495,0.155,9.4
+stationary,1,NeuralUCB-nu0.1,5,0.8056,0.0117,0.6582,0.000416,0.122,9.0
+stationary,1,NeuralUCB-nu1,5,0.7952,0.0108,0.6733,0.000741,0.305,1.2
+price_drop,1,CTS,5,0.8313,0.0013,0.7047,0.000368,0.259,0.0
+price_drop,1,CTS-v0.05,5,0.6706,0.0575,0.5078,0.001452,0.000,9.8
+price_drop,1,CTS-v0.1,5,0.7917,0.0268,0.6347,0.000448,0.129,7.4
+price_drop,1,CTS-v0.5,5,0.8126,0.0006,0.6689,0.000381,0.197,0.0
+price_drop,1,CTS-v1,5,0.7859,0.0007,0.6195,0.000417,0.142,0.0
+price_drop,1,DisCo,5,0.7969,0.0125,0.6200,0.000227,0.000,9.6
+price_drop,1,DisCo+Opt,5,0.8300,0.0129,0.6894,0.000256,0.185,5.0
+price_drop,1,DisCo+Opt-noBonus,5,0.8330,0.0035,0.6942,0.000245,0.230,7.2
+price_drop,1,DisCo+S,5,0.8421,0.0007,0.7149,0.000267,0.378,5.4
+price_drop,1,DisCo-homo,5,0.8171,0.0062,0.6617,0.000238,0.173,8.8
+price_drop,1,DisCo-homo+Boot,5,0.8163,0.0150,0.6605,0.000242,0.162,8.8
+price_drop,1,DisCo-homo-noBonus,5,0.8193,0.0071,0.6679,0.000255,0.211,8.2
+price_drop,1,DisCo-noBonus,5,0.8204,0.0086,0.6689,0.000243,0.229,7.0
+price_drop,1,LinUCB,5,0.8319,0.0005,0.7085,0.000389,0.294,0.0
+price_drop,1,LinUCB-a0.05,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+price_drop,1,LinUCB-a0.1,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+price_drop,1,LinUCB-a0.25,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+price_drop,1,LinUCB-a1,5,0.8251,0.0016,0.6960,0.000399,0.299,0.0
+price_drop,1,LinUCB-a2,5,0.8113,0.0008,0.6677,0.000392,0.245,0.0
+price_drop,1,NB1-noIPS,5,0.8169,0.0162,0.6795,0.000406,0.292,8.4
+price_drop,1,NeuralUCB-nu0.001,5,0.8064,0.0176,0.6569,0.000391,0.189,9.4
+price_drop,1,NeuralUCB-nu0.01,5,0.8065,0.0177,0.6574,0.000394,0.190,9.2
+price_drop,1,NeuralUCB-nu0.1,5,0.8120,0.0141,0.6619,0.000334,0.158,9.0
+price_drop,1,NeuralUCB-nu1,5,0.8234,0.0061,0.7032,0.000501,0.499,1.8
+degrade,1,CTS,5,0.8100,0.0013,0.6649,0.000393,0.106,0.0
+degrade,1,CTS-v0.05,5,0.6706,0.0575,0.5078,0.001452,0.000,9.8
+degrade,1,CTS-v0.1,5,0.7762,0.0250,0.6091,0.000495,0.080,6.8
+degrade,1,CTS-v0.5,5,0.7933,0.0008,0.6338,0.000413,0.084,0.0
+degrade,1,CTS-v1,5,0.7684,0.0011,0.5889,0.000456,0.075,0.0
+degrade,1,DisCo,5,0.7969,0.0125,0.6200,0.000227,0.000,9.6
+degrade,1,DisCo+Opt,5,0.8197,0.0005,0.6665,0.000236,0.008,5.4
+degrade,1,DisCo+Opt-noBonus,5,0.8194,0.0036,0.6635,0.000216,0.002,8.4
+degrade,1,DisCo+S,5,0.8195,0.0010,0.6655,0.000231,0.003,5.8
+degrade,1,DisCo-homo,5,0.8030,0.0134,0.6315,0.000222,0.000,9.4
+degrade,1,DisCo-homo+Boot,5,0.8035,0.0130,0.6325,0.000221,0.000,9.2
+degrade,1,DisCo-homo-noBonus,5,0.8034,0.0155,0.6328,0.000225,0.001,8.4
+degrade,1,DisCo-noBonus,5,0.8036,0.0134,0.6323,0.000217,0.001,8.0
+degrade,1,LinUCB,5,0.8102,0.0014,0.6670,0.000407,0.111,0.0
+degrade,1,LinUCB-a0.05,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+degrade,1,LinUCB-a0.1,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+degrade,1,LinUCB-a0.25,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+degrade,1,LinUCB-a1,5,0.8044,0.0007,0.6557,0.000408,0.093,0.0
+degrade,1,LinUCB-a2,5,0.7921,0.0006,0.6305,0.000403,0.078,0.0
+degrade,1,NB1-noIPS,5,0.8022,0.0144,0.6467,0.000375,0.079,8.2
+degrade,1,NeuralUCB-nu0.001,5,0.7966,0.0207,0.6359,0.000379,0.080,9.4
+degrade,1,NeuralUCB-nu0.01,5,0.7972,0.0197,0.6374,0.000382,0.081,9.2
+degrade,1,NeuralUCB-nu0.1,5,0.8034,0.0161,0.6436,0.000325,0.059,9.0
+degrade,1,NeuralUCB-nu1,5,0.7969,0.0125,0.6430,0.000438,0.116,1.4
+launch,1,CTS,5,0.8189,0.0010,0.6851,0.000413,0.133,0.0
+launch,1,CTS-v0.05,5,0.6739,0.0146,0.5745,0.001976,0.000,10.0
+launch,1,CTS-v0.1,5,0.7945,0.0026,0.6195,0.000265,0.000,7.8
+launch,1,CTS-v0.5,5,0.8019,0.0006,0.6549,0.000445,0.121,0.0
+launch,1,CTS-v1,5,0.7774,0.0008,0.6098,0.000481,0.100,0.0
+launch,1,DisCo,5,0.7969,0.0126,0.6200,0.000227,0.000,9.6
+launch,1,DisCo+Opt,5,0.8205,0.0011,0.6709,0.000262,0.028,5.8
+launch,1,DisCo+Opt-noBonus,5,0.8199,0.0018,0.6651,0.000220,0.001,8.2
+launch,1,DisCo+S,5,0.8194,0.0019,0.6662,0.000240,0.007,6.2
+launch,1,DisCo-homo,5,0.8041,0.0123,0.6341,0.000225,0.002,9.2
+launch,1,DisCo-homo+Boot,5,0.8038,0.0127,0.6347,0.000236,0.007,9.0
+launch,1,DisCo-homo-noBonus,5,0.8029,0.0149,0.6319,0.000226,0.000,8.2
+launch,1,DisCo-noBonus,5,0.8013,0.0145,0.6272,0.000214,0.000,7.8
+launch,1,LinUCB,5,0.8206,0.0005,0.6941,0.000462,0.173,0.0
+launch,1,LinUCB-a0.05,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+launch,1,LinUCB-a0.1,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+launch,1,LinUCB-a0.25,5,0.7114,0.0003,0.4311,0.000073,0.000,10.0
+launch,1,LinUCB-a1,5,0.8142,0.0011,0.6817,0.000465,0.161,0.0
+launch,1,LinUCB-a2,5,0.8005,0.0008,0.6546,0.000467,0.135,0.0
+launch,1,NB1-noIPS,5,0.7946,0.0279,0.6248,0.000309,0.005,8.2
+launch,1,NeuralUCB-nu0.001,5,0.7885,0.0403,0.6221,0.000395,0.017,9.4
+launch,1,NeuralUCB-nu0.01,5,0.7886,0.0403,0.6226,0.000398,0.018,9.2
+launch,1,NeuralUCB-nu0.1,5,0.8040,0.0148,0.6341,0.000227,0.007,9.0
+launch,1,NeuralUCB-nu1,5,0.7981,0.0167,0.6293,0.000293,0.030,1.6
+
+Paired difference vs DisCo+S (algorithm - DisCo+S; mean +- 95% CI, p):
+  stationary  CTS                    +0.0009 +- 0.0018  p=0.23
+  stationary  CTS-v0.05              -0.1492 +- 0.0570  p=0.0019
+  stationary  CTS-v0.1               -0.0340 +- 0.0160  p=0.0042
+  stationary  CTS-v0.5               -0.0166 +- 0.0012  p=2.4e-06
+  stationary  CTS-v1                 -0.0415 +- 0.0015  p=1.9e-07
+  stationary  DisCo                  -0.0229 +- 0.0129  p=0.0079
+  stationary  DisCo+Opt              +0.0006 +- 0.0023  p=0.51
+  stationary  DisCo+Opt-noBonus      -0.0005 +- 0.0031  p=0.68
+  stationary  DisCo-homo             -0.0156 +- 0.0122  p=0.024
+  stationary  DisCo-homo+Boot        -0.0160 +- 0.0123  p=0.022
+  stationary  DisCo-homo-noBonus     -0.0163 +- 0.0152  p=0.041
+  stationary  DisCo-noBonus          -0.0161 +- 0.0138  p=0.032
+  stationary  LinUCB                 +0.0019 +- 0.0012  p=0.011
+  stationary  LinUCB-a0.05           -0.1084 +- 0.0007  p=1.5e-10
+  stationary  LinUCB-a0.1            -0.1084 +- 0.0007  p=1.5e-10
+  stationary  LinUCB-a0.25           -0.1084 +- 0.0007  p=1.5e-10
+  stationary  LinUCB-a1              -0.0054 +- 0.0010  p=9.5e-05
+  stationary  LinUCB-a2              -0.0184 +- 0.0006  p=1.4e-07
+  stationary  NB1-noIPS              -0.0171 +- 0.0133  p=0.023
+  stationary  NeuralUCB-nu0.001      -0.0222 +- 0.0186  p=0.029
+  stationary  NeuralUCB-nu0.01       -0.0221 +- 0.0185  p=0.03
+  stationary  NeuralUCB-nu0.1        -0.0142 +- 0.0117  p=0.028
+  stationary  NeuralUCB-nu1          -0.0246 +- 0.0111  p=0.0035
+  price_drop  CTS                    -0.0108 +- 0.0014  p=3.1e-05
+  price_drop  CTS-v0.05              -0.1715 +- 0.0571  p=0.0011
+  price_drop  CTS-v0.1               -0.0504 +- 0.0269  p=0.0065
+  price_drop  CTS-v0.5               -0.0295 +- 0.0012  p=3.2e-07
+  price_drop  CTS-v1                 -0.0562 +- 0.0011  p=1.3e-08
+  price_drop  DisCo                  -0.0452 +- 0.0120  p=0.00048
+  price_drop  DisCo+Opt              -0.0121 +- 0.0126  p=0.056
+  price_drop  DisCo+Opt-noBonus      -0.0091 +- 0.0033  p=0.0016
+  price_drop  DisCo-homo             -0.0250 +- 0.0063  p=0.0004
+  price_drop  DisCo-homo+Boot        -0.0258 +- 0.0154  p=0.0095
+  price_drop  DisCo-homo-noBonus     -0.0228 +- 0.0071  p=0.00086
+  price_drop  DisCo-noBonus          -0.0216 +- 0.0083  p=0.0019
+  price_drop  LinUCB                 -0.0102 +- 0.0012  p=2.2e-05
+  price_drop  LinUCB-a0.05           -0.1307 +- 0.0008  p=1.6e-10
+  price_drop  LinUCB-a0.1            -0.1307 +- 0.0008  p=1.6e-10
+  price_drop  LinUCB-a0.25           -0.1307 +- 0.0008  p=1.6e-10
+  price_drop  LinUCB-a1              -0.0170 +- 0.0017  p=9.8e-06
+  price_drop  LinUCB-a2              -0.0308 +- 0.0009  p=9e-08
+  price_drop  NB1-noIPS              -0.0252 +- 0.0159  p=0.012
+  price_drop  NeuralUCB-nu0.001      -0.0357 +- 0.0172  p=0.0045
+  price_drop  NeuralUCB-nu0.01       -0.0356 +- 0.0173  p=0.0046
+  price_drop  NeuralUCB-nu0.1        -0.0301 +- 0.0135  p=0.0035
+  price_drop  NeuralUCB-nu1          -0.0187 +- 0.0064  p=0.0013
+  degrade     CTS                    -0.0095 +- 0.0023  p=0.00033
+  degrade     CTS-v0.05              -0.1489 +- 0.0572  p=0.0019
+  degrade     CTS-v0.1               -0.0433 +- 0.0256  p=0.0093
+  degrade     CTS-v0.5               -0.0262 +- 0.0015  p=1.1e-06
+  degrade     CTS-v1                 -0.0511 +- 0.0017  p=1.3e-07
+  degrade     DisCo                  -0.0225 +- 0.0130  p=0.0085
+  degrade     DisCo+Opt              +0.0003 +- 0.0008  p=0.45
+  degrade     DisCo+Opt-noBonus      -0.0001 +- 0.0032  p=0.93
+  degrade     DisCo-homo             -0.0165 +- 0.0126  p=0.022
+  degrade     DisCo-homo+Boot        -0.0160 +- 0.0122  p=0.022
+  degrade     DisCo-homo-noBonus     -0.0160 +- 0.0148  p=0.04
+  degrade     DisCo-noBonus          -0.0158 +- 0.0143  p=0.037
+  degrade     LinUCB                 -0.0093 +- 0.0020  p=0.0002
+  degrade     LinUCB-a0.05           -0.1081 +- 0.0009  p=3.9e-10
+  degrade     LinUCB-a0.1            -0.1081 +- 0.0009  p=3.9e-10
+  degrade     LinUCB-a0.25           -0.1081 +- 0.0009  p=3.9e-10
+  degrade     LinUCB-a1              -0.0151 +- 0.0015  p=1e-05
+  degrade     LinUCB-a2              -0.0274 +- 0.0013  p=5.2e-07
+  degrade     NB1-noIPS              -0.0172 +- 0.0145  p=0.03
+  degrade     NeuralUCB-nu0.001      -0.0228 +- 0.0207  p=0.038
+  degrade     NeuralUCB-nu0.01       -0.0223 +- 0.0198  p=0.035
+  degrade     NeuralUCB-nu0.1        -0.0160 +- 0.0163  p=0.052
+  degrade     NeuralUCB-nu1          -0.0226 +- 0.0134  p=0.0096
+  launch      CTS                    -0.0005 +- 0.0019  p=0.5
+  launch      CTS-v0.05              -0.1455 +- 0.0130  p=6.3e-06
+  launch      CTS-v0.1               -0.0249 +- 0.0030  p=2e-05
+  launch      CTS-v0.5               -0.0174 +- 0.0020  p=1.7e-05
+  launch      CTS-v1                 -0.0420 +- 0.0026  p=1.6e-06
+  launch      DisCo                  -0.0225 +- 0.0130  p=0.0088
+  launch      DisCo+Opt              +0.0011 +- 0.0015  p=0.12
+  launch      DisCo+Opt-noBonus      +0.0005 +- 0.0033  p=0.67
+  launch      DisCo-homo             -0.0153 +- 0.0120  p=0.024
+  launch      DisCo-homo+Boot        -0.0156 +- 0.0119  p=0.022
+  launch      DisCo-homo-noBonus     -0.0165 +- 0.0149  p=0.038
+  launch      DisCo-noBonus          -0.0181 +- 0.0156  p=0.032
+  launch      LinUCB                 +0.0012 +- 0.0020  p=0.16
+  launch      LinUCB-a0.05           -0.1080 +- 0.0018  p=8e-09
+  launch      LinUCB-a0.1            -0.1080 +- 0.0018  p=8e-09
+  launch      LinUCB-a0.25           -0.1080 +- 0.0018  p=8e-09
+  launch      LinUCB-a1              -0.0052 +- 0.0018  p=0.0014
+  launch      LinUCB-a2              -0.0189 +- 0.0016  p=5e-06
+  launch      NB1-noIPS              -0.0247 +- 0.0281  p=0.071
+  launch      NeuralUCB-nu0.001      -0.0308 +- 0.0403  p=0.1
+  launch      NeuralUCB-nu0.01       -0.0308 +- 0.0404  p=0.1
+  launch      NeuralUCB-nu0.1        -0.0154 +- 0.0151  p=0.048
+  launch      NeuralUCB-nu1          -0.0213 +- 0.0174  p=0.027
+
+Paired difference vs LinUCB (algorithm - LinUCB; mean +- 95% CI, p):
+  stationary  CTS                    -0.0010 +- 0.0018  p=0.2
+  stationary  CTS-v0.05              -0.1511 +- 0.0578  p=0.0019
+  stationary  CTS-v0.1               -0.0359 +- 0.0165  p=0.0038
+  stationary  CTS-v0.5               -0.0185 +- 0.0010  p=8.9e-07
+  stationary  CTS-v1                 -0.0434 +- 0.0012  p=5e-08
+  stationary  DisCo                  -0.0248 +- 0.0127  p=0.0056
+  stationary  DisCo+Opt              -0.0013 +- 0.0022  p=0.18
+  stationary  DisCo+Opt-noBonus      -0.0024 +- 0.0037  p=0.15
+  stationary  DisCo+S                -0.0019 +- 0.0012  p=0.011
+  stationary  DisCo-homo             -0.0175 +- 0.0118  p=0.015
+  stationary  DisCo-homo+Boot        -0.0179 +- 0.0122  p=0.015
+  stationary  DisCo-homo-noBonus     -0.0182 +- 0.0147  p=0.027
+  stationary  DisCo-noBonus          -0.0180 +- 0.0141  p=0.024
+  stationary  LinUCB-a0.05           -0.1103 +- 0.0009  p=4.6e-10
+  stationary  LinUCB-a0.1            -0.1103 +- 0.0009  p=4.6e-10
+  stationary  LinUCB-a0.25           -0.1103 +- 0.0009  p=4.6e-10
+  stationary  LinUCB-a1              -0.0073 +- 0.0008  p=1.8e-05
+  stationary  LinUCB-a2              -0.0203 +- 0.0011  p=7.5e-07
+  stationary  NB1-noIPS              -0.0190 +- 0.0137  p=0.018
+  stationary  NeuralUCB-nu0.001      -0.0241 +- 0.0189  p=0.024
+  stationary  NeuralUCB-nu0.01       -0.0240 +- 0.0188  p=0.024
+  stationary  NeuralUCB-nu0.1        -0.0161 +- 0.0123  p=0.022
+  stationary  NeuralUCB-nu1          -0.0265 +- 0.0115  p=0.0031
+  price_drop  CTS                    -0.0007 +- 0.0012  p=0.21
+  price_drop  CTS-v0.05              -0.1614 +- 0.0578  p=0.0015
+  price_drop  CTS-v0.1               -0.0403 +- 0.0270  p=0.014
+  price_drop  CTS-v0.5               -0.0193 +- 0.0004  p=2e-08
+  price_drop  CTS-v1                 -0.0460 +- 0.0006  p=2.6e-09
+  price_drop  DisCo                  -0.0350 +- 0.0127  p=0.0016
+  price_drop  DisCo+Opt              -0.0020 +- 0.0131  p=0.7
+  price_drop  DisCo+Opt-noBonus      +0.0011 +- 0.0038  p=0.48
+  price_drop  DisCo+S                +0.0102 +- 0.0012  p=2.2e-05
+  price_drop  DisCo-homo             -0.0148 +- 0.0060  p=0.0023
+  price_drop  DisCo-homo+Boot        -0.0157 +- 0.0148  p=0.043
+  price_drop  DisCo-homo-noBonus     -0.0127 +- 0.0073  p=0.0086
+  price_drop  DisCo-noBonus          -0.0115 +- 0.0086  p=0.021
+  price_drop  LinUCB-a0.05           -0.1206 +- 0.0005  p=3.2e-11
+  price_drop  LinUCB-a0.1            -0.1206 +- 0.0005  p=3.2e-11
+  price_drop  LinUCB-a0.25           -0.1206 +- 0.0005  p=3.2e-11
+  price_drop  LinUCB-a1              -0.0068 +- 0.0019  p=0.0006
+  price_drop  LinUCB-a2              -0.0206 +- 0.0009  p=3.8e-07
+  price_drop  NB1-noIPS              -0.0151 +- 0.0162  p=0.061
+  price_drop  NeuralUCB-nu0.001      -0.0255 +- 0.0177  p=0.016
+  price_drop  NeuralUCB-nu0.01       -0.0254 +- 0.0178  p=0.017
+  price_drop  NeuralUCB-nu0.1        -0.0199 +- 0.0145  p=0.019
+  price_drop  NeuralUCB-nu1          -0.0086 +- 0.0058  p=0.014
+  degrade     CTS                    -0.0002 +- 0.0019  p=0.78
+  degrade     CTS-v0.05              -0.1396 +- 0.0579  p=0.0026
+  degrade     CTS-v0.1               -0.0340 +- 0.0258  p=0.022
+  degrade     CTS-v0.5               -0.0169 +- 0.0016  p=7.3e-06
+  degrade     CTS-v1                 -0.0418 +- 0.0017  p=2.8e-07
+  degrade     DisCo                  -0.0132 +- 0.0124  p=0.041
+  degrade     DisCo+Opt              +0.0095 +- 0.0019  p=0.00016
+  degrade     DisCo+Opt-noBonus      +0.0092 +- 0.0040  p=0.0031
+  degrade     DisCo+S                +0.0093 +- 0.0020  p=0.0002
+  degrade     DisCo-homo             -0.0072 +- 0.0133  p=0.21
+  degrade     DisCo-homo+Boot        -0.0067 +- 0.0130  p=0.23
+  degrade     DisCo-homo-noBonus     -0.0067 +- 0.0154  p=0.29
+  degrade     DisCo-noBonus          -0.0065 +- 0.0137  p=0.26
+  degrade     LinUCB-a0.05           -0.0988 +- 0.0015  p=5.4e-09
+  degrade     LinUCB-a0.1            -0.0988 +- 0.0015  p=5.4e-09
+  degrade     LinUCB-a0.25           -0.0988 +- 0.0015  p=5.4e-09
+  degrade     LinUCB-a1              -0.0058 +- 0.0012  p=0.00019
+  degrade     LinUCB-a2              -0.0181 +- 0.0019  p=1.1e-05
+  degrade     NB1-noIPS              -0.0079 +- 0.0153  p=0.22
+  degrade     NeuralUCB-nu0.001      -0.0135 +- 0.0217  p=0.16
+  degrade     NeuralUCB-nu0.01       -0.0130 +- 0.0208  p=0.16
+  degrade     NeuralUCB-nu0.1        -0.0067 +- 0.0166  p=0.32
+  degrade     NeuralUCB-nu1          -0.0133 +- 0.0119  p=0.037
+  launch      CTS                    -0.0017 +- 0.0011  p=0.011
+  launch      CTS-v0.05              -0.1468 +- 0.0146  p=9.9e-06
+  launch      CTS-v0.1               -0.0262 +- 0.0024  p=7.1e-06
+  launch      CTS-v0.5               -0.0187 +- 0.0003  p=9.1e-09
+  launch      CTS-v1                 -0.0432 +- 0.0009  p=1.9e-08
+  launch      DisCo                  -0.0237 +- 0.0127  p=0.0067
+  launch      DisCo+Opt              -0.0002 +- 0.0014  p=0.76
+  launch      DisCo+Opt-noBonus      -0.0007 +- 0.0015  p=0.26
+  launch      DisCo+S                -0.0012 +- 0.0020  p=0.16
+  launch      DisCo-homo             -0.0165 +- 0.0120  p=0.019
+  launch      DisCo-homo+Boot        -0.0169 +- 0.0125  p=0.02
+  launch      DisCo-homo-noBonus     -0.0177 +- 0.0146  p=0.028
+  launch      DisCo-noBonus          -0.0194 +- 0.0149  p=0.022
+  launch      LinUCB-a0.05           -0.1093 +- 0.0006  p=1e-10
+  launch      LinUCB-a0.1            -0.1093 +- 0.0006  p=1e-10
+  launch      LinUCB-a0.25           -0.1093 +- 0.0006  p=1e-10
+  launch      LinUCB-a1              -0.0064 +- 0.0010  p=5.1e-05
+  launch      LinUCB-a2              -0.0201 +- 0.0012  p=1.1e-06
+  launch      NB1-noIPS              -0.0260 +- 0.0282  p=0.062
+  launch      NeuralUCB-nu0.001      -0.0321 +- 0.0404  p=0.092
+  launch      NeuralUCB-nu0.01       -0.0320 +- 0.0405  p=0.093
+  launch      NeuralUCB-nu0.1        -0.0166 +- 0.0148  p=0.036
+  launch      NeuralUCB-nu1          -0.0225 +- 0.0167  p=0.02
+
+Best LinUCB setting on stationary (lam1): LinUCB (0.8217)
+
+Best CTS setting on stationary (lam1): CTS (0.8207)

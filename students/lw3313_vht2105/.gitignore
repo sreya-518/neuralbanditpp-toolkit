@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+.venv/
+data/*
+!data/README.md
+results/**/raw/
+results_main/**/raw/

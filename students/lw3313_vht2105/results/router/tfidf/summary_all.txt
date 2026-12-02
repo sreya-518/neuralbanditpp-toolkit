@@ -1,0 +1,37 @@
+scenario,lambda,algorithm,runs,reward,reward_ci95,accuracy,cost_per_query,share_to_priciest_model,models_unused
+stationary,1,CTS,5,0.8227,0.0006,0.7001,0.000476,0.240,0.0
+stationary,1,DisCo+Opt,5,0.8232,0.0039,0.6858,0.000345,0.098,5.4
+stationary,1,DisCo+S,5,0.8210,0.0037,0.6744,0.000282,0.044,5.6
+stationary,1,LinUCB,5,0.8256,0.0005,0.7056,0.000474,0.240,0.0
+stationary,1,NB2-noIPS,5,0.8146,0.0022,0.6551,0.000226,0.007,6.4
+stationary,1,Random,5,0.7140,0.0008,0.5209,0.000830,0.091,0.0
+price_drop,1,CTS,5,0.8355,0.0005,0.7110,0.000348,0.314,0.0
+price_drop,1,DisCo+Opt,5,0.8378,0.0146,0.7096,0.000297,0.309,5.8
+price_drop,1,DisCo+S,5,0.8407,0.0072,0.7115,0.000261,0.337,5.4
+price_drop,1,LinUCB,5,0.8389,0.0011,0.7181,0.000350,0.330,0.0
+price_drop,1,NB2-noIPS,5,0.8353,0.0022,0.7003,0.000259,0.342,5.6
+price_drop,1,Random,5,0.7210,0.0009,0.5209,0.000697,0.091,0.0
+
+Paired difference vs DisCo+S (algorithm - DisCo+S; mean +- 95% CI, p):
+  stationary  CTS                    +0.0017 +- 0.0042  p=0.33
+  stationary  DisCo+Opt              +0.0021 +- 0.0015  p=0.017
+  stationary  LinUCB                 +0.0046 +- 0.0036  p=0.024
+  stationary  NB2-noIPS              -0.0064 +- 0.0048  p=0.021
+  stationary  Random                 -0.1071 +- 0.0045  p=3.2e-07
+  price_drop  CTS                    -0.0052 +- 0.0076  p=0.13
+  price_drop  DisCo+Opt              -0.0029 +- 0.0178  p=0.67
+  price_drop  LinUCB                 -0.0018 +- 0.0079  p=0.56
+  price_drop  NB2-noIPS              -0.0054 +- 0.0072  p=0.1
+  price_drop  Random                 -0.1197 +- 0.0073  p=1.4e-06
+
+Paired difference vs LinUCB (algorithm - LinUCB; mean +- 95% CI, p):
+  stationary  CTS                    -0.0029 +- 0.0008  p=0.00046
+  stationary  DisCo+Opt              -0.0024 +- 0.0036  p=0.14
+  stationary  DisCo+S                -0.0046 +- 0.0036  p=0.024
+  stationary  NB2-noIPS              -0.0110 +- 0.0024  p=0.00024
+  stationary  Random                 -0.1116 +- 0.0012  p=1.5e-09
+  price_drop  CTS                    -0.0034 +- 0.0011  p=0.00093
+  price_drop  DisCo+Opt              -0.0011 +- 0.0138  p=0.83
+  price_drop  DisCo+S                +0.0018 +- 0.0079  p=0.56
+  price_drop  NB2-noIPS              -0.0036 +- 0.0031  p=0.031
+  price_drop  Random                 -0.1179 +- 0.0014  p=1.8e-09

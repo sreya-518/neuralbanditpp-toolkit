@@ -1,0 +1,165 @@
+results folder: results
+
+== Forest Cover: accuracy on the last 100k steps, mean +- 95% CI
+stationary Random               0.1426 +- 0.0005  (n=10)
+stationary Banditron            0.5944 +- 0.0083  (n=10)
+stationary LinUCB               0.7207 +- 0.0012  (n=10)
+stationary CTS                  0.7205 +- 0.0014  (n=10)
+stationary NB1                  0.4490 +- 0.0423  (n=10)
+stationary NB2                  0.6335 +- 0.0233  (n=10)
+stationary NB3                  0.3265 +- 0.0678  (n=10)
+stationary NB1-noIPS            0.7840 +- 0.0020  (n=10)
+stationary NB2-noIPS            0.8125 +- 0.0023  (n=10)
+stationary NB3-noIPS            0.7289 +- 0.0066  (n=10)
+stationary NB2-eq1              0.7893 +- 0.0056  (n=10)
+stationary NB3-eq1              0.7301 +- 0.0048  (n=10)
+stationary DisCo                0.8243 +- 0.0015  (n=10)
+stationary DisCo+eps            0.8180 +- 0.0012  (n=10)
+stationary DisCo+S              0.8264 +- 0.0011  (n=10)
+stationary DisCo+S-noBonus      0.8318 +- 0.0007  (n=10)
+stationary DisCo+S-uniform      0.7850 +- 0.0028  (n=10)
+stationary DisCo+S-noDiscount   0.8253 +- 0.0013  (n=10)
+stationary DisCo+S+Boot         0.8058 +- 0.0015  (n=10)
+drift      Random               0.1431 +- 0.0009  (n=10)
+drift      Banditron            0.5649 +- 0.0177  (n=10)
+drift      LinUCB               0.5417 +- 0.0508  (n=10)
+drift      CTS                  0.5622 +- 0.0530  (n=10)
+drift      NB1                  0.0241 +- 0.0250  (n=10)
+drift      NB2                  0.5043 +- 0.0398  (n=10)
+drift      NB3                  0.0241 +- 0.0284  (n=10)
+drift      NB1-noIPS            0.6468 +- 0.0745  (n=10)
+drift      NB2-noIPS            0.7107 +- 0.0062  (n=10)
+drift      NB3-noIPS            0.6702 +- 0.0126  (n=10)
+drift      NB2-eq1              0.6613 +- 0.0383  (n=10)
+drift      NB3-eq1              0.6684 +- 0.0148  (n=10)
+drift      DisCo                0.7799 +- 0.0023  (n=10)
+drift      DisCo+eps            0.7484 +- 0.0131  (n=10)
+drift      DisCo+S              0.7831 +- 0.0020  (n=10)
+drift      DisCo+S-noBonus      0.7887 +- 0.0023  (n=10)
+drift      DisCo+S-uniform      0.7473 +- 0.0012  (n=10)
+drift      DisCo+S-noDiscount   0.7735 +- 0.0019  (n=10)
+drift      DisCo+S+Boot         0.7666 +- 0.0013  (n=10)
+
+== Forest Cover: paired differences (A - B) on shared seeds
+stationary DisCo+S            - NB2-noIPS          +0.0139 +- 0.0022  p=2e-07
+stationary DisCo              - NB2-noIPS          +0.0118 +- 0.0024  p=1.2e-06
+stationary DisCo+S            - LinUCB             +0.1057 +- 0.0012  p=7.1e-18
+stationary DisCo+S-noBonus    - DisCo+S            +0.0054 +- 0.0012  p=3.9e-06
+stationary DisCo+S-uniform    - DisCo+S            -0.0414 +- 0.0022  p=1.3e-11
+stationary DisCo+S-noDiscount - DisCo+S            -0.0011 +- 0.0014  p=0.11
+stationary DisCo+S+Boot       - DisCo+S            -0.0206 +- 0.0009  p=2e-12
+stationary DisCo              - DisCo+S            -0.0021 +- 0.0013  p=0.0052
+stationary DisCo+eps          - DisCo+S            -0.0084 +- 0.0009  p=7.9e-09
+drift      DisCo+S            - NB2-noIPS          +0.0724 +- 0.0067  p=1.6e-09
+drift      DisCo              - NB2-noIPS          +0.0692 +- 0.0066  p=2.1e-09
+drift      DisCo+S            - LinUCB             +0.2414 +- 0.0505  p=1.9e-06
+drift      DisCo+S-noBonus    - DisCo+S            +0.0056 +- 0.0022  p=0.00029
+drift      DisCo+S-uniform    - DisCo+S            -0.0358 +- 0.0014  p=9.4e-13
+drift      DisCo+S-noDiscount - DisCo+S            -0.0096 +- 0.0026  p=1.6e-05
+drift      DisCo+S+Boot       - DisCo+S            -0.0165 +- 0.0023  p=5.2e-08
+drift      DisCo              - DisCo+S            -0.0032 +- 0.0018  p=0.0032
+drift      DisCo+eps          - DisCo+S            -0.0347 +- 0.0129  p=0.00018
+
+== Forest Cover: time per step (stationary)
+LinUCB       0.014 ms/step
+CTS          0.014 ms/step
+NB2          0.122 ms/step
+NB2-noIPS    0.128 ms/step
+DisCo        0.094 ms/step
+DisCo+S      0.106 ms/step
+
+== RouterBench (lambda = 1): mean reward per query +- 95% CI
+stationary  Random               0.7140 +- 0.0008  (n=5)
+stationary  LinUCB               0.8218 +- 0.0009  (n=5)
+stationary  NB2                  0.7893 +- 0.0099  (n=5)
+stationary  NB2-noIPS            0.8135 +- 0.0016  (n=5)
+stationary  NB3-eq1              0.8080 +- 0.0021  (n=5)
+stationary  DisCo                0.7969 +- 0.0125  (n=5)
+stationary  DisCo-noBonus        0.8037 +- 0.0134  (n=5)
+stationary  DisCo+eps            0.8194 +- 0.0022  (n=5)
+stationary  DisCo+S              0.8197 +- 0.0009  (n=5)
+stationary  DisCo+S-noBonus      0.8189 +- 0.0038  (n=5)
+stationary  DisCo+S-uniform      0.8137 +- 0.0015  (n=5)
+stationary  DisCo+S-noDiscount   0.8191 +- 0.0009  (n=5)
+stationary  DisCo+S+Boot         0.8204 +- 0.0012  (n=5)
+price_drop  Random               0.7210 +- 0.0009  (n=5)
+price_drop  LinUCB               0.8319 +- 0.0008  (n=5)
+price_drop  NB2                  0.8034 +- 0.0135  (n=5)
+price_drop  NB2-noIPS            0.8313 +- 0.0020  (n=5)
+price_drop  NB3-eq1              0.8312 +- 0.0026  (n=5)
+price_drop  DisCo                0.7969 +- 0.0125  (n=5)
+price_drop  DisCo-noBonus        0.8192 +- 0.0088  (n=5)
+price_drop  DisCo+eps            0.8405 +- 0.0036  (n=5)
+price_drop  DisCo+S              0.8414 +- 0.0022  (n=5)
+price_drop  DisCo+S-noBonus      0.8299 +- 0.0143  (n=5)
+price_drop  DisCo+S-uniform      0.8349 +- 0.0027  (n=5)
+price_drop  DisCo+S-noDiscount   0.8400 +- 0.0025  (n=5)
+price_drop  DisCo+S+Boot         0.8409 +- 0.0010  (n=5)
+degrade     Random               0.7009 +- 0.0007  (n=5)
+degrade     LinUCB               0.8104 +- 0.0011  (n=5)
+degrade     NB2                  0.7864 +- 0.0151  (n=5)
+degrade     NB2-noIPS            0.8133 +- 0.0015  (n=5)
+degrade     NB3-eq1              0.8078 +- 0.0019  (n=5)
+degrade     DisCo                0.7969 +- 0.0125  (n=5)
+degrade     DisCo-noBonus        0.8037 +- 0.0134  (n=5)
+degrade     DisCo+eps            0.8189 +- 0.0030  (n=5)
+degrade     DisCo+S              0.8194 +- 0.0007  (n=5)
+degrade     DisCo+S-noBonus      0.8181 +- 0.0040  (n=5)
+degrade     DisCo+S-uniform      0.8134 +- 0.0017  (n=5)
+degrade     DisCo+S-noDiscount   0.8190 +- 0.0010  (n=5)
+degrade     DisCo+S+Boot         0.8188 +- 0.0014  (n=5)
+launch      Random               0.7137 +- 0.0005  (n=5)
+launch      LinUCB               0.8206 +- 0.0005  (n=5)
+launch      NB2                  0.7889 +- 0.0102  (n=5)
+launch      NB2-noIPS            0.8133 +- 0.0016  (n=5)
+launch      NB3-eq1              0.8075 +- 0.0020  (n=5)
+launch      DisCo                0.7969 +- 0.0126  (n=5)
+launch      DisCo-noBonus        0.8018 +- 0.0139  (n=5)
+launch      DisCo+eps            0.8195 +- 0.0024  (n=5)
+launch      DisCo+S              0.8197 +- 0.0015  (n=5)
+launch      DisCo+S-noBonus      0.8201 +- 0.0024  (n=5)
+launch      DisCo+S-uniform      0.8142 +- 0.0010  (n=5)
+launch      DisCo+S-noDiscount   0.8194 +- 0.0016  (n=5)
+launch      DisCo+S+Boot         0.8186 +- 0.0033  (n=5)
+
+== RouterBench (lambda = 1): paired differences (A - B) in reward
+stationary  DisCo+S            - LinUCB             -0.0021 +- 0.0012  p=0.0078
+stationary  DisCo+S            - NB2-noIPS          +0.0062 +- 0.0015  p=0.00036
+stationary  DisCo+S-noBonus    - DisCo+S            -0.0008 +- 0.0038  p=0.61
+stationary  DisCo+S-uniform    - DisCo+S            -0.0060 +- 0.0019  p=0.00097
+stationary  DisCo+S-noDiscount - DisCo+S            -0.0006 +- 0.0005  p=0.027
+stationary  DisCo+S+Boot       - DisCo+S            +0.0007 +- 0.0013  p=0.22
+stationary  DisCo              - DisCo+S            -0.0228 +- 0.0132  p=0.0086
+stationary  DisCo              - NB2-noIPS          -0.0166 +- 0.0133  p=0.026
+price_drop  DisCo+S            - LinUCB             +0.0095 +- 0.0020  p=0.00019
+price_drop  DisCo+S            - NB2-noIPS          +0.0100 +- 0.0026  p=0.00043
+price_drop  DisCo+S-noBonus    - DisCo+S            -0.0115 +- 0.0134  p=0.075
+price_drop  DisCo+S-uniform    - DisCo+S            -0.0065 +- 0.0046  p=0.017
+price_drop  DisCo+S-noDiscount - DisCo+S            -0.0013 +- 0.0021  p=0.16
+price_drop  DisCo+S+Boot       - DisCo+S            -0.0004 +- 0.0026  p=0.67
+price_drop  DisCo              - DisCo+S            -0.0444 +- 0.0145  p=0.001
+price_drop  DisCo              - NB2-noIPS          -0.0344 +- 0.0130  p=0.0018
+degrade     DisCo+S            - LinUCB             +0.0090 +- 0.0016  p=0.00011
+degrade     DisCo+S            - NB2-noIPS          +0.0061 +- 0.0013  p=0.00018
+degrade     DisCo+S-noBonus    - DisCo+S            -0.0013 +- 0.0036  p=0.39
+degrade     DisCo+S-uniform    - DisCo+S            -0.0060 +- 0.0018  p=0.00074
+degrade     DisCo+S-noDiscount - DisCo+S            -0.0003 +- 0.0006  p=0.2
+degrade     DisCo+S+Boot       - DisCo+S            -0.0006 +- 0.0012  p=0.22
+degrade     DisCo              - DisCo+S            -0.0225 +- 0.0129  p=0.0085
+degrade     DisCo              - NB2-noIPS          -0.0164 +- 0.0133  p=0.027
+launch      DisCo+S            - LinUCB             -0.0010 +- 0.0016  p=0.18
+launch      DisCo+S            - NB2-noIPS          +0.0064 +- 0.0022  p=0.0012
+launch      DisCo+S-noBonus    - DisCo+S            +0.0005 +- 0.0024  p=0.61
+launch      DisCo+S-uniform    - DisCo+S            -0.0055 +- 0.0024  p=0.0032
+launch      DisCo+S-noDiscount - DisCo+S            -0.0002 +- 0.0006  p=0.35
+launch      DisCo+S+Boot       - DisCo+S            -0.0011 +- 0.0039  p=0.49
+launch      DisCo              - DisCo+S            -0.0227 +- 0.0131  p=0.0086
+launch      DisCo              - NB2-noIPS          -0.0164 +- 0.0140  p=0.031
+
+== RouterBench routing overhead (stationary, lambda = 1)
+Random       0.006 +- 0.004 ms/query
+LinUCB       0.091 +- 0.007 ms/query
+NB2          0.487 +- 0.029 ms/query
+NB2-noIPS    0.449 +- 0.054 ms/query
+DisCo        0.376 +- 0.033 ms/query
+DisCo+S      0.438 +- 0.063 ms/query
