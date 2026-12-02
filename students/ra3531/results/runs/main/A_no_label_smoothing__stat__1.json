@@ -1,0 +1,1 @@
+{"config": "A_no_label_smoothing", "setting": "stat", "seed": 1, "heldout": 0.9140813920466769, "tail": 0.95132, "cum_reward": 2054594, "adaptation_steps": NaN, "seconds": 120.71352028846741, "us_per_step": 52.484139255855396, "params": 641705, "encoding": "multires"}

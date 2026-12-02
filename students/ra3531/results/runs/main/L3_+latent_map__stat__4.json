@@ -1,0 +1,1 @@
+{"config": "L3_+latent_map", "setting": "stat", "seed": 4, "heldout": 0.8432226362486338, "tail": 0.84532, "cum_reward": 1793908, "adaptation_steps": NaN, "seconds": 101.97684001922607, "us_per_step": 44.3377565300983, "params": 556500, "encoding": "multires"}

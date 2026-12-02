@@ -1,0 +1,1 @@
+{"scenario": "tool", "config": "pertool_ucb_reprobe", "seed": 8, "cum_net": 876086.875, "tail_acc": 0.90877, "post_0_5k": 0.8380851745605469, "post_5_20k": 0.869799792766571, "post_20_50k": 0.8732420802116394, "strong_tool_use": 0.587476, "strong_tool_use_after_rename": 0.58588, "triggers": 1, "seconds": 13.320590734481812}

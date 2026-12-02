@@ -1,0 +1,1 @@
+{"config": "llm_only_naive", "seed": 7, "scenario": "nochange", "rag": "rag", "cost": 0.05, "replay": 0, "cum_net": 37765.99609375, "first_5k": 3831.99951171875, "first_half": 18976.546875, "second_half": 18789.44921875, "acc_last_10k": 0.8007, "llm_use_first_half": 1.0, "llm_use_after_change": 1.0, "triggers": 0, "seconds": 0.3570249080657959}

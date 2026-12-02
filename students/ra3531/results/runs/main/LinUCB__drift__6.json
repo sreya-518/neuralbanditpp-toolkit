@@ -1,0 +1,1 @@
+{"config": "LinUCB", "setting": "drift", "seed": 6, "heldout": 0.38361315972909477, "tail": 0.33551, "cum_reward": 939536, "adaptation_steps": 200000.0, "seconds": 75.1374979019165, "us_per_step": 32.66847734865935, "params": 62510, "encoding": "paper"}

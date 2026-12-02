@@ -1,0 +1,1 @@
+{"scenario": "both", "config": "hybrid_ucb", "seed": 1, "cum_net": 811446.875, "tail_acc": 0.89825, "post_0_5k": 0.5862669944763184, "post_5_20k": 0.7199187278747559, "post_20_50k": 0.7791872620582581, "strong_tool_use": 0.364036, "strong_tool_use_after_rename": 0.00476, "triggers": 0, "seconds": 26.329466342926025}

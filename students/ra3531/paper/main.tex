@@ -1,0 +1,319 @@
+%% NeuralBandit++ -- Deep Learning final project paper (ACM Web Conference / sigconf format)
+\documentclass[sigconf]{acmart}
+
+%% Course submission: no ACM copyright block or reference format box.
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[Deep Learning for Data Science Final Project]{Columbia University}{December 2026}{New York, NY, USA}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\begin{document}
+
+\title[NeuralBandit++]{NeuralBandit++: Neural Contextual Bandits that Recover from Drift and Learn When to Call a Tool or an LLM}
+
+\author{Rahima Abbasova}
+\affiliation{%
+  \institution{Columbia University}
+  \city{New York}
+  \state{NY}
+  \country{USA}}
+\email{ra3531@columbia.edu}
+
+\begin{abstract}
+NeuralBandit (Allesiardo et al., 2014) learns a contextual bandit policy with one small neural network per action and uses EXP3 to choose among a committee of networks. I reproduce it on the Forest Cover Type data set and find four weak points: a coarse input encoding that caps even supervised learning at 87.6\%, per-action networks that share nothing, slow recovery (about 28k steps) when the meaning of the labels changes, and no application of external knowledge such as tools or large language models (LLMs). I propose NeuralBandit++, which combines (i) a multi-resolution encoding, (ii) one shared network with a softmax output trained by a complementary-label loss with capped importance weights, and (iii) a latent label map that keeps the network's labels stable and follows label drift in a small table. NeuralBandit++ increases the held-out accuracy from 78.5\% (NB1) to 91.7\% without drift and from 73.6\% to 91.4\% under the paper's label drift, recovering from each drift in 4.3k steps instead of 28k. For LLM agents and bandits, I turn it into a cost-aware agent that decides, at each round, whether to answer with its own network or to pay for a classical tool or an LLM (Claude Haiku~5.5 with retrieval-augmented prompts). Per-tool label maps, optimistic map selection, and abandonment-aware re-probing let the agent keep using a tool whose outputs change meaning. When the LLM's class numbering changes, a naive agent drops to 2.6\% accuracy, while my agent ends at 85\%. Finally, the same method, with the same settings, diagnoses electric-vehicle battery-pack faults from bandit feedback (CH-BatteryGen, 1,000 vehicles), reaching 91.8\% accuracy and a macro-F1 of 80.8, close to a random forest trained with all labels (81.6).
+\end{abstract}
+
+
+\keywords{contextual bandits, neural networks, concept drift, tool selection, LLM agents, battery fault diagnosis}
+\maketitle
+%% ------------------------------------------------------------------------
+\section{Introduction}
+
+In a contextual bandit, a learner sees a context $x_t$, chooses one of $K$ actions, and observes the reward of that action only. It must learn while it acts, trading exploration against exploitation. Contextual bandits are used for news and product recommendation on the Web \cite{li2010linucb,bouneffouf2020survey}, and, more recently, for choosing which tool or which LLM should answer a request \cite{chen2024frugalgpt,ong2025routellm}.
+
+NeuralBandit \cite{allesiardo2014neural} was one of the first neural contextual bandits. NB1 trains one single-hidden-layer network per action to predict the probability that this action is rewarded, explores with $\epsilon$-greedy, and updates only the network of the played action. NB2 and NB3 train a committee of such networks with different sizes and learning rates and use EXP3 \cite{auer2002exp3} to choose among them. The paper showed that these networks beat LinUCB \cite{li2010linucb} and Banditron \cite{kakade2008banditron} on the Forest Cover Type data set, with and without label drift.
+
+I first reproduce NeuralBandit and then look for its weak points. I find four. First, its input encoding cuts every continuous feature into five bins, which limits any learner on these inputs to 87.6\% accuracy even with full labels. Second, the per-action networks share nothing, so what one action learns about the context is not available to the others, and the EXP3 committees (NB2, NB3) end up below a single network. Third, after the paper's label drift, NB1 needs about 28k steps to recover, because the whole network must relearn what each output means. Fourth, the method has no usage of action cost or of external knowledge, which is the central question for LLM agents: when is it worth calling an expensive model?
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A careful reproduction of NB1, NB2, NB3 and LinUCB on Covertype, with a held-out protocol and 10 seeds (Section~\ref{sec:repro}).
+\item NeuralBandit++, which combines a multi-resolution encoding, a shared network trained with a complementary-label loss and a capped importance weight, and a \emph{latent label map} for label drift. It improves held-out accuracy by 13 to 18 points and recovers from drift 6.5 times faster than NB1. A step-by-step ladder and remove-one ablations show what each part contributes (Sections~\ref{sec:method} and \ref{sec:results}).
+\item A tool-selection agent. A cost-aware router chooses between the agent's own network, classical tools and a real LLM. Hybrid label maps, optimistic (UCB) map selection and abandonment-aware re-probing keep it robust when a tool changes the meaning of its outputs (\emph{tool interface drift}), which I test with a real change to the LLM's prompt.
+\item An application to electric-vehicle (EV) battery-pack fault diagnosis on a 1,000-vehicle benchmark \cite{liu2026batteryfault}, including a change of battery chemistry during deployment.
+\end{itemize}
+All code, data preparation, scripts, results and figures are public (Section~\ref{sec:repro-statement}).
+
+%% ---------------------------------------------------------------------------------------------------------
+\section{Related Work}
+
+\paragraph{Contextual bandits.} LinUCB \cite{li2010linucb} and linear Thompson sampling \cite{agrawal2013thompson} assume rewards that are linear in the context. Banditron \cite{kakade2008banditron} learns a multiclass linear model from bandit feedback. Neural methods relax linearity: NeuralBandit \cite{allesiardo2014neural}, NeuralUCB \cite{zhou2020neuralucb} and Neural Thompson Sampling \cite{zhang2021neuralts}, and the empirical study of Riquelme et al. \cite{riquelme2018showdown}. Turning a multiclass data set into a bandit by rewarding the correct class is standard practice \cite{beygelzimer2011contextual,bietti2021bakeoff}; I follow the original paper and use it on Covertype \cite{blackard1999covertype}.
+
+\paragraph{Non-stationary bandits and drift.} Discounted and sliding-window UCB \cite{garivier2011switching} forget old rewards, and Besbes et al. \cite{besbes2014nonstationary} bound the regret under a variation budget. Concept-drift methods in general are surveyed by Gama et al. \cite{gama2014survey}. These methods forget and relearn the whole model. My latent label map exploits a special but common structure: after a relabeling the learned representation is still correct, and only the names of the outputs are wrong.
+
+\paragraph{Learning from partial labels.} An incorrect action in a multiclass bandit tells one class that the context does \emph{not} belong to, which is a complementary label \cite{ishida2017complementary}. I use this to update all outputs of a softmax network after a failure. I also use label smoothing \cite{szegedy2016rethinking}.
+
+\paragraph{LLM routing and tool use.} FrugalGPT \cite{chen2024frugalgpt} cascades LLMs to reduce cost, RouteLLM \cite{ong2025routellm} trains routers between a strong and a weak LLM from preference data, RouterBench \cite{hu2024routerbench} collects the answers of 11 LLMs for routing studies. Toolformer \cite{schick2023toolformer} teaches an LLM to call tools, and retrieval-augmented generation \cite{lewis2020rag} adds retrieved examples to the prompt. These routers are usually trained offline with full labels and assume that a tool's outputs keep their meaning. NeuralBandit++ learns online from bandit feedback and handles tools whose outputs change meaning.
+
+\paragraph{Battery fault diagnosis.} The Battery Fault benchmark \cite{liu2026batteryfault} provides charging and discharging data of 1,000 EVs with four fault labels and trains supervised deep models on it. I use it as an online diagnosis problem with only right/wrong feedback.
+
+%% ---------------------------------------------------------------------------------------------------------
+\section{Reproducing NeuralBandit}
+\label{sec:repro}
+
+\paragraph{Setup.} Covertype has 581,012 forest plots with 10 continuous and 44 binary features and 7 cover types. As in the paper, each continuous feature is cut into 5 equal-frequency bins, giving 94 binary inputs (12 active per row); the reward is 1 if the chosen action is the true class. The paper plays the shuffled data in a loop and reports the accuracy of the last 100k predictions, including rows already seen. I report the same number (\emph{tail accuracy}) and, in addition, a held-out accuracy, the agent learns online on the first 80\% of the shuffled rows (2.3M steps) and the final policy is evaluated on the last 20\%, which it never saw. Label drift follows the paper: every 500k steps all classes rotate ($1\to2, \dots, 7\to1$). I use the paper's settings: $\gamma=0.005$, $\gamma_{\text{model}}=0.1$, a committee of 15 networks (hidden sizes 1, 5, 25, 50, 100 $\times$ learning rates 0.01, 0.1, 1) for NB2/NB3, and 25 hidden units with learning rate 0.1 for NB1, LinUCB uses $\alpha=0.1$. Every result is the mean $\pm$ standard deviation over 10 seeds.
+
+\begin{table}[t]
+\caption{Reproduction on Covertype without drift. Tail = accuracy of the last 100k online predictions; held-out = final policy on 20\% unseen rows.}
+\label{tab:repro}
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & Paper (tail) & Mine (tail) & Mine (held-out) \\
+\midrule
+LinUCB & 72\% & 71.9 & 72.0 $\pm$ 0.0 \\
+NB1 & -- & 78.1 & 78.5 $\pm$ 0.4 \\
+NB2 & 76\% & 73.8 & 75.9 $\pm$ 2.7 \\
+NB3 & 73\% & 70.7 & 71.0 $\pm$ 0.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:repro} shows that LinUCB matches the paper exactly and NB2 and NB3 are within 2.5 points. Two observations motivate this work. (1) The single network NB1 is better than both committees, so the EXP3 model selection does not pay for its cost in these runs. (2) A supervised network trained with \emph{all} labels on the same 94 inputs reaches only 87.6\%: the encoding itself limits every method. Under label drift (Table~\ref{tab:main}), LinUCB collapses to 38.4\% because its statistics never forget, and NB1 needs about 28k steps to regain 90\% of its pre-drift accuracy after each rotation.
+
+%% ---------------------------------------------------------------------------------------------------------
+\section{NeuralBandit++}
+\label{sec:method}
+
+NeuralBandit++ changes three things in the learner (Sections~\ref{sec:enc}--\ref{sec:map}) and adds a tool-selection layer (Section~\ref{sec:agent}).
+
+\subsection{Multi-resolution encoding}
+\label{sec:enc}
+Each continuous feature is binned at 5, 10, 20 and 40 equal-frequency bins \emph{at the same time}, so a row activates one bin per resolution (42 active inputs out of 794). Coarse bins generalise early, fine bins allow precise decisions later. The inputs stay sparse and binary, so the cost per step grows only with the number of active inputs. With full labels this encoding reaches 92.9\% instead of 87.6\%.
+
+\subsection{Shared network and complementary-label loss}
+\label{sec:shared}
+Instead of $K$ separate networks, one network with a ReLU hidden layer ($H=800$) outputs a softmax $p=\mathrm{softmax}(W_2\,\mathrm{relu}(W_1x+b_1)+b_2)$ over the $K$ actions. The agent plays $a=\arg\max_k p_k$, with $\epsilon$-greedy exploration whose rate decreases linearly from 0.02 to 0.002 over the first 500k steps. Bandit feedback gives a target $q$ for the whole output:
+\begin{equation}
+q_k=\begin{cases}
+(1-\lambda)\,\mathbb{1}[k=a]+\lambda/K & \text{if } r=1,\\[2pt]
+\mathbb{1}[k\neq a]\;p_k/(1-p_a) & \text{if } r=0,
+\end{cases}
+\label{eq:target}
+\end{equation}
+with label smoothing $\lambda=0.05$. A success says the label is $a$, a failure is a complementary label \cite{ishida2017complementary}: the probability of $a$ is moved to the other actions in proportion to their current probability, so every failure still teaches the network about all actions. I minimise the cross-entropy $-\sum_k q_k\log p_k$, whose gradient with respect to the logits is $p-q$, scaled by the importance weight $w=\min(1/P(a),3)$, where $P(a)$ is the probability of having played $a$. The cap of 3 (instead of 30 in the original code) matters because rare exploratory rounds otherwise produce very large steps. The learning rate is $0.04/(1+2\cdot10^{-6}t)$.
+
+\subsection{Latent label map}
+\label{sec:map}
+Under the paper's drift the classes are renamed, but the plots do not change, the network's knowledge is still correct, only the names of its outputs are incorrect. Relearning the network takes tens of thousands of steps, relearning a $K\times K$ table of names takes a few thousand. The network therefore works in a stable \emph{latent} label space and a table $(S,F)$ counts successes and failures of playing action $a$ when the network answered $g$, discounted by 0.999 after each update and initialised to the identity. To act, the network's answer $g$ is translated into the action with the best sampled success rate in row $g$ (Thompson sampling, $\theta_{g,a}\sim\mathrm{Beta}(S_{ga}+1,F_{ga}+1)$). To learn, after playing $a$ the network is trained on the latent label $\ell=\arg\max_g S_{ga}/(S_{ga}+F_{ga}+1)$, i.e., the latent class that currently maps to $a$. Without drift the table stays the identity, after a rotation it is relearned within a few thousand steps while the network is untouched.
+
+\subsection{A cost-aware tool-selection agent}
+\label{sec:agent}
+At each round the agent can answer with its own NeuralBandit++ network for free or call one of several \emph{helpers}: frozen classical models or an LLM, each with a price $c_m$. The reward is $r-c_m$.
+
+\paragraph{Router.} A small MLP (256 hidden units) predicts, for each helper $m$, the probability $\hat s_m(x)$ that it will be right. It sees only what is free: the context and the agent's own prediction, never a tool's answer before paying for it. The agent calls $\arg\max_m \hat s_m(x)-c_m$ (with probability 0.02 a random helper) and trains only the output of the called helper.
+
+\paragraph{Tool interface drift.} A tool can change what its outputs \emph{mean}: an API renames its categories or a prompt update renumbers the classes. The tool is still good, but a naive agent sees it suddenly fail, stops calling it, and never learns that it could still use it. I address this with three mechanisms. (1) \emph{Hybrid label maps}: a shared map (for drift of the environment, learned from all helpers) and one map per tool (for a single renamed tool). When a success reveals the true label, the agent checks without extra calls which map would have been right for each helper and keeps the better one. (2) \emph{UCB map selection}: maps are read with an optimistic rule, mean success $+\,0.1\sqrt{\log(1+n_g)/(1+n_{ga})}$, which deviates from a clearly good mapping only when evidence is weak. Unlike Thompson sampling, it does not cost anything when nothing drifts. (3) \emph{Abandonment-aware re-probing}: if a tool's success rate falls below half of its best level while the agent's own network keeps at least 80\% of its best level, the problem is the tool, not the data. Its per-tool map is reset and it is called in a short burst (probability 0.3 per round, at most 3,000 calls) so the map can learn its new labels.
+
+\paragraph{LLM tool.} The LLM is Claude Haiku~5.5, called through the Message Batches API with a system prompt asking for one digit. Each plot is described in words (elevation, distances, hillshade, wilderness area, soil type) and the seven cover types are listed. The retrieval-augmented (RAG) version adds the 10 most similar labelled plots from a 30k-row knowledge base, with their cover type. All answers are cached, so experiments are reproducible without API calls.
+
+%% ---------------------------------------------------------------------------------------------------------
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Covertype.} Protocol as in Section~\ref{sec:repro} (2.3M steps, held-out on 20\% unseen rows, drift every 500k steps, 10 seeds). Baselines: NB1, NB2, NB3 and LinUCB with the paper's settings. Metrics: held-out accuracy, cumulative reward, and \emph{adaptation steps}, the mean number of steps after a drift until the 2k-step rolling accuracy is back at 90\% of its pre-drift level.
+
+\paragraph{Using simulated tools.} Three frozen tools: a random forest on the raw features (92.0\%, cost 0.05), kNN-5 (75.0\%, cost 0.01) and logistic regression (71.9\%, cost 0.004), trained on rows that the agent never sees. The agent's own network uses the paper's encoding with 400 hidden units, so the tools are worth paying for. 1M steps over 200k rows. Scenarios: \emph{stat} (no change), \emph{env} (all labels rotate every 250k steps), \emph{tool} (the strong tool renames its outputs at 300k steps), and \emph{both}. Metric: cumulative net reward.
+
+\paragraph{Using a real LLM.} 50k fresh plots, each seen once. Helpers: own network (free), the RAG LLM (cost 0.05), the zero-shot LLM (0.02) and kNN (0.01). In the \emph{change} scenario, the RAG tool switches at plot 25k to a second, real prompt in which the class list is reordered and renumbered, the LLM's answers are used as returned. 10 seeds.
+
+\paragraph{EV battery faults.} CH-BatteryGen \cite{liu2026batteryfault} contains 19,478 charging and discharging segments of 1,000 EVs (500 LFP and 500 NCM packs), sampled every 10~s, with each cell's voltage. Each vehicle has one label: normal (800), self-discharge (80), high internal resistance (60) or low capacity (60). One round is one segment, the action is the diagnosis (4 arms), and the reward says whether it was right. A fault sits in one cell, so I compute physics-based features of how each cell's voltage deviates from the pack median: the offset of the most deviant cell, the slope of its deviation against current (extra resistance) and against state of charge (capacity), its deviation at high and low state of charge, the cell spread, and the operating conditions (21 features plus charge/discharge and chemistry flags). I split \emph{by vehicle}: 20\% of the vehicles of every chemistry and fault group are held out (3,896 segments), and the agent learns online on the rest (500k steps). Settings: \emph{stat}; \emph{drift} (labels rotate every 125k steps); \emph{chem} (250k steps on LFP packs, then 250k on NCM packs). Since 80\% of the segments are normal, I report macro-F1 as well as accuracy. All methods keep their Covertype settings, with one rule for NeuralBandit++: its step size is scaled by 42 divided by the number of active inputs (86 here), so that the size of an update matches Covertype. 5 seeds.
+
+%% ---------------------------------------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig1_main_comparison.png}
+\caption{Held-out accuracy on Covertype (mean $\pm$ std). Orange: original methods and LinUCB; grey: the ladder from NB1 to NeuralBandit++, adding one change at a time; blue: NeuralBandit++. Dashed line: the same network trained with all labels.}
+\label{fig:main}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Covertype: held-out accuracy (\%), cumulative reward (millions, 2.3M steps), adaptation steps after a drift, speed and size. Ladder steps use 5 seeds, the others 10.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lcccccrr}
+\toprule
+Method & Held-out (stat) & Held-out (drift) & Reward (stat) & Reward (drift) & Adaptation steps & $\mu$s/step & Parameters \\
+\midrule
+NB1 \cite{allesiardo2014neural} & 78.5 $\pm$ 0.4 & 73.6 $\pm$ 0.6 & 1.735 & 1.626 & 28,235 & 3.5 & 16,625 \\
+NB2 \cite{allesiardo2014neural} & 75.9 $\pm$ 2.7 & 72.2 $\pm$ 1.7 & 1.650 & 1.542 & 28,283 & 4.4 & 361,095 \\
+NB3 \cite{allesiardo2014neural} & 71.0 $\pm$ 0.7 & 62.7 $\pm$ 12.6 & 1.589 & 1.472 & 50,023 & 19.4 & 361,095 \\
+LinUCB \cite{li2010linucb} & 72.0 $\pm$ 0.0 & 38.4 $\pm$ 0.0 & 1.651 & 0.940 & never & 35.1 & 62,510 \\
+\midrule
+NB1 with 100 hidden units & 79.1 $\pm$ 0.5 & 73.6 $\pm$ 0.6 & 1.732 & 1.618 & 22,953 & 11.7 & 66,500 \\
+\quad + multi-resolution encoding & 83.9 $\pm$ 0.4 & 75.3 $\pm$ 1.0 & 1.816 & 1.664 & 32,222 & 40.7 & 556,500 \\
+\quad + importance-weight cap 3 & 85.4 $\pm$ 0.1 & 71.0 $\pm$ 2.4 & 1.852 & 1.612 & 62,607 & 41.3 & 556,500 \\
+\quad + latent label map & 84.8 $\pm$ 0.3 & 82.2 $\pm$ 3.5 & 1.812 & 1.775 & 10,735 & 42.2 & 556,500 \\
+Shared network, no map & 91.7 $\pm$ 0.1 & 62.1 $\pm$ 7.5 & 2.078 & 1.652 & 164,162 & 51.7 & 641,705 \\
+\textbf{NeuralBandit++} (shared network + map) & \textbf{91.7 $\pm$ 0.1} & \textbf{91.4 $\pm$ 0.3} & 2.057 & \textbf{2.042} & \textbf{4,348} & 51.2 & 641,705 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Main comparison on Covertype}
+Figure~\ref{fig:main} and Table~\ref{tab:main} show the main results. NeuralBandit++ reaches 91.7\% held-out accuracy without drift, 13.2 points above NB1 and 1.2 points below the same network trained with all labels (92.9\%). Under label drift it keeps 91.4\%, 17.8 points above NB1, while LinUCB falls to 38.4\%. Its cumulative reward is 2.057M instead of 1.735M without drift and 2.042M instead of 1.626M with drift. Measured as in the original paper, against an offline classifier with 93\% accuracy, the cumulative regret falls by 80\% (from 0.40M to 0.08M) without drift and by 81\% (from 0.51M to 0.10M) with drift. The price is speed: 51~$\mu$s per step instead of 3.5, still about 20k decisions per second on one CPU core.
+
+The ladder in Table~\ref{tab:main} shows where the gains come from. The encoding adds 4.8 points; the weight cap adds 1.5 points without drift; the shared network adds the largest gain (from 85.4\% to 91.7\%). Without drift, the latent map costs 0.0 to 0.6 points, because the Thompson sampling of the table occasionally tries a wrong name. Under drift, it is what makes the shared network usable: without the map, the shared network recovers from a drift in 164k steps on average and ends at 62.1\%; with the map, in 4.3k steps and at 91.4\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_drift_recovery.png}
+\caption{Online accuracy under label drift (labels rotate every 500k steps; seed 0). Right: zoom on the first drift.}
+\label{fig:drift}
+\end{figure}
+
+\subsection{Recovery from label drift}
+Figure~\ref{fig:drift} shows the online accuracy over a whole run. NB1 drops to about 37\% after each rotation and needs tens of thousands of steps to recover. The shared network without a map is the most accurate learner before the first drift, but it then has to relearn all its outputs and does not fully recover before the next drift. NeuralBandit++ drops for a few thousand steps and returns to its previous level, then keeps improving across drifts (from 87\% before the first drift to 94\% at the end).
+
+\subsection{Ablations}
+Table~\ref{tab:ablation} removes one part of NeuralBandit++ at a time (3 seeds). The complementary-label loss and the weight cap are essential: without the first, a failure only lowers one output and the network collapses to 48.7\% (the frequency of the largest class); without the second, large importance weights make training unstable (67.4 $\pm$ 16.5\%). The encoding adds 5.8 points. Label smoothing and learning-rate decay add 0.2 to 0.6 points, and the exploration schedule makes no measurable difference.
+
+\begin{table}[t]
+\caption{Remove-one ablations of NeuralBandit++ on Covertype (held-out accuracy \%, 3 seeds).}
+\label{tab:ablation}
+\small
+\begin{tabular}{lcc}
+\toprule
+Variant & Stat & Drift \\
+\midrule
+NeuralBandit++ & 91.7 $\pm$ 0.1 & 91.4 $\pm$ 0.3 \\
+-- multi-resolution encoding (5 bins) & 85.9 $\pm$ 0.1 & 85.6 $\pm$ 0.3 \\
+-- complementary-label loss & 48.7 $\pm$ 0.0 & 48.7 $\pm$ 0.0 \\
+-- weight cap (cap 30) & 67.4 $\pm$ 16.5 & 58.5 $\pm$ 16.9 \\
+-- label smoothing & 91.4 $\pm$ 0.1 & 91.3 $\pm$ 0.1 \\
+-- learning-rate decay & 91.5 $\pm$ 0.1 & 90.8 $\pm$ 0.4 \\
+-- exploration schedule (fixed 0.02) & 91.7 $\pm$ 0.1 & 91.5 $\pm$ 0.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A limit of the map.} I also shift the meaning of the \emph{features} every 500k steps instead of renaming the labels. This is not a relabeling, and the map does not help: 80.5\% with it and 80.7\% without.
+
+\begin{table}[t]
+\caption{Using simulated tools: cumulative net reward (thousands, 1M steps, 10 seeds) and the share of rounds that call the strong tool after it renames its outputs.}
+\label{tab:track8}
+\small
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lccccc}
+\toprule
+Label maps & stat & env & tool & both & Tool use \\
+\midrule
+None & 876.3 & 785.8 & 834.0 & 812.7 & 0.01 \\
+Shared, Thompson & 866.2 & 831.2 & 822.1 & 800.4 & 0.01 \\
+Shared, UCB & 876.3 & 792.2 & 834.0 & 809.6 & 0.01 \\
+Hybrid, UCB & 876.3 & 797.5 & 834.0 & 814.2 & 0.01 \\
+Per-tool, UCB, re-probe & 876.3 & 861.6 & 876.2 & 860.3 & 0.59 \\
+Agreement realignment & 876.3 & 831.2 & 874.1 & 834.1 & 0.42 \\
+\textbf{Hybrid, UCB, re-probe} & \textbf{876.3} & \textbf{869.1} & \textbf{875.0} & \textbf{864.8} & \textbf{0.68} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Choosing between the own network and tools}
+Table~\ref{tab:track8} compares label-map variants for the tool agent. Without any map, the agent loses 10\% of its reward under environment drift and 5\% when the strong tool renames its outputs; after the rename it practically stops calling that tool (1\% of rounds). A single shared map with Thompson sampling (my first version) helps with environment drift but costs 1.2\% when nothing changes and does not help with a renamed tool. Switching to UCB removes the cost without drift, but neither a shared map nor a hybrid map alone brings the abandoned tool back. Once the tool is no longer called, its map receives no evidence. Re-probing solves this. The final agent (hybrid maps, UCB, re-probing) loses nothing without drift, recovers 83k of the 91k reward lost under environment drift, and calls the renamed tool again in 68\% of rounds. Realigning the tool by its agreement with the own network, an alternative I tried, works less well (834.1 vs 864.8 in \emph{both}) because the own network is less accurate than the tool it tries to correct.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig5_llm_tool.png}
+\caption{Left: accuracy of Claude Haiku 5.5 as a tool on 50k plots. Right: net reward per step (2k-step window, seed 0) when the LLM's class numbering changes at 25k plots.}
+\label{fig:llm}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Agent with a real LLM tool (RAG v2, cost 0.05; 50k plots, 10 seeds). Net reward in thousands; accuracy of the last 10k plots and share of LLM calls after the prompt change.}
+\label{tab:llm}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Agent & No change & Change & Acc. end & LLM use \\
+\midrule
+Own network only & 35.77 & 35.77 & 0.732 & 0.00 \\
+Always LLM, naive & 40.72 & 19.77 & 0.026 & 1.00 \\
+Always LLM, my maps & 40.72 & 40.64 & 0.861 & 1.00 \\
+Router, no map & 40.06 & 38.04 & 0.739 & 0.01 \\
+Router, shared Thompson & 39.47 & 37.37 & 0.722 & 0.00 \\
+\textbf{Router, final} & \textbf{40.06} & \textbf{39.34} & \textbf{0.849} & \textbf{0.74} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Applying a real LLM tool}
+Figure~\ref{fig:llm} (left) shows the LLM as a classifier. Zero-shot, Claude Haiku~5.5 reaches 47.3\%, below always guessing the most common class (48.8\%). With retrieved examples it reaches 80.8\%, and 86.8\% with a better retrieval (nearest neighbours by standardised raw measurements instead of shared binary features), above the agent's own network (73\%). After the prompt change, its answers read with the old numbering are right only 2.6\% of the time, but translated with the new numbering they are still 87.0\% correct. The tool is as good as before, its interface changed.
+
+Table~\ref{tab:llm} and Figure~\ref{fig:llm} (right) show the agents. Without a change, routing between the own network and the LLM tools earns 12\% more than the own network alone. With the change, a naive agent that always calls the LLM ends at 2.6\% accuracy and earns less than half its reward. The router without a map avoids this collapse but abandons the LLM (1\% of calls) and falls back to the accuracy of its own network (73.9\%). The final router learns the new numbering, keeps calling the LLM in 74\% of rounds, and ends at 84.9\% accuracy; its reward with the change (39.34k) is close to its reward without the change (40.06k). On this short stream the LLM is clearly better than the own network, so always calling it through the maps earns even more (40.64k). Routing pays off when the own network is competitive or the LLM is expensive.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig6_ev_battery.png}
+\caption{EV battery-pack fault diagnosis (CH-BatteryGen, 200 unseen vehicles, 5 seeds). Left and middle: macro-F1 without drift and under label drift. Right: accuracy on NCM vehicles after the fleet switches from LFP to NCM packs.}
+\label{fig:ev}
+\end{figure*}
+
+\begin{table}[t]
+\caption{EV battery-pack fault diagnosis: held-out accuracy (\%) and macro-F1 ($\times100$) on 200 unseen vehicles, 5 seeds. Chem: accuracy on NCM vehicles after an LFP$\to$NCM switch.}
+\label{tab:ev}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{Stat} & \multicolumn{2}{c}{Drift} & Chem \\
+Method & Acc. & F1 & Acc. & F1 & Acc. \\
+\midrule
+NB1 & 90.4 & 76.2 & 87.7 & 63.9 & 88.7 \\
+NB2 & 88.7 & 68.5 & 86.0 & 54.6 & 87.7 \\
+NB3 & 89.5 & 73.2 & 87.9 & 65.1 & 87.1 \\
+LinUCB & 89.4 & 71.8 & 86.6 & 59.3 & 85.7 \\
+NB++, paper encoding & 91.1 & 80.7 & 90.8 & 79.5 & 90.2 \\
+NB++, no map & 91.6 & 80.7 & 91.9 & 81.2 & 91.2 \\
+\textbf{NeuralBandit++} & \textbf{91.8} & \textbf{80.8} & \textbf{92.0} & \textbf{81.3} & 91.0 \\
+\midrule
+Random forest, all labels & 92.4 & 81.6 & -- & -- & -- \\
+Always ``normal'' & 80.0 & 22.2 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Application: EV battery-pack fault diagnosis}
+Table~\ref{tab:ev} and Figure~\ref{fig:ev} show the results on the battery data. NeuralBandit++ reaches 91.8\% accuracy and a macro-F1 of 80.8 on vehicles it never saw, against 90.4\% and 76.2 for NB1 and 89.4\% and 71.8 for LinUCB. A random forest trained with \emph{all} labels on the same features reaches 92.4\% and 81.6, so with right/wrong feedback only, NeuralBandit++ is within 0.6 points of supervised learning. The gap grows under label drift: NeuralBandit++ keeps a macro-F1 of 81.3, while NB1 falls to 63.9 and LinUCB to 59.3. When the fleet switches from LFP to NCM packs, NeuralBandit++ reaches 91.0\% on NCM vehicles, a random forest trained on LFP packs only and applied to NCM packs gets 81.1\% (macro-F1 30.3), so learning online after the switch is important. On this data the latent map adds little (80.7 vs 80.8 without drift), and the multi-resolution encoding adds 0.1 to 1.8 F1 points. Most remaining errors are mild self-discharge and low-capacity packs that are diagnosed as normal.
+
+\subsection{Routing among real LLMs at scale}
+To test the router on saved answers of real LLMs, I use the RouteLLM data \cite{ong2025routellm}: 14,042 MMLU questions answered by GPT-4 and Mixtral-8x7B (the first 10\% are used only to fit the text features, each question is seen once). The context is the question text (TF-IDF, 10 SVD components, binned like Covertype, plus the MMLU subject), and the reward is correctness minus a price proportional to each model's cost. Learning from bandit feedback only, the online router matches the best single model in hindsight (net reward 0.706 vs 0.707). When the strong model is silently replaced by the weak one halfway through, the router reduces its calls from 46\% to 10\% within 2k questions and keeps 0.675 per question, while a router trained offline with all labels and then frozen falls to 0.636.
+
+%% ---------------------------------------------------------------------------------------------------------
+\section{Discussion, Limitations and Future Work}
+
+\paragraph{What made the difference.} Most of the accuracy comes from representation and parameter sharing (encoding and shared network), and most of the robustness to drift comes from separating \emph{what} the network knows from \emph{how} its outputs are named (the latent label map). The same idea, applied per tool, makes a tool-using agent robust to tools that change their interface.
+
+\paragraph{Limitations.} (1) The latent map helps only when labels or tool outputs are renamed; it does not help when the features themselves change meaning (80.5\% vs 80.7\%), and its Thompson sampling costs up to 0.6 points when nothing drifts on Covertype. (2) The label drift of the original paper is synthetic; real drift is often more gradual. (3) NeuralBandit++ is about 15 times slower per step than NB1 and has 39 times more parameters. (4) The LLM experiments use one model and one kind of interface change (a renumbered class list), on short streams where the LLM is much better than the own network, always calling the LLM through my maps beats routing. (5) The battery data is generated by a model calibrated on real fleet data, not raw telemetry, and my features, not the learner, now limit accuracy: NeuralBandit++ is close to the supervised random forest. On this data, NB1 regains its (lower) pre-drift level faster than NeuralBandit++ after a rotation (2.4k vs 6.7k steps). (6) In the LLM-routing test, the router matches the best single model but stays far from the per-question oracle (0.840), like other routers; re-probing never triggers on these short streams because it waits 20k steps before it can fire.
+
+\paragraph{Future work.} Uncertainty-based exploration for the shared network; learned rather than hand-crafted features for battery data; routing among many LLMs (e.g., RouterBench \cite{hu2024routerbench}) with interface changes such as answer formats or coarser label sets; and a theoretical analysis of the latent map under relabeling drift.
+
+\section{Conclusion}
+I reproduced NeuralBandit and showed that its encoding, its separate per-action networks and its slow recovery from label drift limit it. NeuralBandit++ fixes these with a multi-resolution encoding, a shared network trained with a complementary-label loss, and a latent label map, raising held-out accuracy on Covertype from 78.5\% to 91.7\% and recovering from drift 6.5 times faster. As an agent, it learns when to pay for a tool or an LLM and keeps using a tool whose outputs change meaning, which I verified with a real change to an LLM's prompt. The same method, with the same settings, diagnoses EV battery-pack faults from right/wrong feedback almost as well as a supervised model.
+
+\section{Reproducibility}
+\label{sec:repro-statement}
+{\sloppy Code, data preparation, experiment scripts, cached LLM answers, per-run results, tables and figures are available at \url{https://github.com/rahimaabbasova/neuralbandit-reproduction}. The notebook \texttt{NeuralBandit\_Reproduction.ipynb} reproduces Part~1, and \texttt{02\_neuralbandit\_pp.ipynb} contains all NeuralBandit++ code with explanations; \texttt{experiments/run\_all.sh} reruns every experiment.\par}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

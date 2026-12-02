@@ -1,0 +1,25 @@
+{
+ "random_forest": {
+  "acc": 0.9240246406570842,
+  "macro_f1": 0.8155341245612684
+ },
+ "rf_LFP_to_NCM": {
+  "acc": 0.8106540084388185,
+  "macro_f1": 0.30347160732333395
+ },
+ "majority": {
+  "acc": 0.8000513347022588,
+  "macro_f1": 0.2222301440182518
+ },
+ "n_segments": 19478,
+ "n_online_segments": 15582,
+ "n_heldout_segments": 3896,
+ "n_vehicles": 1000,
+ "n_heldout_vehicles": 200,
+ "class_counts_segments": [
+  15586,
+  1513,
+  1179,
+  1200
+ ]
+}

@@ -1,0 +1,1 @@
+{"scenario": "env", "config": "shared_ucb", "seed": 1, "cum_net": 792728.75, "tail_acc": 0.79686, "post_0_5k": 0.5173154473304749, "post_5_20k": 0.7160388827323914, "post_20_50k": 0.7519585490226746, "strong_tool_use": 0.243912, "strong_tool_use_after_rename": null, "triggers": 0, "seconds": 25.84326481819153}

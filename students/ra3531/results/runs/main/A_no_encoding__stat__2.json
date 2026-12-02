@@ -1,0 +1,1 @@
+{"config": "A_no_encoding", "setting": "stat", "seed": 2, "heldout": 0.8587041642642617, "tail": 0.85621, "cum_reward": 1901763, "adaptation_steps": NaN, "seconds": 46.046950817108154, "us_per_step": 20.020413398742676, "params": 81705, "encoding": "paper"}

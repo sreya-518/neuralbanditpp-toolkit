@@ -1,0 +1,1 @@
+{"config": "router_FINAL", "seed": 0, "scenario": "change", "rag": "rag2", "cost": 0.02, "replay": 0, "cum_net": 39073.7734375, "first_5k": 3721.7958984375, "first_half": 20184.19140625, "second_half": 18889.58203125, "acc_last_10k": 0.8082, "llm_use_first_half": 0.65484, "llm_use_after_change": 0.29091304347826086, "triggers": 1, "seconds": 0.993659257888794}

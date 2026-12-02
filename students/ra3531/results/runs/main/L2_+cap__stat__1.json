@@ -1,0 +1,1 @@
+{"config": "L2_+cap", "setting": "stat", "seed": 1, "heldout": 0.8552533067132518, "tail": 0.85896, "cum_reward": 1847527, "adaptation_steps": NaN, "seconds": 91.14242625236511, "us_per_step": 39.6271418488544, "params": 556500, "encoding": "multires"}

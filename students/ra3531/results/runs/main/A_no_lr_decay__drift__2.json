@@ -1,0 +1,1 @@
+{"config": "A_no_lr_decay", "setting": "drift", "seed": 2, "heldout": 0.9033157491631025, "tail": 0.92588, "cum_reward": 2010010, "adaptation_steps": 3856.5, "seconds": 121.2142493724823, "us_per_step": 52.701847553253174, "params": 641705, "encoding": "multires"}

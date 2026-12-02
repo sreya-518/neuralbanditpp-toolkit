@@ -1,0 +1,1 @@
+{"config": "A_no_encoding", "setting": "drift", "seed": 0, "heldout": 0.8572842353467639, "tail": 0.85398, "cum_reward": 1889940, "adaptation_steps": 3127.25, "seconds": 46.65955662727356, "us_per_step": 20.286763750988506, "params": 81705, "encoding": "paper"}

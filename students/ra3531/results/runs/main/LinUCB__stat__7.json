@@ -1,0 +1,1 @@
+{"config": "LinUCB", "setting": "stat", "seed": 7, "heldout": 0.7204633271085944, "tail": 0.71855, "cum_reward": 1650635, "adaptation_steps": NaN, "seconds": 76.30973100662231, "us_per_step": 33.178143915922746, "params": 62510, "encoding": "paper"}

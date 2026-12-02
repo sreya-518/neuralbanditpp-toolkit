@@ -1,0 +1,1 @@
+{"config": "A_no_lr_decay", "setting": "stat", "seed": 1, "heldout": 0.9139350963400257, "tail": 0.94082, "cum_reward": 2035440, "adaptation_steps": NaN, "seconds": 118.81691694259644, "us_per_step": 51.659529105476715, "params": 641705, "encoding": "multires"}

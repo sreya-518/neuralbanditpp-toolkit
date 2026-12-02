@@ -1,0 +1,1 @@
+{"config": "llm_only_FINALmaps", "seed": 9, "scenario": "change", "rag": "rag", "cost": 0.05, "replay": 0, "cum_net": 37838.546875, "first_5k": 3833.99951171875, "first_half": 18973.8984375, "second_half": 18864.6484375, "acc_last_10k": 0.8051, "llm_use_first_half": 1.0, "llm_use_after_change": 1.0, "triggers": 1, "seconds": 0.38361287117004395}
