@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.DS_Store
+logs/
+results/
+results_game/
+results_game_check/
+data/*.gz
+data/*.pt

@@ -1,0 +1,3 @@
+ROOT="$PWD"
+export PYTHONPATH="$ROOT"
+export OMP_NUM_THREADS=1
