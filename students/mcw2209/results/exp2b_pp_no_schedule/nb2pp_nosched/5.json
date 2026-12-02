@@ -1,0 +1,63 @@
+{
+  "config": {
+    "env": {
+      "data": "data/processed/covertype_94.npz",
+      "horizon": 2500000,
+      "drift_every": null
+    },
+    "log_every": 1000,
+    "save_state_seeds": [
+      0
+    ],
+    "params": {
+      "hidden": [
+        1,
+        5,
+        25,
+        50,
+        100
+      ],
+      "lr": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "gamma_model": 0.1,
+      "iw_prob": "model",
+      "gamma": 0.005,
+      "init_scale": 0.5,
+      "bias": false,
+      "importance_weighting": "clipped",
+      "iw_clip": 10.0,
+      "net": {
+        "optimizer": "adamw",
+        "weight_decay": 0.01,
+        "adam_mode": "dense",
+        "lr_schedule": "none",
+        "schedule_tau": 10000,
+        "norm": "layernorm",
+        "dropout": 0.1,
+        "activation": "gelu"
+      }
+    },
+    "name": "exp2b_pp_no_schedule/nb2pp_nosched",
+    "algorithm": "nb2"
+  },
+  "seed": 5,
+  "offset": 128026,
+  "git": {
+    "commit": "5ff4a33cc2d69e9623e8f68dbaf8d585b26044b8",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "summary": {
+    "steps": 2500000,
+    "cumulative_reward": 1910660,
+    "regret_oracle93": 414340.0,
+    "regret_perfect": 589340.0,
+    "final_accuracy": 0.78667,
+    "wall_seconds": 2597.7927385939984,
+    "us_per_step": 1039.1170954375993,
+    "recovery_times": []
+  }
+}

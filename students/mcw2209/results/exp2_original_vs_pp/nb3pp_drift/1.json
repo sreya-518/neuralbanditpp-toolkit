@@ -1,0 +1,68 @@
+{
+  "config": {
+    "env": {
+      "data": "data/processed/covertype_94.npz",
+      "horizon": 2500000,
+      "drift_every": 500000
+    },
+    "log_every": 1000,
+    "save_state_seeds": [
+      0
+    ],
+    "params": {
+      "hidden": [
+        1,
+        5,
+        25,
+        50,
+        100
+      ],
+      "lr": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "gamma_model": 0.1,
+      "iw_prob": "model",
+      "gamma": 0.005,
+      "init_scale": 0.5,
+      "bias": false,
+      "importance_weighting": "clipped",
+      "iw_clip": 10.0,
+      "net": {
+        "optimizer": "adamw",
+        "weight_decay": 0.01,
+        "adam_mode": "dense",
+        "lr_schedule": "inverse_sqrt",
+        "schedule_tau": 10000,
+        "norm": "layernorm",
+        "dropout": 0.1,
+        "activation": "gelu"
+      }
+    },
+    "name": "exp2_original_vs_pp/nb3pp_drift",
+    "algorithm": "nb3"
+  },
+  "seed": 1,
+  "offset": 8930,
+  "git": {
+    "commit": "ecbfca6e635d4fe0d14b0b206627e4ed2914bec6",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "summary": {
+    "steps": 2500000,
+    "cumulative_reward": 1203898,
+    "regret_oracle93": 1121102.0,
+    "regret_perfect": 1296102.0,
+    "final_accuracy": 0.62068,
+    "wall_seconds": 2050.9784944229996,
+    "us_per_step": 820.3913977691998,
+    "recovery_times": [
+      262887.0,
+      215481.0,
+      NaN,
+      363303.0
+    ]
+  }
+}

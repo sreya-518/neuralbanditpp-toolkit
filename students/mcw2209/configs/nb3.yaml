@@ -1,0 +1,16 @@
+# NB3: paper's 15-model committee (C x lambda grid).
+name: nb3
+algorithm: nb3
+params:
+  hidden: [1, 5, 25, 50, 100]
+  lr: [0.01, 0.1, 1.0]
+  gamma: 0.005
+  gamma_model: 0.1
+  init_scale: 0.5
+  bias: false
+  importance_weighting: false  # reproduction baseline; see docs/assumptions.md A5
+  iw_prob: model         # each model's own P_m(arm); ablation: mixture
+env:
+  horizon: 2500000
+  drift_every: null
+log_every: 1000

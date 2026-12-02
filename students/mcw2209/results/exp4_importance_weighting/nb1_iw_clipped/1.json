@@ -1,0 +1,40 @@
+{
+  "config": {
+    "env": {
+      "data": "data/processed/covertype_94.npz",
+      "horizon": 2500000,
+      "drift_every": null
+    },
+    "log_every": 1000,
+    "save_state_seeds": [
+      0
+    ],
+    "params": {
+      "hidden": 25,
+      "lr": 0.1,
+      "gamma": 0.005,
+      "init_scale": 0.5,
+      "bias": false,
+      "importance_weighting": "clipped"
+    },
+    "name": "exp4_importance_weighting/nb1_iw_clipped",
+    "algorithm": "nb1"
+  },
+  "seed": 1,
+  "offset": 8930,
+  "git": {
+    "commit": "ecbfca6e635d4fe0d14b0b206627e4ed2914bec6",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "summary": {
+    "steps": 2500000,
+    "cumulative_reward": 1870764,
+    "regret_oracle93": 454236.0,
+    "regret_perfect": 629236.0,
+    "final_accuracy": 0.78248,
+    "wall_seconds": 70.47059771899876,
+    "us_per_step": 28.188239087599506,
+    "recovery_times": []
+  }
+}

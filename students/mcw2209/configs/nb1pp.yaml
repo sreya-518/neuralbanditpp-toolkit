@@ -1,0 +1,25 @@
+# NB1++: full NeuralBandit++ model (all modern toggles on). Provisional
+# composition; see docs/assumptions.md P-section. Leave-one-out ablations flip one key.
+name: nb1pp
+algorithm: nb1
+params:
+  hidden: 25
+  lr: 0.001
+  gamma: 0.005
+  init_scale: 0.5
+  bias: false
+  importance_weighting: clipped
+  iw_clip: 10.0
+  net:
+    optimizer: adamw            # sgd | adam | adamw
+    weight_decay: 0.01
+    adam_mode: dense            # exact Adam; 'lazy' touches active input columns only
+    lr_schedule: inverse_sqrt   # none | cosine | inverse_sqrt (decaying schedules risk drift)
+    schedule_tau: 10000
+    norm: layernorm             # none | layernorm (no BatchNorm at batch size 1)
+    dropout: 0.1
+    activation: gelu            # sigmoid | relu | gelu
+env:
+  horizon: 2500000
+  drift_every: null
+log_every: 1000

@@ -1,0 +1,56 @@
+{
+  "config": {
+    "env": {
+      "data": "data/processed/covertype_94.npz",
+      "horizon": 2500000,
+      "drift_every": 500000
+    },
+    "log_every": 1000,
+    "save_state_seeds": [
+      0
+    ],
+    "params": {
+      "hidden": 25,
+      "lr": 0.001,
+      "gamma": 0.005,
+      "init_scale": 0.5,
+      "bias": false,
+      "importance_weighting": "clipped",
+      "iw_clip": 10.0,
+      "net": {
+        "optimizer": "adamw",
+        "weight_decay": 0.01,
+        "adam_mode": "dense",
+        "lr_schedule": "inverse_sqrt",
+        "schedule_tau": 10000,
+        "norm": "none",
+        "dropout": 0.1,
+        "activation": "gelu"
+      }
+    },
+    "name": "exp3_leave_one_out/minus_layernorm_drift",
+    "algorithm": "nb1"
+  },
+  "seed": 1,
+  "offset": 8930,
+  "git": {
+    "commit": "ecbfca6e635d4fe0d14b0b206627e4ed2914bec6",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "summary": {
+    "steps": 2500000,
+    "cumulative_reward": 1695940,
+    "regret_oracle93": 629060.0,
+    "regret_perfect": 804060.0,
+    "final_accuracy": 0.71182,
+    "wall_seconds": 240.1505273469993,
+    "us_per_step": 96.06021093879973,
+    "recovery_times": [
+      134053.0,
+      226851.0,
+      212465.0,
+      216533.0
+    ]
+  }
+}

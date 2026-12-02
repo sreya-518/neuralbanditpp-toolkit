@@ -1,0 +1,37 @@
+{
+  "config": {
+    "env": {
+      "data": "data/processed/covertype_94.npz",
+      "horizon": 2500000,
+      "drift_every": null
+    },
+    "log_every": 1000,
+    "save_state_seeds": [
+      0
+    ],
+    "params": {
+      "delta": 0.05,
+      "reg": 1.0,
+      "refresh_every": 50000
+    },
+    "name": "exp1_reproduction/linucb",
+    "algorithm": "linucb"
+  },
+  "seed": 1,
+  "offset": 8930,
+  "git": {
+    "commit": "ecbfca6e635d4fe0d14b0b206627e4ed2914bec6",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "summary": {
+    "steps": 2500000,
+    "cumulative_reward": 1792932,
+    "regret_oracle93": 532068.0,
+    "regret_perfect": 707068.0,
+    "final_accuracy": 0.71889,
+    "wall_seconds": 106.40468443500004,
+    "us_per_step": 42.56187377400001,
+    "recovery_times": []
+  }
+}

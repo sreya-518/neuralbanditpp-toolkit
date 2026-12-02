@@ -1,0 +1,37 @@
+{
+  "config": {
+    "env": {
+      "data": "data/processed/covertype_94.npz",
+      "horizon": 2500000,
+      "drift_every": null
+    },
+    "log_every": 1000,
+    "save_state_seeds": [
+      0
+    ],
+    "params": {
+      "v": 0.5,
+      "reg": 1.0,
+      "refresh_every": 50000
+    },
+    "name": "exp1_reproduction/lints",
+    "algorithm": "lints"
+  },
+  "seed": 3,
+  "offset": 367937,
+  "git": {
+    "commit": "ecbfca6e635d4fe0d14b0b206627e4ed2914bec6",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "summary": {
+    "steps": 2500000,
+    "cumulative_reward": 1795127,
+    "regret_oracle93": 529873.0,
+    "regret_perfect": 704873.0,
+    "final_accuracy": 0.72138,
+    "wall_seconds": 99.48033686100007,
+    "us_per_step": 39.79213474440002,
+    "recovery_times": []
+  }
+}

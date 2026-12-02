@@ -1,0 +1,12 @@
+# Experiment 2b (H1-H3 follow-up): NB2++ / NB3++ without the inverse_sqrt LR schedule.
+# Added 2026-11-21 after exp3 showed the schedule is the most harmful ++ component under drift
+# (+8.1 pts when removed from NB1++). Everything else is the full ++ config. The NB1 counterpart
+# is exp3_leave_one_out/minus_schedule (identical overrides), so it is not rerun here.
+# NOTE: this variant was chosen after seeing exp3; the paper must say so.
+experiment: exp2b_pp_no_schedule
+seeds: 10
+settings: [stationary, drift]
+drift_every: 500000
+runs:
+  - {name: nb2pp_nosched, config: configs/nb2pp.yaml, set: {params.net.lr_schedule: none}}
+  - {name: nb3pp_nosched, config: configs/nb3pp.yaml, set: {params.net.lr_schedule: none}}

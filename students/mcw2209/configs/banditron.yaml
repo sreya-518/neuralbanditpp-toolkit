@@ -1,0 +1,9 @@
+# Banditron (Kakade et al. 2008). gamma = 0.005, as in Allesiardo et al. 2014, Sec. 5.
+name: banditron
+algorithm: banditron
+params:
+  gamma: 0.005
+env:
+  horizon: 2500000
+  drift_every: null
+log_every: 1000

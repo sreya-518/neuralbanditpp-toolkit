@@ -1,0 +1,12 @@
+# Experiment 5 (H3), stage 1: screen every cell of the ++ grid as a standalone NB1++
+# (3 seeds, stationary). Stage 2 (exp5b) reruns the best cell at 10 seeds, stationary
+# and drift, against NB2++/NB3++ from exp2. Selection uses the same stream; say so in the paper.
+experiment: exp5_single_vs_committee
+seeds: 3
+settings: [stationary]
+runs:
+  - name: "nb1pp_c{params.hidden}_lr{params.lr}"
+    config: configs/nb1pp.yaml
+    grid:
+      params.hidden: [1, 5, 25, 50, 100]
+      params.lr: [0.0001, 0.0003, 0.001]

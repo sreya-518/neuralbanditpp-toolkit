@@ -1,0 +1,14 @@
+# Single NeuralBandit1 model, one cell of the paper's grid (C=25, lambda=0.1).
+name: nb1_c25_lr0.1
+algorithm: nb1
+params:
+  hidden: 25
+  lr: 0.1
+  gamma: 0.005
+  init_scale: 0.5        # weights ~ U(-0.5, 0.5)
+  bias: false            # paper: N = dim(X)*C + C connections
+  importance_weighting: false  # reproduction baseline; see docs/assumptions.md A5
+env:
+  horizon: 2500000
+  drift_every: null
+log_every: 1000

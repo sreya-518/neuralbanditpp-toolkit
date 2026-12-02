@@ -1,0 +1,11 @@
+# Experiment 2 (H1, H2): original vs NeuralBandit++ for NB1/2/3, stationary and drift.
+# Original NB2/NB3 come from exp1_reproduction (same configs and seeds); not rerun here.
+experiment: exp2_original_vs_pp
+seeds: 10
+settings: [stationary, drift]
+drift_every: 500000
+runs:
+  - {name: nb1, config: configs/nb1_c25_lr0.1.yaml}
+  - {name: nb1pp, config: configs/nb1pp.yaml}
+  - {name: nb2pp, config: configs/nb2pp.yaml}
+  - {name: nb3pp, config: configs/nb3pp.yaml}

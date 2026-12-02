@@ -1,0 +1,26 @@
+# Experiment 3 (H1, H2): leave-one-out ablation from the full ++ model, on NB1++ (C=25).
+# "full" is exp2_original_vs_pp/nb1pp (same config and seeds); not rerun here.
+# Importance weighting is ablated separately in experiment 4.
+experiment: exp3_leave_one_out
+seeds: 10
+settings: [stationary, drift]
+drift_every: 500000
+runs:
+  - name: minus_adamw          # plain SGD with the original learning rate; keeps L2 weight decay
+    config: configs/nb1pp.yaml
+    set: {params.net.optimizer: sgd, params.lr: 0.1}
+  - name: minus_weight_decay
+    config: configs/nb1pp.yaml
+    set: {params.net.weight_decay: 0.0}
+  - name: minus_schedule
+    config: configs/nb1pp.yaml
+    set: {params.net.lr_schedule: none}
+  - name: minus_layernorm
+    config: configs/nb1pp.yaml
+    set: {params.net.norm: none}
+  - name: minus_dropout
+    config: configs/nb1pp.yaml
+    set: {params.net.dropout: 0.0}
+  - name: minus_gelu           # back to sigmoid hidden units
+    config: configs/nb1pp.yaml
+    set: {params.net.activation: sigmoid}

@@ -1,0 +1,15 @@
+# Experiment 1: reproduce Allesiardo et al. (2014), Figure 1 (both panels) and the accuracy table.
+# NB2/NB3 use the reproduction baseline (importance_weighting: false, docs/assumptions.md A5);
+# the literal 1/P variants run with 3 seeds as a documented finding.
+experiment: exp1_reproduction
+seeds: 10
+settings: [stationary, drift]
+drift_every: 500000
+runs:
+  - {name: nb2, config: configs/nb2.yaml}
+  - {name: nb3, config: configs/nb3.yaml}
+  - {name: linucb, config: configs/linucb.yaml}
+  - {name: lints, config: configs/lints.yaml}
+  - {name: banditron, config: configs/banditron.yaml}
+  - {name: nb2_iwtrue, config: configs/nb2_iwtrue.yaml, seeds: 3}
+  - {name: nb3_iwtrue, config: configs/nb3_iwtrue.yaml, seeds: 3}

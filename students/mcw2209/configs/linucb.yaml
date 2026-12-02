@@ -1,0 +1,11 @@
+# LinUCB, disjoint models (Li et al. 2010). alpha = 1 + sqrt(ln(2/delta)/2) = 2.358 with delta = 0.05.
+name: linucb
+algorithm: linucb
+params:
+  delta: 0.05          # -> alpha = 2.358 (Li et al. 2010, Alg. 1)
+  reg: 1.0             # A = I (ridge prior)
+  refresh_every: 50000 # exact re-inversion of A to stop Sherman-Morrison drift
+env:
+  horizon: 2500000
+  drift_every: null
+log_every: 1000

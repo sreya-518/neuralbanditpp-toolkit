@@ -1,0 +1,13 @@
+# Linear Thompson sampling (Agrawal & Goyal 2013), disjoint models.
+# The paper's v = R sqrt(24/eps d ln(1/delta)) = 315 is unusable here (~random play);
+# we use v = R = 0.5 (rewards in [0,1] are 1/2-sub-Gaussian). See docs/assumptions.md L3.
+name: lints
+algorithm: lints
+params:
+  v: 0.5
+  reg: 1.0
+  refresh_every: 50000
+env:
+  horizon: 2500000
+  drift_every: null
+log_every: 1000

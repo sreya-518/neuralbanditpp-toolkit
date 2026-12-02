@@ -1,0 +1,22 @@
+# Experiment 4: importance-weighting ablation (true | false | clipped), original vs ++,
+# on NB1 and NB2, stationary only. Also the IW probability choice (project spec, ambiguity 1).
+# Cells already covered elsewhere and not rerun:
+#   NB1 original false   -> exp2_original_vs_pp/nb1
+#   NB1++ clipped        -> exp2_original_vs_pp/nb1pp
+#   NB2 original false   -> exp1_reproduction/nb2
+#   NB2++ clipped        -> exp2_original_vs_pp/nb2pp
+experiment: exp4_importance_weighting
+seeds: 10
+settings: [stationary]
+runs:
+  - {name: nb1_iw_true, config: configs/nb1_c25_lr0.1.yaml, set: {params.importance_weighting: true}}
+  - {name: nb1_iw_clipped, config: configs/nb1_c25_lr0.1.yaml, set: {params.importance_weighting: clipped}}
+  - {name: nb1pp_iw_true, config: configs/nb1pp.yaml, set: {params.importance_weighting: true}}
+  - {name: nb1pp_iw_false, config: configs/nb1pp.yaml, set: {params.importance_weighting: false}}
+  - {name: nb2_iw_true, config: configs/nb2.yaml, set: {params.importance_weighting: true}}
+  - {name: nb2_iw_clipped, config: configs/nb2.yaml, set: {params.importance_weighting: clipped}}
+  - {name: nb2pp_iw_true, config: configs/nb2pp.yaml, set: {params.importance_weighting: true}}
+  - {name: nb2pp_iw_false, config: configs/nb2pp.yaml, set: {params.importance_weighting: false}}
+  - name: nb2pp_iw_clipped_mixture   # importance weight from the committee's mixture probability
+    config: configs/nb2pp.yaml
+    set: {params.iw_prob: mixture}

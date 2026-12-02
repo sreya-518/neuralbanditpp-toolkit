@@ -1,0 +1,40 @@
+{
+  "config": {
+    "env": {
+      "data": "data/processed/covertype_94.npz",
+      "horizon": 2500000,
+      "drift_every": 500000
+    },
+    "log_every": 1000,
+    "save_state_seeds": [
+      0
+    ],
+    "params": {
+      "gamma": 0.005
+    },
+    "name": "exp1_reproduction/banditron_drift",
+    "algorithm": "banditron"
+  },
+  "seed": 3,
+  "offset": 367937,
+  "git": {
+    "commit": "ecbfca6e635d4fe0d14b0b206627e4ed2914bec6",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "summary": {
+    "steps": 2500000,
+    "cumulative_reward": 1331789,
+    "regret_oracle93": 993211.0,
+    "regret_perfect": 1168211.0,
+    "final_accuracy": 0.58809,
+    "wall_seconds": 33.939951814000324,
+    "us_per_step": 13.575980725600129,
+    "recovery_times": [
+      162985.0,
+      59470.0,
+      146708.0,
+      285734.0
+    ]
+  }
+}

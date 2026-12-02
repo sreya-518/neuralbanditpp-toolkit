@@ -1,0 +1,57 @@
+{
+  "config": {
+    "env": {
+      "data": "data/processed/covertype_94.npz",
+      "horizon": 2500000,
+      "drift_every": 500000
+    },
+    "log_every": 1000,
+    "save_state_seeds": [
+      0
+    ],
+    "params": {
+      "hidden": [
+        1,
+        5,
+        25,
+        50,
+        100
+      ],
+      "lr": [
+        0.01,
+        0.1,
+        1.0
+      ],
+      "gamma": 0.005,
+      "gamma_model": 0.1,
+      "init_scale": 0.5,
+      "bias": false,
+      "importance_weighting": false,
+      "iw_prob": "model"
+    },
+    "name": "exp1_reproduction/nb2_drift",
+    "algorithm": "nb2"
+  },
+  "seed": 7,
+  "offset": 177423,
+  "git": {
+    "commit": "ecbfca6e635d4fe0d14b0b206627e4ed2914bec6",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "summary": {
+    "steps": 2500000,
+    "cumulative_reward": 1761440,
+    "regret_oracle93": 563560.0,
+    "regret_perfect": 738560.0,
+    "final_accuracy": 0.70335,
+    "wall_seconds": 696.9415339749999,
+    "us_per_step": 278.77661358999995,
+    "recovery_times": [
+      228963.0,
+      216684.0,
+      333582.0,
+      482994.0
+    ]
+  }
+}
