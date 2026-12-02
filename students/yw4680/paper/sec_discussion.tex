@@ -1,0 +1,86 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{What the reproduction teaches.}
+The committee idea survives the reproduction; the update rule does not.
+Importance weighting makes the \emph{expected} step equal to the
+full-information gradient, but SGD on a sigmoid network does not average its
+steps. One step multiplied by $1{,}400$ pushes the weights into saturation,
+where gradients vanish and the network stops learning. This hits the rarely
+played arms first, so it stays invisible until those arms are needed. Fitting
+each network to its own arm's rewards is biased towards the contexts on which
+that arm is played, but in our runs this bias costs far less than the variance
+it removes.
+
+\paragraph{Where \nbpp{} helps, and where it does not.}
+Against the original committee, \nbpp{} wins everywhere we
+tested: 11--24 more accuracy points and 31--54\% less regret under class rotations
+on Forest Cover, and $+0.06$ to $+0.22$ utility on RouterBench across all
+scenarios and cost weights. Most of this comes from removing the importance
+weights, and most of the rest from replay. The parts of the design meant for
+exploration and drift did not pay off on either benchmark: tempered sampling
+from the committee, the Poisson bootstrap and the discounted selector. Our
+replicas are small networks that differ mainly in their random initialization
+and in Poisson-weighted steps, so their disagreement is a poor proxy for
+uncertainty about the reward, and the bootstrap weights add gradient noise.
+The $\gamma$ floor and the variety of contexts already provide the exploration
+these streams need. On RouterBench, where quality is mostly 0/1 and several
+models are nearly interchangeable on a given prompt, any extra randomness
+costs utility, and a lean variant that keeps only replay beats the full
+design. Uncertainty-driven exploration probably needs better-calibrated
+committees, which we leave to future work. Against strong
+baselines, \nbpp{} is competitive rather than dominant. It ties LinUCB and
+linear Thompson sampling on stationary routing and learns faster than both,
+but it plateaus lower. LinUCB also adopts a new model faster, thanks to its
+confidence bonus. The committee is also the most expensive learner per
+round.
+
+\paragraph{Supervised routers are strong when labels are cheap.}
+The kNN router has the best stationary utility, but it was trained on 80{,}289
+labeled calls that cost \$66 at RouterBench prices, about two thirds of what
+routing the whole 29{,}198-prompt stream to GPT-4 costs (\$96). It also cannot
+use a model that was released after it was trained, and it ignores price
+changes unless it is told the new prices. Bandit routers need no labeled set
+and adapt on their own. A natural combination, which we leave to future work,
+is to warm-start a bandit committee from a small labeled set.
+
+\paragraph{Limitations.}
+(i) Feedback is simulated from RouterBench's logged answers. A deployed router
+would also face latency, rate limits and answers that change when providers update
+their models. (ii) The model pool and prices date from late 2023, and quality
+scores mix exact match, unit tests and LLM-judge grades. (iii) We fold cost into
+a scalar utility with a fixed $\lambda$; budget-constrained routing would need a
+constrained bandit. (iv) \nbpp{} keeps the paper's small sigmoid MLPs and plain
+SGD so that differences can be attributed to how the committee is trained and
+used. Shared representations across arms, modern optimizers and fine-tuned
+encoders are left out. (v) The neural methods carry no regret guarantee, and
+the default $\tau$, window and discount were chosen with limited tuning
+(Forest Cover prefix, development seeds 0--1). (vi) Compute limited the
+Forest Cover ablations to two runs per variant and RouterBench drift
+scenarios to five.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We reproduced the neural networks committee of Allesiardo et al.\ and found that
+its importance-weighted updates, rather than the committee idea itself, limit
+its accuracy. \nbpp{} keeps the original networks and budget but trains them as
+bootstrapped regressors with replay, explores through their disagreement and
+selects configurations with a discounted EXP3. On Forest Cover it reaches 78.1\% accuracy, above every
+number in the original paper, and cuts the regret of the original committees
+by 31--54\% when classes rotate. On RouterBench it improves on the original
+committee by 0.06--0.22 utility in every scenario and is on par with LinUCB
+and linear Thompson sampling. The ablations credit these gains to dropping
+the weights and to replay; exploring through the committee's disagreement did
+not help. Neural committees therefore remain a reasonable
+choice for routing: they adapt to new models and price changes without
+labeled data. Supervised routers remain the reference when labels are
+affordable. Natural next steps are richer
+LLM-derived context representations, warm starts from small labeled sets, and
+budget-constrained routing.
+
+\section*{Reproducibility}
+All code, configurations, seeds and per-run results are available at
+\url{https://github.com/frankwangyizhi/neuralbandit-pp}, and
+\texttt{scripts/analyze.py} regenerates every table and figure from the result
+files. Experiments ran on a 20-thread desktop CPU in pure NumPy (about 63
+process-hours in total).

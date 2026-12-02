@@ -1,0 +1,23 @@
+NeuralBandit (Allesiardo et al., 2014) models each arm of a contextual bandit
+with an online multilayer perceptron and uses EXP3 to choose among a committee
+of networks with different hyper-parameters. We reproduce \NB{1}--\NB{3} on the
+paper's Forest Cover Type protocol. The baselines match the paper within one
+point, but the committees reach 67\% and 54\% instead of 76\% and 73\%. Their
+importance-weighted updates multiply exploratory SGD steps by up to $1{,}400$,
+and removing these weights alone lifts \NB{3} to 78\%. We propose \nbpp{},
+which keeps the 15 networks per arm but trains them as bootstrapped regressors
+with sliding-window replay. It explores by tempered Thompson sampling over the
+committee, selects configurations with a discounted EXP3, and starts new arms
+optimistically. On Forest Cover it reaches 78.1\% accuracy. When the classes
+rotate, it cuts the regret of the original committees by 31--54\% and recovers
+in 102k rounds instead of 166k--271k. We then apply it to cost-aware routing
+between eleven LLMs on RouterBench (36{,}497 prompts), with a
+quality-minus-cost reward and three kinds of change: a new model, a price cut
+and a task shift. \nbpp{} improves on the original committee by 0.06--0.22
+utility in every setting and matches LinUCB and linear Thompson sampling while
+learning faster. It also beats always calling GPT-4 at 57\% lower cost. A
+supervised router trained on 80k labeled calls remains best while the set of
+models is fixed. Ablations show that dropping the importance weights and adding
+replay account for the gains. The committee-driven exploration, the bootstrap
+and the discounted selector do not pay off on either benchmark. Code and all
+results are released.

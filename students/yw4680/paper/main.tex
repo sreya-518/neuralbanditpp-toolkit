@@ -1,0 +1,69 @@
+%% NeuralBandit++ -- course project paper, ACM Web Conference (sigconf) format.
+%% Compile with pdflatex + bibtex (e.g. on Overleaf: upload this folder,
+%% set main.tex as the main document).  Figures are read from ./figures and
+%% tables from ./tables, both produced by scripts/analyze.py.
+\documentclass[sigconf]{acmart}
+
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[DL4DS '26]{Deep Learning for Data Science}{December 2026}{Final project}
+\acmYear{2026}
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{multirow}
+\graphicspath{{figures/}}
+
+\newcommand{\nbpp}{Neural\-Bandit++}
+\newcommand{\NB}[1]{Neural\-Bandit#1}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+
+\title{NeuralBandit++: Revisiting a Neural Networks Committee for Contextual Bandits, with an Application to Cost-Aware LLM Routing}
+
+\author{Yizhi Wang}
+\affiliation{%
+  \institution{Columbia University}
+  \city{New York}
+  \country{USA}}
+\email{yw4680@columbia.edu}
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10010147.10010257.10010258.10010261</concept_id>
+<concept_desc>Computing methodologies~Reinforcement learning</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010257.10010293.10010294</concept_id>
+<concept_desc>Computing methodologies~Neural networks</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+<concept>
+<concept_id>10002951.10003317</concept_id>
+<concept_desc>Information systems~Information retrieval</concept_desc>
+<concept_significance>100</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Computing methodologies~Reinforcement learning}
+\ccsdesc[300]{Computing methodologies~Neural networks}
+\ccsdesc[100]{Information systems~Information retrieval}
+
+\keywords{contextual bandits, neural networks, ensembles, Thompson sampling, non-stationarity, LLM routing}
+
+\maketitle
+
+\input{body}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

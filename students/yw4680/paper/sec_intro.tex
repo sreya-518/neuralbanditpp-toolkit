@@ -1,0 +1,54 @@
+\section{Introduction}
+\label{sec:intro}
+
+Many Web systems make a decision, observe the outcome of that decision only, and
+must keep learning while they serve traffic: an ad server picks one ad, a news
+site one article~\cite{li2010contextual}, and, increasingly, an LLM gateway
+picks which of several language models answers a request. Calling every model
+on every request would reveal the best one but cost as much as all of them
+together, so the gateway faces a contextual bandit: the prompt is the context,
+the models are the arms, and the reward trades answer quality against price.
+The arms also change, since new models are released, prices drop and traffic
+shifts between tasks.
+
+Allesiardo, F\'eraud and Bouneffouf~\cite{allesiardo2014neural} proposed
+NeuralBandit, one of the first neural contextual bandits. Each arm is modeled by
+a small multilayer perceptron trained online; because good learning rates and
+network sizes are unknown in advance, \NB{2} and \NB{3} run a committee of
+networks with different hyper-parameters and let the adversarial bandit EXP3
+pick among them. The method makes no stationarity assumption, and on the
+Forest Cover Type stream it outperformed LinUCB and contextual Thompson
+sampling, including when the classes were permuted.
+
+This paper follows the course protocol \emph{reproduce, find a gap, improve,
+evaluate}. We re-implement \NB{1}--\NB{3} from the paper's pseudo-code,
+reproduce its Forest Cover experiments, and identify the parts of the design
+that hold it back (Section~\ref{sec:gaps}). The most consequential is the
+importance-weighted update that makes each SGD step unbiased: with the paper's
+exploration rate it multiplies exploratory steps by up to $1{,}400$, which
+saturates the networks. We then propose \nbpp{}, which keeps the
+committee's 15 networks per arm but uses them differently. They are trained as
+bootstrapped regressors without importance weights, they explore through their
+own disagreement, they reuse a sliding window of past observations, and a
+discounted EXP3 selects among their configurations. Finally, we move the
+problem to a modern setting: routing prompts between eleven LLMs on
+RouterBench~\cite{hu2024routerbench}, with a reward that charges for cost and
+with three kinds of change (a new model, a price cut and a task shift).
+
+Our contributions are:
+\begin{itemize}
+\item A faithful, vectorized re-implementation of \NB{1}--\NB{3} and a
+reproduction of their Forest Cover results, which shows that the importance
+weights are the main source of the committee's instability (Sections~\ref{sec:repro} and~\ref{sec:exp-repro}).
+\item \nbpp{}, four changes that address the gaps we found while keeping the
+original network budget and architecture (Section~\ref{sec:method}).
+\item A cost-aware LLM-routing benchmark built on RouterBench, with
+drift scenarios and a supervised router as a reference (Section~\ref{sec:routing}).
+\item Experiments with 3--10 seeds per setting, statistical tests and
+ablations (Section~\ref{sec:exp}). \nbpp{} improves on the original committee in every setting,
+is the best method on the drifting Forest Cover stream, and is on par with
+strong linear baselines for LLM routing. The ablations show that dropping the
+importance weights and adding replay account for the gains, whereas the
+committee-driven exploration does not pay off.
+\end{itemize}
+Code, configurations and all per-run results are released with the paper.

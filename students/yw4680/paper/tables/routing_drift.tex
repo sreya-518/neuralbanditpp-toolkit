@@ -1,0 +1,16 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{New model (GPT-4 joins)} & \multicolumn{2}{c}{Price cut (GPT-4 $\times0.1$)} & \multicolumn{2}{c}{Task shift} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Router & After & Regret 5k & After & Regret 5k & After & Regret 5k \\
+\midrule
+NeuralBandit2 & 0.594 & 1622 & 0.607 & 1522 & 0.482 & 1342 \\
+NeuralBandit3 & 0.593 & 1640 & 0.602 & 1556 & 0.488 & 1297 \\
+\textbf{NeuralBandit++} & 0.678 & 1230 & 0.746 & 815 & 0.551 & 1006 \\
+LinUCB & 0.710 & 1010 & 0.744 & 848 & 0.531 & 1082 \\
+LinTS (CTS) & 0.675 & 1237 & 0.743 & 906 & 0.556 & 955 \\
+NeuralTS & 0.638 & 1378 & 0.731 & 931 & 0.425 & 1604 \\
+kNN router (supervised) & 0.666 & 1178 & 0.758 & 736 & 0.576 & 842 \\
+kNN router, price-aware & -- & -- & 0.770 & 686 & -- & -- \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,18 @@
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{Stationary} & \multicolumn{3}{c}{Class rotation every 500k rounds} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Algorithm & Paper & Ours & Accuracy & Regret ($\times10^5$) & Recovery (k rounds) \\
+\midrule
+Banditron & 0.57 & 0.579$\pm$0.004 & 0.574$\pm$0.003 & 8.72$\pm$0.02 & 38$\pm$8 \\
+LinUCB & 0.72 & 0.719$\pm$0.001 & 0.409$\pm$0.096 & 12.13$\pm$0.61 & 441$\pm$35 \\
+LinTS (CTS) & 0.73 & 0.719$\pm$0.001 & 0.581$\pm$0.071 & 11.31$\pm$0.32 & 408$\pm$29 \\
+NeuralTS & -- & 0.743$\pm$0.004 & 0.717$\pm$0.013 & 6.08$\pm$0.04 & 179$\pm$37 \\
+NeuralBandit1 & -- & 0.339$\pm$0.109 & 0.091$\pm$0.090 & 16.34$\pm$1.18 & 372$\pm$46 \\
+NeuralBandit2 & 0.76 & 0.670$\pm$0.008 & 0.641$\pm$0.022 & 7.72$\pm$0.32 & 166$\pm$45 \\
+NeuralBandit3 & 0.73 & 0.536$\pm$0.031 & 0.458$\pm$0.030 & 11.64$\pm$0.80 & 271$\pm$47 \\
+\quad NB3 without IPW & -- & 0.781$\pm$0.002 & 0.749$\pm$0.006 & 5.68$\pm$0.06 & 142$\pm$17 \\
+\midrule
+\textbf{NeuralBandit++} & -- & 0.781$\pm$0.002 & 0.761$\pm$0.001 & 5.30$\pm$0.01 & 102$\pm$5 \\
+\bottomrule
+\end{tabular}

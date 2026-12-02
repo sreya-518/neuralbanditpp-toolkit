@@ -1,0 +1,10 @@
+# Python 3.11; versions used for the reported results
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.6
+scikit-learn==1.9.1
+matplotlib==3.11.2
+torch==2.15.0                  # CPU build is enough; only used by sentence-transformers
+sentence-transformers==6.3.0   # MiniLM prompt embeddings
+transformers==5.24.1
+pytest==9.2.0                  # tests only

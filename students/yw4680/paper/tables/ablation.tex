@@ -1,0 +1,21 @@
+\begin{tabular}{lccccc}
+\toprule
+ & Forest Cover (drift) & \multicolumn{4}{c}{RouterBench utility, $\lambda=0.1$} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-6}
+Variant & Regret ($\times10^5$) & Stationary & New model & Price cut & Task shift \\
+\midrule
+NeuralBandit++ (full) & 5.29$\pm$0.03 & 0.689$\pm$0.003 & 0.659$\pm$0.008 & 0.715$\pm$0.003 & 0.701$\pm$0.001 \\
+\quad -- committee exploration ($\tau{=}0$) & 5.26$\pm$0.02 & 0.695$\pm$0.005 & 0.667$\pm$0.005 & 0.722$\pm$0.004 & 0.700$\pm$0.008 \\
+\quad -- sliding-window replay & 5.82$\pm$0.08 & 0.675$\pm$0.020 & 0.653$\pm$0.004 & 0.704$\pm$0.020 & 0.696$\pm$0.005 \\
+\quad -- EXP3 discount & 5.23$\pm$0.10 & 0.695$\pm$0.003 & 0.673$\pm$0.003 & 0.718$\pm$0.006 & 0.704$\pm$0.002 \\
+\quad -- Poisson bootstrap & 5.08$\pm$0.02 & 0.697$\pm$0.003 & 0.668$\pm$0.003 & 0.723$\pm$0.004 & 0.708$\pm$0.001 \\
+\quad -- optimistic new arms & -- & 0.689$\pm$0.003 & 0.661$\pm$0.004 & 0.715$\pm$0.003 & 0.701$\pm$0.001 \\
+\midrule
+Replay only (no TS, bootstrap, discount) & -- & 0.707$\pm$0.003 & 0.672$\pm$0.005 & 0.727$\pm$0.003 & 0.709$\pm$0.003 \\
+\NB{3} without IPW & 5.73$\pm$0.15 & 0.674$\pm$0.004 & 0.644$\pm$0.004 & 0.703$\pm$0.004 & 0.686$\pm$0.004 \\
+\midrule
+\nbpp, TF-IDF/LSA contexts & -- & 0.695$\pm$0.002 & -- & -- & -- \\
+LinUCB, TF-IDF/LSA contexts & -- & 0.701$\pm$0.004 & -- & -- & -- \\
+LinUCB, MiniLM contexts (same seeds) & -- & 0.686$\pm$0.005 & -- & -- & -- \\
+\bottomrule
+\end{tabular}

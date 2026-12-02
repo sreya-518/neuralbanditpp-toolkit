@@ -1,0 +1,248 @@
+\section{Background and Related Work}
+\label{sec:related}
+
+\paragraph{Contextual bandits.}
+At round $t$ a learner observes a context $x_t\in\mathbb{R}^d$, chooses an arm
+$k_t$ from the set $\mathcal{A}_t$ of available arms, and observes only the
+reward $y_{t,k_t}\in[0,1]$ of that arm. It aims to maximize cumulative reward,
+equivalently to minimize the regret
+$R(T)=\sum_{t\le T}\max_{k\in\mathcal{A}_t} y_{t,k}-y_{t,k_t}$
+\cite{allesiardo2014neural}. Linear methods such as LinUCB, introduced at WWW for
+news recommendation~\cite{li2010contextual}, and linear
+Thompson sampling~\cite{agrawal2013thompson} assume an expected reward linear in
+$x$. Banditron~\cite{kakade2008efficient} learns a multiclass perceptron
+from bandit feedback. EXP3/EXP4~\cite{auer2002nonstochastic} make no
+stochastic assumption and are the natural tool to choose among experts whose
+quality changes over time.
+
+\paragraph{Neural bandits and ensembles.}
+Neural networks remove the linearity assumption. NeuralUCB~\cite{zhou2020neural}
+and NeuralTS~\cite{zhang2021neural} derive exploration bonuses from the
+network's gradient features; Riquelme et al.~\cite{riquelme2018deep} compare
+approximate posteriors for neural Thompson sampling and find simple methods
+competitive. Bootstrapped ensembles provide approximate posterior samples for
+deep exploration~\cite{osband2016deep}, online bootstrapping with Poisson or
+double-or-nothing weights makes them incremental~\cite{oza2001online,eckles2014thompson},
+and deep ensembles are a strong general-purpose uncertainty
+estimate~\cite{lakshminarayanan2017simple}. Experience
+replay~\cite{lin1992self} reuses past transitions to improve sample efficiency.
+
+\paragraph{Non-stationary bandits.}
+Discounting and sliding windows let UCB track switching
+rewards~\cite{garivier2011upper}; Besbes et al.\ characterize the price of a
+bounded variation budget~\cite{besbes2014stochastic}. We bring both ideas
+(a discounted model selector and a sliding replay window) into a neural
+committee.
+
+\paragraph{LLM routing.}
+FrugalGPT cascades LLMs of increasing cost~\cite{chen2023frugalgpt}; Hybrid
+LLM~\cite{ding2024hybrid} and RouteLLM~\cite{ong2024routellm} train a router
+between a strong and a weak model from labeled or preference data;
+RouterBench~\cite{hu2024routerbench} releases the outputs, quality and cost of
+eleven LLMs on 36{,}497 prompts and evaluates supervised routers.
+MetaLLM~\cite{nguyen2024metallm} frames routing as a (linear) contextual
+bandit. We use RouterBench to study \emph{neural} bandit routers that must also
+cope with new models, price changes and task drift.
+
+\section{The Original Method and Its Reproduction}
+\label{sec:repro}
+
+\subsection{NeuralBandit1, 2 and 3}
+\NB{1} associates with each arm $k$ a one-hidden-layer perceptron
+$N^k$ (sigmoid units, quadratic loss) that predicts the reward of $k$ given
+$x$~\cite{allesiardo2014neural}. It plays the greedy arm
+$\hat k_t=\arg\max_k N^k(x_t)$ with an $\varepsilon$-greedy rule,
+$P_t(k)=(1-\gamma)\mathbb{1}[k=\hat k_t]+\gamma/K$, and makes the gradient step
+of the played network unbiased for the full-information step by importance
+weighting (IPW):
+\begin{equation}
+\label{eq:ipw}
+\tilde\Delta^{n,k}_t=\lambda\,\hat x^{n,k}_t\,\delta^{n,k}_t\,
+\frac{\mathbb{1}[k_t=k]}{P_t(k)} .
+\end{equation}
+Because the learning rate and hidden size of an online MLP are hard to set,
+\NB{2} trains $M$ such models with different hyper-parameters in parallel and
+uses EXP3 to choose, at every round, the model that acts. \NB{3} instead keeps
+one EXP3 per arm, so that each arm can be scored by a different model. In the
+paper's experiments on Forest Cover Type, \NB{2} reached $76\%$ accuracy on a
+stationary stream, ahead of LinUCB ($72\%$), contextual Thompson sampling
+($73\%$), \NB{3} ($73\%$) and Banditron ($57\%$); after class permutations the
+committees needed $75$k--$350$k rounds to re-stabilize.
+
+\subsection{Reproduction protocol}
+We re-implemented all three algorithms from the paper's pseudo-code in
+vectorized NumPy (all networks of all arms live in a few arrays; one forward
+pass is one gather-and-sum). We follow Section~5 of the paper: the 581{,}012
+Forest Cover Type instances~\cite{blackard1999comparative} are shuffled; each
+of the 10 continuous variables is recoded into 5 equal-frequency binary
+variables and the 44 categorical indicators are kept, giving the paper's 94
+binary features; the 7 cover types are the arms; the reward is 1 for the true
+class. The committee has 15 models (hidden sizes $\{1,5,25,50,100\}$ $\times$
+learning rates $\{0.01,0.1,1\}$), $\gamma=0.005$ and $\gamma_{\text{model}}=0.1$.
+\NB{1} uses 50 hidden units and $\lambda=0.1$ (the paper does not report its
+configuration). Each run starts at a random position of the looped dataset;
+we use 10 runs, a stationary stream of $10^6$ rounds and a non-stationary
+stream of $2\cdot10^6$ rounds in which classes are rotated
+($1\!\to\!2,\dots,7\!\to\!1$) every $5\cdot10^5$ rounds. Two details are
+under-specified in the paper and were fixed as follows: in \NB{2}, the IPW
+denominator is the propensity of the played arm under the whole policy (the
+EXP3 mixture of the models' $\varepsilon$-greedy rules), which keeps the update
+unbiased for every model; in \NB{3}, every per-arm EXP3 is rewarded with the
+round's reward, as Algorithm~3 updates ``each EXP3 weight vector''. Regret is
+measured against the true class (the paper used a 93\%-accurate offline
+classifier). The exploration parameter of each baseline (LinUCB $\alpha$,
+linear TS $v$, Banditron $\gamma$, NeuralTS step size and $\nu$) was chosen on
+a 50k-round prefix starting from a position used by no evaluation run.
+
+\section{Gaps}
+\label{sec:gaps}
+Reproducing the paper and moving it to a modern application exposed five
+limitations.
+
+\textbf{G1 -- High-variance importance weights.} Eq.~\eqref{eq:ipw} is unbiased,
+but an exploratory step is multiplied by $K/\gamma$: $1{,}400$ on Forest Cover and
+$2{,}200$ with eleven LLMs. A single such step saturates the sigmoid units of the
+network, which then learns slowly: the ``bad local minimum'' the authors
+observe for single networks is, in our runs, mostly produced by these steps.
+
+\textbf{G2 -- Uninformed exploration.} The constant $\gamma$ explores all arms
+uniformly forever, whether or not the committee is uncertain about them. The
+committee's diversity is used only to pick a model, never to explore.
+
+\textbf{G3 -- One gradient step per observation.} Each observation is used once
+and then discarded, which makes the networks far less sample-efficient than a
+ridge regression that solves its least-squares problem exactly.
+
+\textbf{G4 -- EXP3 never forgets.} The log-weights of EXP3 accumulate the whole
+history; after a drift the gap between configurations shrinks only as fast as
+new evidence accumulates, which contributes to slow recovery.
+
+\textbf{G5 -- Limited evaluation setting.} The method was only tested on a
+classification dataset turned into a bandit: all arms cost the same, the arm
+set is fixed, and drift is a synthetic label permutation.
+
+\section{NeuralBandit++}
+\label{sec:method}
+\nbpp{} keeps the architecture of \NB{3} (one-hidden-layer sigmoid MLPs,
+quadratic loss, plain SGD, per-arm model selection) and changes how the
+committee is trained and used. Each arm $k$ owns $H$ hyper-parameter
+configurations, each with $B$ bootstrap replicas, i.e.\ networks
+$f_{k,h,b}$. With $H=5$, $B=3$ this is the same 15 networks per arm as the
+original committee; we use the five configurations of the paper's grid that
+form a cross around its median model: hidden sizes $\{25,50,100\}$ at
+$\lambda=0.1$, and hidden size 50 at $\lambda\in\{0.01,1\}$.
+
+\paragraph{(1) Regression without importance weights (G1).}
+Every network is fitted to the rewards of its own arm, with no $1/P_t(k)$
+factor. The resulting estimator is not unbiased for the full-information
+gradient, but it is the standard practice of neural bandits~\cite{zhou2020neural,zhang2021neural}:
+the network regresses $\mathbb{E}[y\mid x,k]$ on the contexts where $k$ was
+played, and its variance is bounded.
+
+\paragraph{(2) Exploration from committee disagreement (G2).}
+Each arm keeps a discounted EXP3 over its $H$ configurations. At round $t$ it
+draws a configuration $h_k$ and a replica $b_k$ uniformly and is scored by
+\begin{equation}
+\label{eq:ts}
+s_k=\mu_k+\tau\big(f_{k,h_k,b_k}(x_t)-\mu_k\big),\qquad
+\mu_k=\tfrac1B\textstyle\sum_{b}f_{k,h_k,b}(x_t).
+\end{equation}
+$\tau=1$ is bootstrapped Thompson sampling~\cite{osband2016deep,eckles2014thompson};
+$\tau=0$ is greedy on the bagged mean. Arms on which the replicas disagree are
+explored more, arms on which they agree are not. A floor $\gamma=0.005$ of
+uniform exploration is kept so that no arm is ever starved. We use the
+tempered value $\tau=0.25$, chosen on the held-out Forest Cover prefix (full
+sampling, $\tau=1$, over-explores when there are many arms with similar
+rewards). New arms start optimistic: their output bias is set to
+$\mathrm{logit}(0.85)$ and their output weights are shrunk, so the greedy
+rule tries them early.
+
+\paragraph{(3) Online bootstrap with sliding-window replay (G3).}
+After playing arm $k$, every replica $j$ takes an SGD step weighted by its own
+draw $w_j\sim\mathrm{Poisson}(1)$, which simulates bootstrap resampling of the
+stream~\cite{oza2001online}. The tuple $(x_t,y_t,w)$ enters a ring buffer
+holding the last $W=2{,}000$ observations of arm $k$, and a minibatch of $m=8$
+tuples drawn from that buffer is replayed with their stored weights, so that
+each replica keeps seeing its own bootstrap sample. The window bounds how long
+stale data survive a drift.
+
+\paragraph{(4) Discounted EXP3 (G4).}
+The per-arm selector multiplies its log-weights by $\delta<1$ before each
+update, $L_{k,h}\leftarrow\delta L_{k,h}+\gamma_{\text{model}}\hat r_{k,h}$,
+where $\hat r$ is EXP3's importance-weighted reward. Evidence older than
+roughly $1/(1-\delta)$ rounds fades, so the selector can move to a faster
+configuration after a change. We set $1/(1-\delta)$ to about $2\%$ of the
+expected time between changes: $\delta=0.9999$ on Forest Cover and
+$\delta=0.999$ on RouterBench.
+
+Algorithm~\ref{alg:nbpp} summarizes one round. Per round, the forward pass
+costs $O(K\,H\,B\,d\,\bar h)$, as in \NB{3}, and replay adds a minibatch step
+for the played arm only.
+
+\begin{algorithm}[t]
+\caption{One round of \nbpp}
+\label{alg:nbpp}
+\begin{algorithmic}[1]
+\small
+\State observe $x_t$; add networks (optimistic) for any arm that just joined
+\For{each available arm $k$}
+  \State draw $h_k\sim\mathrm{EXP3}_k$, $b_k\sim\mathcal{U}\{1..B\}$
+  \State $s_k\gets\mu_k+\tau\,(f_{k,h_k,b_k}(x_t)-\mu_k)$ \Comment{Eq.~\eqref{eq:ts}}
+\EndFor
+\State $k_t\gets\arg\max_k s_k$ w.p.\ $1-\gamma$, else uniform; observe $y_t$
+\For{each replica $j$ of arm $k_t$}
+  \State $w_j\sim\mathrm{Poisson}(1)$; SGD step on $\frac{w_j}{2}(f_j(x_t)-y_t)^2$
+\EndFor
+\State push $(x_t,y_t,w)$ to the window of arm $k_t$; replay a minibatch of $m$
+\State discount and update every $\mathrm{EXP3}_k$ with $y_t$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Application: Cost-Aware LLM Routing}
+\label{sec:routing}
+A router receives a prompt, calls one of several LLMs, and observes the quality
+and the price of that single answer: a contextual bandit in which arms have very
+different costs (G5). We build it from RouterBench~\cite{hu2024routerbench}
+(0-shot split): 36{,}497 prompts from 86 tasks (MMLU, HellaSwag, GSM8K,
+ARC-Challenge, Winogrande, MBPP, MT-Bench, summarization and Chinese-language
+tasks), each answered by eleven LLMs from GPT-4 to Mistral-7B, with a quality
+score $q\in[0,1]$ and the dollar cost $c$ of the call.
+
+\paragraph{Reward.} Following the scalarization used by routing
+benchmarks~\cite{hu2024routerbench}, the utility of calling model $k$ is
+\begin{equation}
+u_{t,k}=q_{t,k}-\lambda\,\min\!\big(c_{t,k}/c_{\text{ref}},\,c_{\max}\big),
+\end{equation}
+where $c_{\text{ref}}$ is the mean cost of a GPT-4 call (about \$0.0033), so
+$\lambda$ is the quality a user would give up to avoid one average GPT-4 call;
+$c_{\max}=3$ affects fewer than $0.6\%$ of the calls. Learners receive $u$
+rescaled to $[0,1]$. Our main setting is $\lambda=0.1$, where GPT-4 is still
+the best single model but cheaper models are better on many prompts; we sweep
+$\lambda\in\{0,0.03,0.1,0.3,1\}$ to trace cost-quality curves.
+
+\paragraph{Contexts.} Prompts are embedded with the MiniLM sentence
+encoder all-MiniLM-L6-v2~\cite{reimers2019sentence,wang2020minilm} and projected
+to 64 PCA-whitened dimensions. A random 20\% of the prompts (7{,}299) forms an
+\emph{offline} split that fits the projection and trains the supervised router;
+the other 29{,}198 prompts form the online stream.
+
+\paragraph{Scenarios.} \emph{Stationary}: the stream in random order, all models
+available. \emph{New model}: GPT-4 is unavailable until one third of the
+stream and then joins the arm set. \emph{Price cut}: halfway through, GPT-4
+becomes ten times cheaper. \emph{Task shift}: the 21{,}420 multiple-choice prompts
+(MMLU, HellaSwag, ARC, Winogrande) come first, then the 7{,}778 generation
+prompts (math, code, chat, summarization, Chinese tasks).
+
+\paragraph{Baselines and protocol.} We compare with Random, Always GPT-4, LinUCB,
+linear Thompson sampling (LinTS), NeuralTS, \NB{1}--\NB{3} with the paper's
+settings, and a supervised \emph{kNN router} that averages the quality and
+cost of the 100 nearest offline prompts (cosine similarity, $k$ chosen by
+five-fold cross-validation). The kNN router never learns online, but it is
+trained with full information: all eleven answers to every offline prompt,
+i.e.\ 80{,}289 labeled LLM calls. It keeps the prices it was trained with,
+except for a price-aware variant that we tell the new GPT-4 price. It cannot
+route to a model that did not exist when it was trained. The hyper-parameters
+of the bandit baselines were tuned on bandit streams over the offline split.
+Because stream seeds 0--1 were used while developing \nbpp, every reported
+RouterBench number uses fresh seeds: 10 seeds for the stationary stream, 5 for
+each drift scenario and ablation, and 3 per $\lambda$ for the trade-off curves.

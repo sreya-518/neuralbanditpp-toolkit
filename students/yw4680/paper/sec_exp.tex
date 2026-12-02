@@ -1,0 +1,217 @@
+\section{Experiments}
+\label{sec:exp}
+Unless stated otherwise, $\pm$ denotes a 95\% confidence interval over runs,
+and comparisons between two methods use a paired $t$-test over the same seeds,
+which share the same stream order.
+
+\subsection{Reproducing NeuralBandit on Forest Cover}
+\label{sec:exp-repro}
+
+\begin{table}[t]
+\caption{Forest Cover Type. Accuracy over the last $10^5$ rounds of the stationary
+stream (the paper's reported value next to ours), and on the stream with class
+rotations every $5\cdot10^5$ rounds: final accuracy, cumulative regret after
+$2\cdot10^6$ rounds, and rounds needed to regain 95\% of the pre-drift accuracy
+(averaged over the three rotations). 10 runs per row (5 for NB3 without IPW).}
+\label{tab:cov}
+\resizebox{\columnwidth}{!}{\input{tables/covertype}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{covertype_regret}
+\caption{Cumulative regret on Forest Cover Type (mean of 10 runs). Right: the
+classes are rotated every $5\cdot10^5$ rounds (dashed lines).}
+\label{fig:cov}
+\end{figure*}
+
+Table~\ref{tab:cov} and Figure~\ref{fig:cov} compare our runs with the
+paper. The baselines are reproduced closely. On the stationary stream, LinUCB
+reaches 71.9\% (paper: 72\%), linear Thompson sampling 71.9\% (73\%) and Banditron
+57.9\% (57\%). The paper's qualitative findings on the drifting stream are also
+reproduced. The linear models cannot unlearn and hardly recover from a rotation
+(LinUCB needs 441k rounds on average to regain 95\% of its accuracy), Banditron
+re-converges almost at once (38k rounds), and the committees need 166k
+(\NB{2}) to 271k (\NB{3}) rounds, within the 75k--350k range reported by the
+authors.
+
+The committees' accuracy, however, is not reproduced. \NB{2} reaches 67.0\%
+instead of 76\% and \NB{3} 53.6\% instead of 73\%. A single network (\NB{1})
+degenerates: in five of ten runs it ends up always playing the majority class
+(48.8\% accuracy), and in the other five it does worse (3--37\%). Removing only the importance weights of Eq.~\eqref{eq:ipw} from
+\NB{3}, with everything else unchanged, raises its accuracy to 78.1\% on the
+stationary stream and from 45.8\% to 74.9\% on the drifting one, above every
+number reported in the original paper. We cannot rule out implementation
+details that the paper leaves unspecified, but in our runs the $1/P_t(k)$ factor
+is the main cause of the gap (G1).
+
+\subsection{\nbpp{} on Forest Cover}
+\label{sec:exp-fc}
+\nbpp{} reaches 78.1\% on the stationary stream (Table~\ref{tab:cov}), eleven
+points above \NB{2} and two above the best accuracy reported in the original
+paper. It also learns faster than \NB{3} without importance weights (69.7\%
+against 67.6\% over the first $10^5$ rounds), although LinUCB still starts
+faster (71.3\%). On the rotating stream it is the best method on every
+measure. Its final accuracy is 76.1\% and its cumulative regret is
+$5.30\cdot10^5$, which is $2.42\cdot10^5$ below \NB{2} and $0.78\cdot10^5$ below
+NeuralTS ($p<10^{-6}$ and $p<10^{-10}$). It recovers from a rotation in 102k
+rounds on average, against 166k for \NB{2}, 179k for NeuralTS and 142k for
+\NB{3} without IPW ($p=0.004$). Only Banditron re-converges faster (38k
+rounds), to a much lower accuracy (57\%). \nbpp{} also improves on \NB{3}
+without importance weights ($-0.39\cdot10^5$ regret, $p<0.001$), so the
+components added on top of dropping the weights matter;
+Section~\ref{sec:exp-abl} identifies which.
+
+\subsection{LLM routing on a stationary stream}
+
+\begin{table}[t]
+\caption{RouterBench, stationary stream, $\lambda=0.1$ (10 seeds). Utility is
+averaged over the 29{,}198 prompts of the stream; ``Last 5k'' over its last
+5{,}000 prompts. Cost is the mean price of the chosen calls. Per-round time was
+measured with all experiments running concurrently and is only indicative.}
+\label{tab:route}
+\resizebox{\columnwidth}{!}{\input{tables/routing_main}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{routing_learning}
+\caption{Utility during the stationary RouterBench stream (mean of 10 seeds,
+2{,}000-prompt moving average). Horizontal lines: routers that do not learn
+online.}
+\label{fig:route}
+\end{figure}
+
+Table~\ref{tab:route} reports the stationary stream at $\lambda=0.1$. The original
+algorithms reach a utility of only 0.537--0.574, well below the best single
+model (0.683). With eleven arms their exploratory steps are multiplied by up to
+$2{,}200$. \nbpp{} reaches $0.690\pm0.003$, a gain
+of $+0.117$ over \NB{3} ($p<10^{-6}$). It is statistically indistinguishable
+from the linear bandits (LinUCB 0.687, $p=0.09$; LinTS 0.693, $p=0.5$) and from
+NeuralTS (0.676, $p=0.16$). It is better than always calling GPT-4 (0.683,
+$p<0.001$) while spending 57\% less (\$1.41 instead of \$3.30 per 1{,}000
+prompts) for a quality of 0.732 instead of 0.780. Figure~\ref{fig:route} shows
+that \nbpp{} learns fastest: its utility over the first 5{,}000 prompts is
+0.666, against 0.607 for LinUCB, 0.652 for LinTS and 0.645 for NeuralTS. The
+linear models, however, keep improving and end higher (0.716 and 0.712 over
+the last 5{,}000 prompts, against 0.697). The supervised kNN router is the best
+router (0.731), at the price of its labeled training set
+(Section~\ref{sec:discussion}). \nbpp{} is also the most expensive learner per
+round, since it evaluates $11\times15$ networks for every prompt.
+
+\subsection{Cost--quality trade-off}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{routing_pareto}
+\caption{Mean quality against mean cost per 1{,}000 prompts as the cost weight
+$\lambda$ varies (one point per $\lambda$; 3 seeds, 10 at $\lambda=0.1$). Grey
+dots: the eleven individual LLMs.}
+\label{fig:pareto}
+\end{figure}
+
+Figure~\ref{fig:pareto} traces mean quality against mean cost as $\lambda$
+varies. Every learned router moves from GPT-4-like quality and cost at
+$\lambda=0$ towards the cheap models at $\lambda=1$. \nbpp{} dominates the
+original committee at every $\lambda$ ($+0.10$ to $+0.22$ utility). It is on par
+with LinUCB: better for $\lambda\le0.1$, worse at $\lambda=0.3$, tied at
+$\lambda=1$. Online exploration has a price, however. A bandit router beats the
+best single model only in the middle of the range ($\lambda=0.1$ for \nbpp{},
+$0.1$--$0.3$ for LinUCB). When calls are free ($\lambda=0$), always using GPT-4
+is optimal on average and every exploratory call to a weaker model loses
+quality. When calls are expensive ($\lambda=1$), every exploratory GPT-4 call
+costs a full unit of utility and the cheap Yi-34B is hard to beat. The
+supervised kNN router, which does not explore online, matches or beats the
+best single model at every $\lambda$.
+
+\subsection{Adapting to new models, prices and tasks}
+
+\begin{table*}[t]
+\caption{RouterBench drift scenarios ($\lambda=0.1$, 5 seeds). ``After'': mean
+utility from the change to the end of the stream; ``Regret 5k'': cumulative
+regret against the hindsight oracle over the first 5{,}000 prompts after the
+change (lower is better). The kNN routers are trained offline and do not learn
+during the stream.}
+\label{tab:drift}
+\input{tables/routing_drift}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{routing_drift}
+\caption{Regret per prompt (1{,}000-prompt moving average, mean of 5 seeds) in the
+three drift scenarios; the dashed line marks the change.}
+\label{fig:drift}
+\end{figure*}
+
+Table~\ref{tab:drift} and Figure~\ref{fig:drift} report the three changes.
+\nbpp{} improves on \NB{3} after every change ($+0.085$, $+0.144$ and $+0.063$
+in post-change utility; $p<0.001$ in each case). It is statistically tied with
+the best linear bandit in two of the three scenarios.
+
+\emph{New model.} The supervised kNN router cannot route to GPT-4, so its regret
+grows once GPT-4 joins (Figure~\ref{fig:drift}, left), and LinUCB, LinTS and
+\nbpp{} overtake it. LinUCB adopts the new model fastest, because its
+confidence bonus for an untried arm is large, and has the best post-arrival
+utility (0.711 against 0.678 for \nbpp{}, $p=0.006$). \nbpp{} sends 34\% of the
+post-arrival traffic to GPT-4, against 20\% for \NB{2} and \NB{3}, and beats
+the kNN router after the arrival (0.678 vs 0.666, $p=0.047$).
+
+\emph{Price cut.} All learners notice that GPT-4 became cheap. \nbpp{} raises
+its GPT-4 share from 59\% to 78\% and has the highest post-cut utility among
+the bandits (0.746; LinUCB 0.744 and LinTS 0.743, differences not
+significant). The kNN router, which keeps the old prices, is still better
+(0.759), and the price-aware variant is better again (0.770). When the change
+is a public price, a router that is told about it does not need to learn it.
+
+\emph{Task shift.} Generation tasks are harder, so utility drops for every
+router. \nbpp{} and LinTS adapt best among the bandits (0.551 and 0.556 after
+the shift; $p=0.64$), LinUCB reaches 0.531, and NeuralTS hardly adapts (0.425).
+The kNN router saw both task groups in its training set and is not affected by
+the shift.
+
+\subsection{Ablations}
+\label{sec:exp-abl}
+
+\begin{table*}[t]
+\caption{Ablations of \nbpp{}: each row removes one component. Forest Cover:
+cumulative regret on the rotation stream (2 runs). RouterBench: mean utility,
+$\lambda=0.1$ (5 seeds; the full model on the same seeds). The last rows
+replace the MiniLM prompt embeddings by 64-dimensional TF-IDF/LSA vectors.}
+\label{tab:abl}
+\input{tables/ablation}
+\end{table*}
+
+Table~\ref{tab:abl} removes one component at a time; differences are paired
+over the same seeds. Three results stand out.
+
+\emph{Removing the importance weights matters most.} \NB{3} with no other
+change than dropping the $1/P_t(k)$ factor gains $+0.10$ utility on the
+stationary RouterBench stream (0.674 against 0.573) and recovers most of the gap
+to \nbpp{} in every scenario. On the stationary Forest Cover stream the same
+change accounts for all of the accuracy gain (Section~\ref{sec:exp-repro}).
+
+\emph{Replay is the other component that matters.} On the Forest Cover rotation
+stream, removing it raises regret from 5.29 to $5.82\cdot10^5$ and lowers the
+final accuracy from 76.1\% to 73.1\%. Recovery after a rotation is faster
+without it (64k against 96k rounds), because no stale observations are
+replayed, but the higher accuracy between rotations outweighs this. On
+RouterBench, replay helps in all four scenarios ($+0.004$ to $+0.015$),
+although no single difference is significant with five seeds.
+
+\emph{The components added for exploration and drift do not pay off.} On
+RouterBench, removing tempered sampling, the Poisson bootstrap or the EXP3
+discount raises utility in 11 of the 12 scenario--component pairs, by up to
+0.014, including in the drift scenarios they were designed for. On Forest
+Cover, removing tempered sampling or the discount changes regret by less than
+$0.07\cdot10^5$, and removing the bootstrap lowers it from 5.29 to
+$5.08\cdot10^5$. The variant that keeps only replay is the best neural router
+we tested: 0.707 on the stationary stream ($+0.018$ over the full model,
+$p=0.002$) and above LinUCB on the same seeds (0.686). This variant was
+defined after seeing the ablation, so this result should be confirmed on fresh
+data. Optimistic initialization has no measurable effect, because new arms are
+tried anyway through the $\gamma$ floor and their random initial predictions.
+
+\emph{Encoder.} TF-IDF/LSA contexts are as good as MiniLM embeddings, for
+\nbpp{} (0.695 vs 0.689) and for LinUCB (0.701 vs 0.686). On RouterBench, most
+of the routing signal is the task a prompt comes from, which word statistics
+capture well.

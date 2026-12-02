@@ -1,0 +1,141 @@
+{
+  "description": "Forest Cover Type reproduction (Sec. 5 of Allesiardo et al., 2014) plus NeuralBandit++. Baseline exploration parameters come from scripts/tune_baselines.py (results/tuning_covertype.json).",
+  "settings": {
+    "stationary": {
+      "T": 1000000,
+      "drift_every": 0
+    },
+    "drift": {
+      "T": 2000000,
+      "drift_every": 500000
+    }
+  },
+  "bin_size": 1000,
+  "groups": {
+    "baselines": {
+      "settings": [
+        "stationary",
+        "drift"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "algos": {
+        "NB1": {
+          "hidden": 50,
+          "lr": 0.1,
+          "gamma": 0.005
+        },
+        "NB2": {
+          "gamma": 0.005,
+          "gamma_model": 0.1
+        },
+        "NB3": {
+          "gamma": 0.005,
+          "gamma_model": 0.1
+        },
+        "LinUCB": {
+          "alpha": 0.05
+        },
+        "LinTS": {
+          "v": 0.05
+        },
+        "Banditron": {
+          "gamma": 0.05
+        },
+        "NeuralTS": {
+          "hidden": 50,
+          "lr": 0.01,
+          "nu": 0.1
+        }
+      }
+    },
+    "diagnostics": {
+      "settings": [
+        "stationary",
+        "drift"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "algos": {
+        "NB3 w/o IPW": {
+          "gamma": 0.005,
+          "gamma_model": 0.1
+        }
+      }
+    },
+    "proposed": {
+      "settings": [
+        "stationary",
+        "drift"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "algos": {
+        "NB++": {
+          "discount": 0.9999,
+          "scale": 0.25,
+          "replay": 8,
+          "window": 2000
+        }
+      }
+    },
+    "ablations": {
+      "settings": [
+        "drift"
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "algos": {
+        "NB++ w/o TS": {
+          "discount": 0.9999,
+          "scale": 0.25,
+          "replay": 8,
+          "window": 2000
+        },
+        "NB++ w/o replay": {
+          "discount": 0.9999,
+          "scale": 0.25,
+          "window": 2000
+        },
+        "NB++ w/o discount": {
+          "scale": 0.25,
+          "replay": 8,
+          "window": 2000
+        },
+        "NB++ w/o bootstrap": {
+          "discount": 0.9999,
+          "scale": 0.25,
+          "replay": 8,
+          "window": 2000
+        }
+      }
+    }
+  }
+}
