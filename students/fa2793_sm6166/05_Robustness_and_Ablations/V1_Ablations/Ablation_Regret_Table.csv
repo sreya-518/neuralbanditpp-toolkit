@@ -1,0 +1,8 @@
+method,abrupt,gradual,recurring
+DA-MetaNB,20415.0,21193.6,19672.2
+DA-MetaNB-NoRestart,20864.6,21382.4,19528.8
+DA-MetaNB-NoExploration,20653.8,21312.0,19880.6
+DA-MetaNB-NoDiscount,20606.8,21075.6,19640.4
+Meta-NB3-Adaptive,21086.4,21222.8,19541.6
+DA-RandomNB,20666.4,21476.6,19882.0
+DA-PretrainedNB,20255.4,21088.0,19884.6

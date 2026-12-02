@@ -1,0 +1,53 @@
+{
+  "python_version": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "device": "cuda",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "torch": "2.14.1+cu130",
+    "tqdm": "4.67.3"
+  },
+  "dataset": "UCI Covertype",
+  "input_features": 94,
+  "number_of_actions": 7,
+  "training_samples": 348607,
+  "validation_samples": 116202,
+  "test_samples": 116203,
+  "final_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "final_environments": [
+    "stationary",
+    "abrupt",
+    "gradual",
+    "recurring"
+  ],
+  "online_interactions_per_run": 50000,
+  "drift_interval": 10000,
+  "gradual_transition_steps": 2000,
+  "total_final_experiments": 240,
+  "proposed_model": "RegimeAware-NB",
+  "final_regime_configuration": {
+    "offline_interactions": 750000,
+    "offline_epochs": 40,
+    "batch_size": 1024,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "n_regimes": 7,
+    "regime_hazard": 0.0001,
+    "likelihood_floor": 0.01,
+    "epsilon_min": 0.005,
+    "epsilon_uncertain": 0.05,
+    "seed": 42
+  },
+  "offline_canonical_interactions": 750000,
+  "test_partition_previously_examined": true
+}

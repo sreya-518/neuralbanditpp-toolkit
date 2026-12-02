@@ -1,0 +1,32 @@
+{
+  "method": "Reptile",
+  "mode": "recurring",
+  "seed": 0,
+  "transfer_strength": 1.0,
+  "steps": 50000,
+  "accuracy": 0.6440600156784058,
+  "first_1000_accuracy": 0.48500001430511475,
+  "first_5000_accuracy": 0.605400025844574,
+  "final_5000_accuracy": 0.7251999974250793,
+  "oracle_regret": 17797.0,
+  "alarms": [
+    10043,
+    20048,
+    25296,
+    30042,
+    40035
+  ],
+  "true_drifts": [
+    10000,
+    20000,
+    30000,
+    40000
+  ],
+  "runtime_seconds": 118.22357153892517,
+  "detected_drifts": 4,
+  "false_alarms": 1,
+  "missed_drifts": 0,
+  "detection_precision": 0.8,
+  "detection_recall": 1.0,
+  "mean_detection_delay": 42.0
+}

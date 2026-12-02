@@ -1,0 +1,8 @@
+method,abrupt,gradual,recurring
+DA-MetaNB,59.17 ± 0.60,57.61 ± 0.48,60.66 ± 0.63
+DA-MetaNB-NoRestart,58.27 ± 1.21,57.24 ± 0.68,60.94 ± 0.82
+DA-MetaNB-NoExploration,58.69 ± 0.89,57.38 ± 0.38,60.24 ± 0.82
+DA-MetaNB-NoDiscount,58.79 ± 1.41,57.85 ± 0.67,60.72 ± 0.86
+Meta-NB3-Adaptive,57.83 ± 1.49,57.55 ± 0.72,60.92 ± 0.85
+DA-RandomNB,58.67 ± 0.65,57.05 ± 0.67,60.24 ± 0.66
+DA-PretrainedNB,59.49 ± 0.84,57.82 ± 0.39,60.23 ± 0.67

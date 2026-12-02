@@ -1,0 +1,6 @@
+Model,File,Size_MB,Status
+V1_Meta_Initialization,V1_Meta_Initialization.npz,0.0640115737915039,Saved
+V1_Pretrained_Initialization,V1_Pretrained_Initialization.npz,0.06411170959472656,Saved
+V2_Reptile_Initialization,V2_Reptile_Initialization.pt,0.25907039642333984,Saved
+V2_Pretrained_Initialization,V2_Pretrained_Initialization.pt,0.2591829299926758,Saved
+V2_Canonical_Network,V2_Canonical_Network.pt,0.2603883743286133,Saved

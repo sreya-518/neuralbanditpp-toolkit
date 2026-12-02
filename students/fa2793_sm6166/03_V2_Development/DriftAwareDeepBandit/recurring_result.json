@@ -1,0 +1,30 @@
+{
+  "method": "DA-DeepBandit",
+  "mode": "recurring",
+  "seed": 0,
+  "steps": 50000,
+  "accuracy": 0.6552000045776367,
+  "final_5000_accuracy": 0.722000002861023,
+  "oracle_regret": 17240.0,
+  "alarms": [
+    10044,
+    20035,
+    30044,
+    40035
+  ],
+  "true_drifts": [
+    10000,
+    20000,
+    30000,
+    40000
+  ],
+  "adaptation_count": 4,
+  "training_updates": 12341,
+  "runtime_seconds": 114.47318506240845,
+  "detected_drifts": 4,
+  "false_alarms": 0,
+  "missed_drifts": 0,
+  "detection_precision": 1.0,
+  "detection_recall": 1.0,
+  "mean_detection_delay": 39.5
+}

@@ -1,0 +1,21 @@
+{
+  "method": "Reptile",
+  "mode": "stationary",
+  "seed": 0,
+  "transfer_strength": 1.0,
+  "steps": 50000,
+  "accuracy": 0.7214800119400024,
+  "first_1000_accuracy": 0.48500001430511475,
+  "first_5000_accuracy": 0.605400025844574,
+  "final_5000_accuracy": 0.7516000270843506,
+  "oracle_regret": 13926.0,
+  "alarms": [],
+  "true_drifts": [],
+  "runtime_seconds": 120.56283521652222,
+  "detected_drifts": 0,
+  "false_alarms": 0,
+  "missed_drifts": 0,
+  "detection_precision": NaN,
+  "detection_recall": NaN,
+  "mean_detection_delay": NaN
+}

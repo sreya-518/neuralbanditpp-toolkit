@@ -1,0 +1,24 @@
+{
+  "method": "Pretrained",
+  "mode": "stationary",
+  "seed": 0,
+  "transfer_strength": 1.0,
+  "steps": 50000,
+  "accuracy": 0.3948400020599365,
+  "first_1000_accuracy": 0.33500000834465027,
+  "first_5000_accuracy": 0.3449999988079071,
+  "final_5000_accuracy": 0.4909999966621399,
+  "oracle_regret": 30258.0,
+  "alarms": [
+    6642,
+    31411
+  ],
+  "true_drifts": [],
+  "runtime_seconds": 127.72680020332336,
+  "detected_drifts": 0,
+  "false_alarms": 2,
+  "missed_drifts": 0,
+  "detection_precision": 0.0,
+  "detection_recall": NaN,
+  "mean_detection_delay": NaN
+}
