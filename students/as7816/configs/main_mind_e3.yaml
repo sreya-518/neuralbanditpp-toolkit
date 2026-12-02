@@ -1,0 +1,8 @@
+# Main result (scripts/reproduce_main.sh): NB1 and the full model on the real MIND week, seeds 0-9.
+# Settings copied unchanged from phase5c_mind_e3 (NB1) and phase6d_mind_e3 (full model); LLM answers replay from results/llm_cache/.
+name: main_mind_e3
+env: mind_large
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+algorithms:
+  - {label: NB1, class: NeuralBandit1, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19}}
+  - {label: NB1-LLM_C, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00000101317123, threshold: 90.9, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, controller: llm, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_v3, cache: phase6d_C_e3}}}

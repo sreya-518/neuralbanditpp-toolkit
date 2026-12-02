@@ -1,0 +1,91 @@
+shift,A,B,verdict
+1,NB1,NB1-Fade_987k,worse
+1,NB1,NB1-Ctrl_BR,worse
+1,NB1,NB1-LLM_C,worse
+1,NB1,NB1-LLM_Wait,worse
+1,NB1,NB1-LLM_Check,worse
+1,NB1-Fade_987k,NB1,better
+1,NB1-Fade_987k,NB1-Ctrl_BR,no clear difference
+1,NB1-Fade_987k,NB1-LLM_C,worse
+1,NB1-Fade_987k,NB1-LLM_Wait,worse
+1,NB1-Fade_987k,NB1-LLM_Check,worse
+1,NB1-Ctrl_BR,NB1,better
+1,NB1-Ctrl_BR,NB1-Fade_987k,no clear difference
+1,NB1-Ctrl_BR,NB1-LLM_C,no clear difference
+1,NB1-Ctrl_BR,NB1-LLM_Wait,no clear difference
+1,NB1-Ctrl_BR,NB1-LLM_Check,no clear difference
+1,NB1-LLM_C,NB1,better
+1,NB1-LLM_C,NB1-Fade_987k,better
+1,NB1-LLM_C,NB1-Ctrl_BR,no clear difference
+1,NB1-LLM_C,NB1-LLM_Wait,no clear difference
+1,NB1-LLM_C,NB1-LLM_Check,no clear difference
+1,NB1-LLM_Wait,NB1,better
+1,NB1-LLM_Wait,NB1-Fade_987k,better
+1,NB1-LLM_Wait,NB1-Ctrl_BR,no clear difference
+1,NB1-LLM_Wait,NB1-LLM_C,no clear difference
+1,NB1-LLM_Wait,NB1-LLM_Check,no clear difference
+1,NB1-LLM_Check,NB1,better
+1,NB1-LLM_Check,NB1-Fade_987k,trades performance for robustness
+1,NB1-LLM_Check,NB1-Ctrl_BR,no clear difference
+1,NB1-LLM_Check,NB1-LLM_C,no clear difference
+1,NB1-LLM_Check,NB1-LLM_Wait,no clear difference
+2,NB1,NB1-Fade_987k,worse
+2,NB1,NB1-Ctrl_BR,worse
+2,NB1,NB1-LLM_C,worse
+2,NB1,NB1-LLM_Wait,worse
+2,NB1,NB1-LLM_Check,worse
+2,NB1-Fade_987k,NB1,better
+2,NB1-Fade_987k,NB1-Ctrl_BR,worse
+2,NB1-Fade_987k,NB1-LLM_C,worse
+2,NB1-Fade_987k,NB1-LLM_Wait,no clear difference
+2,NB1-Fade_987k,NB1-LLM_Check,worse
+2,NB1-Ctrl_BR,NB1,better
+2,NB1-Ctrl_BR,NB1-Fade_987k,better
+2,NB1-Ctrl_BR,NB1-LLM_C,no clear difference
+2,NB1-Ctrl_BR,NB1-LLM_Wait,better
+2,NB1-Ctrl_BR,NB1-LLM_Check,no clear difference
+2,NB1-LLM_C,NB1,better
+2,NB1-LLM_C,NB1-Fade_987k,better
+2,NB1-LLM_C,NB1-Ctrl_BR,no clear difference
+2,NB1-LLM_C,NB1-LLM_Wait,better
+2,NB1-LLM_C,NB1-LLM_Check,no clear difference
+2,NB1-LLM_Wait,NB1,better
+2,NB1-LLM_Wait,NB1-Fade_987k,no clear difference
+2,NB1-LLM_Wait,NB1-Ctrl_BR,worse
+2,NB1-LLM_Wait,NB1-LLM_C,worse
+2,NB1-LLM_Wait,NB1-LLM_Check,worse
+2,NB1-LLM_Check,NB1,better
+2,NB1-LLM_Check,NB1-Fade_987k,better
+2,NB1-LLM_Check,NB1-Ctrl_BR,no clear difference
+2,NB1-LLM_Check,NB1-LLM_C,no clear difference
+2,NB1-LLM_Check,NB1-LLM_Wait,better
+3,NB1,NB1-Fade_987k,worse
+3,NB1,NB1-Ctrl_BR,worse
+3,NB1,NB1-LLM_C,worse
+3,NB1,NB1-LLM_Wait,worse
+3,NB1,NB1-LLM_Check,worse
+3,NB1-Fade_987k,NB1,better
+3,NB1-Fade_987k,NB1-Ctrl_BR,worse
+3,NB1-Fade_987k,NB1-LLM_C,worse
+3,NB1-Fade_987k,NB1-LLM_Wait,worse
+3,NB1-Fade_987k,NB1-LLM_Check,worse
+3,NB1-Ctrl_BR,NB1,better
+3,NB1-Ctrl_BR,NB1-Fade_987k,better
+3,NB1-Ctrl_BR,NB1-LLM_C,no clear difference
+3,NB1-Ctrl_BR,NB1-LLM_Wait,no clear difference
+3,NB1-Ctrl_BR,NB1-LLM_Check,worse
+3,NB1-LLM_C,NB1,better
+3,NB1-LLM_C,NB1-Fade_987k,better
+3,NB1-LLM_C,NB1-Ctrl_BR,no clear difference
+3,NB1-LLM_C,NB1-LLM_Wait,no clear difference
+3,NB1-LLM_C,NB1-LLM_Check,no clear difference
+3,NB1-LLM_Wait,NB1,better
+3,NB1-LLM_Wait,NB1-Fade_987k,better
+3,NB1-LLM_Wait,NB1-Ctrl_BR,no clear difference
+3,NB1-LLM_Wait,NB1-LLM_C,no clear difference
+3,NB1-LLM_Wait,NB1-LLM_Check,no clear difference
+3,NB1-LLM_Check,NB1,better
+3,NB1-LLM_Check,NB1-Fade_987k,better
+3,NB1-LLM_Check,NB1-Ctrl_BR,better
+3,NB1-LLM_Check,NB1-LLM_C,no clear difference
+3,NB1-LLM_Check,NB1-LLM_Wait,no clear difference

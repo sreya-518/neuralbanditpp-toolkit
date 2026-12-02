@@ -1,0 +1,6 @@
+row,lasting,short_lived,unsure,forget_over_10k_steps,forget_over_20k_steps,no_change
+shift1,6,2,0,0,6,2
+shift2,5,3,2,1,4,5
+shift3,5,5,0,0,5,5
+shift4,7,3,1,1,6,4
+natural,2,31,23,1,1,54

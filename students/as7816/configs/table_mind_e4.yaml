@@ -1,0 +1,15 @@
+# Full MIND table (scripts/reproduce_table.sh): all eight versions of the paper's Table 1 on the same week with shifts planted at 300k, 1M and 1.5M steps, seeds 0-9.
+# Each line is copied unchanged from phase5d_mind_e4, phase6b2_mind_e4, phase6c_mind_e4 and phase6d_mind_e4.
+name: table_mind_e4
+env: mind_large
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+shifts: [300000, 1000000, 1500000]
+algorithms:
+  - {label: LinUCB, class: LinUCB, params: {alpha: 0.5, d: 19}}
+  - {label: NB1, class: NeuralBandit1, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19}}
+  - {label: NB2, class: NeuralBandit2, params: {hidden: [1, 5, 25, 50, 100], lam: [0.01, 0.1, 1], gamma: 0.005, gamma_model: 0.1, d: 19}}
+  - {label: NB3, class: NeuralBandit3, params: {hidden: [1, 5, 25, 50, 100], lam: [0.01, 0.1, 1], gamma: 0.005, gamma_model: 0.1, d: 19}}
+  - {label: NB1-Fade_987k, class: NeuralBandit1Fade, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00000101317123}}
+  - {label: NB1-Ctrl_B, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00000101317123, threshold: 90.9, controller: rule, boost_rho: 0.00005, boost_length: 20000}}
+  - {label: NB1-Ctrl_BR, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00000101317123, threshold: 90.9, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, controller: recheck_rule, boost_rho: 0.00005, boost_length: 20000}}
+  - {label: NB1-LLM_C, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00000101317123, threshold: 90.9, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, controller: llm, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_v3, cache: phase6d_C_e4}}}

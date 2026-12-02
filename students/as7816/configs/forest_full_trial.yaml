@@ -1,0 +1,12 @@
+# Forest plan step 10: rehearsal = pipeline check only, never used for choices. Seed 100, 400k steps, drift every 100k (trial) vs
+# its stationary twin (trial_noshift); all 5 versions; run AFTER forest_full_trial_noshift (its LLM answers are replayed before the first drift). make_recovery.py forest_full_trial.
+name: forest_full_trial
+steps: 400000
+seeds: [100]
+drift_every: 100000
+algorithms:
+  - {label: NB1-Fade_1M, class: NeuralBandit1Fade, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001}}
+  - {label: NB1-Ctrl_A, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 37.6, controller: rule, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, boost_rho: 0.00005, boost_length: 20000}}
+  - {label: NB1-Ctrl_B, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, controller: rule, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, boost_rho: 0.00005, boost_length: 20000}}
+  - {label: NB1-Ctrl_BR, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, controller: recheck_rule, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, boost_rho: 0.00005, boost_length: 20000}}
+  - {label: NB1-LLM_C, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, controller: llm, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, boost_rho: 0.00005, boost_length: 20000, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_forest_v1, cache: forest_full_trial}}}

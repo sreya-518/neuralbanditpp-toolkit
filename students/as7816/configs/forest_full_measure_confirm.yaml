@@ -1,0 +1,11 @@
+# Forest plan F3(c) + F3b warm-up 23,000 (user, Nov 22; thresholds unchanged after the warm-up replay) (plan forest-full-model.md step 5): real-run confirmation of the offline thresholds (results/forest_full_measure.csv,
+# Nov 22): strict lambda 37.6 (boosted <= 10%), sensitive 30.2 (<= 30%). Boost on every alarm, 1/20k for 20k steps; STATIONARY Forest,
+# held-out seeds 100-102, 2.25M steps, base fade 1/1M. Boosted share from scripts/llm_report.py runs. If a run is over budget: the next
+# larger value that also qualifies offline on every seed, confirmed again. 
+name: forest_full_measure_confirm
+steps: 2250000
+seeds: [100, 101, 102]
+drift_every: null
+algorithms:
+  - {label: NB1-Ctrl_A, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 37.6, controller: rule, warmup: 23000, boost_rho: 0.00005, boost_length: 20000}}
+  - {label: NB1-Ctrl_B, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, controller: rule, warmup: 23000, boost_rho: 0.00005, boost_length: 20000}}

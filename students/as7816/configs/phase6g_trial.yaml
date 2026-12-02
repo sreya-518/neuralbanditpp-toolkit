@@ -1,0 +1,11 @@
+# Phase 6g (plan phase-6g-category-check.md rev. 2, approved Nov 23): the LLM with category check, a disclosed follow-up on fresh seeds.
+# 'LLM looks later' (first look 3k after the alarm; 6d input and v3 wording except the alarm sentence; prompt controller_wait_v1) and
+# 'LLM with category check' (the same + check_other_arms_in_3k_steps = gamma 0.2 for 3k then look 2, Eq. 1 weight held; + explored_share;
+# prompt controller_check_v1). Claude Haiku 5.5, effort high; sensitive alarm lambda 90.9; windows 3k/20k. Rehearsal, MIND-small trial shifts 50k/100k/150k. Mechanics only; afterwards bug fixes only (R15).
+name: phase6g_trial
+env: mind_small
+seeds: [100]
+shifts: [50000, 100000, 150000]
+algorithms:
+  - {label: NB1-LLM_Wait, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00001, threshold: 90.9, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, first_wait: 3000, controller: llm, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_wait_v1, menu: wait, cache: phase6g_trial_wait}}}
+  - {label: NB1-LLM_Check, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00001, threshold: 90.9, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, first_wait: 3000, explore_gamma: 0.2, controller: llm, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_check_v1, menu: check, cache: phase6g_trial_check}}}

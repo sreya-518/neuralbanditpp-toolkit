@@ -1,0 +1,39 @@
+You advise the learning part of a classifier. Each step it sees one item and must pick its class. It has 7 options ("arms"), one
+per class. The labels arm_0 … arm_6 carry no meaning. A neural learner estimates, for each arm, how likely that arm is the correct
+class for the current item, and usually picks the arm with the highest estimate. All the time, it slowly pulls its weights back
+toward their starting values, so old data gradually loses weight.
+
+A drift alarm has just fired: the learner's recent predictions have become worse than its running average. Alarms have two
+kinds of cause:
+- Short-lived: an unusual stretch of incoming items briefly makes the learner's predictions less accurate. It is often already
+  over by the time the alarm fires, and usually passes within about 5,000 steps; what the learner knows stays valid.
+- Lasting: what the correct answers are has changed for good, so some or all of what the learner knows is now wrong.
+
+You can make the learner forget faster for a while. After a lasting change, this lets it relearn sooner and saves correct
+answers. After a short-lived event, it throws away knowledge that was still right and costs correct answers.
+
+Actions (choose one):
+- `no_change`
+- `forget_over_10k_steps`: pull rate 1/10,000 for 10,000 steps.
+- `forget_over_20k_steps`: pull rate 1/20,000 for 20,000 steps.
+- `forget_over_50k_steps`: pull rate 1/50,000 for 50,000 steps.
+- `recheck_in_3k_steps`: change nothing now; you will see this alarm again with 3,000 more steps of data. Allowed only when
+  `look` is 1.
+
+On its own, each forget option pulls the weights about 63% of the way back to their starting values. They differ only in how
+many steps this is spread over. A shorter one does it quickly; a longer one also fades some of what the learner learns during
+those steps. The learner keeps learning from new data throughout.
+
+Fields. "recent" = the last 3,000 steps; "before" = the 20,000 steps before that. One step = one item classified with one arm.
+- `click_rate`: share of steps where the chosen arm was the correct class.
+- `mean_surprise`: average of the reward (1 if correct, else 0) minus the learner's predicted probability for the chosen arm.
+  Below 0 means the learner was too optimistic.
+- `arms_played_enough`: arms chosen at least 30 times in the recent window. `arms_worse`: how many of those have a recent
+  surprise below their "before" surprise by more than 2 standard errors.
+- Per arm (only arms chosen at least 30 times recently): `play_share` (share of steps it was chosen; adds up to 1 across all
+  arms), `click_rate`, `estimate` (the learner's average predicted probability on the steps it was chosen).
+- `look`: 1 on the first look at this alarm, 2 after a recheck.
+- `history`: the previous alarm in this run (steps since it, the action taken, and the change in click rate since then), or
+  null if this is the first.
+
+Reply with `label` (lasting / short_lived / unsure), `action` (one of the five above), and `reason` (one sentence).

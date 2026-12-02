@@ -1,0 +1,13 @@
+# Forest plan F2 (plan forest-full-model.md step 4): base-fade calibration on STATIONARY Forest only (no drift), held-out seeds
+# 100-102, full 2.25M steps, NB1 as in Phase 3 (C 100, lambda 1, gamma 0.005, d 94). Candidates are all slower than the slowest boost
+# (1/50k). Pick = best 3-seed mean whole-run accuracy, exact ties -> the faster fade (scripts/forest_checks.py fade). NB1 = reference.
+name: forest_full_fade_cal
+steps: 2250000
+seeds: [100, 101, 102]
+drift_every: null
+algorithms:
+  - {label: NB1, class: NeuralBandit1, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94}}
+  - {label: NB1-Fade_100k, class: NeuralBandit1Fade, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.00001}}  # 1/100k
+  - {label: NB1-Fade_250k, class: NeuralBandit1Fade, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000004}}  # 1/250k
+  - {label: NB1-Fade_500k, class: NeuralBandit1Fade, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000002}}  # 1/500k
+  - {label: NB1-Fade_1M, class: NeuralBandit1Fade, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001}}  # 1/1M

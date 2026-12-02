@@ -1,0 +1,289 @@
+shift,A,B,verdict
+1,LinUCB,NB1,worse
+1,LinUCB,NB2,worse
+1,LinUCB,NB3,worse
+1,LinUCB,NB1-Fade_1M,worse
+1,LinUCB,NB1-Ctrl_A,worse
+1,LinUCB,NB1-Ctrl_B,worse
+1,LinUCB,NB1-Ctrl_BR,worse
+1,LinUCB,NB1-LLM_C,worse
+1,NB1,LinUCB,better
+1,NB1,NB2,no clear difference
+1,NB1,NB3,no clear difference
+1,NB1,NB1-Fade_1M,no clear difference
+1,NB1,NB1-Ctrl_A,worse
+1,NB1,NB1-Ctrl_B,worse
+1,NB1,NB1-Ctrl_BR,worse
+1,NB1,NB1-LLM_C,worse
+1,NB2,LinUCB,better
+1,NB2,NB1,no clear difference
+1,NB2,NB3,better
+1,NB2,NB1-Fade_1M,no clear difference
+1,NB2,NB1-Ctrl_A,no clear difference
+1,NB2,NB1-Ctrl_B,worse
+1,NB2,NB1-Ctrl_BR,worse
+1,NB2,NB1-LLM_C,worse
+1,NB3,LinUCB,better
+1,NB3,NB1,no clear difference
+1,NB3,NB2,worse
+1,NB3,NB1-Fade_1M,no clear difference
+1,NB3,NB1-Ctrl_A,worse
+1,NB3,NB1-Ctrl_B,worse
+1,NB3,NB1-Ctrl_BR,worse
+1,NB3,NB1-LLM_C,worse
+1,NB1-Fade_1M,LinUCB,better
+1,NB1-Fade_1M,NB1,no clear difference
+1,NB1-Fade_1M,NB2,no clear difference
+1,NB1-Fade_1M,NB3,no clear difference
+1,NB1-Fade_1M,NB1-Ctrl_A,worse
+1,NB1-Fade_1M,NB1-Ctrl_B,worse
+1,NB1-Fade_1M,NB1-Ctrl_BR,worse
+1,NB1-Fade_1M,NB1-LLM_C,worse
+1,NB1-Ctrl_A,LinUCB,better
+1,NB1-Ctrl_A,NB1,better
+1,NB1-Ctrl_A,NB2,no clear difference
+1,NB1-Ctrl_A,NB3,better
+1,NB1-Ctrl_A,NB1-Fade_1M,better
+1,NB1-Ctrl_A,NB1-Ctrl_B,no clear difference
+1,NB1-Ctrl_A,NB1-Ctrl_BR,no clear difference
+1,NB1-Ctrl_A,NB1-LLM_C,no clear difference
+1,NB1-Ctrl_B,LinUCB,better
+1,NB1-Ctrl_B,NB1,better
+1,NB1-Ctrl_B,NB2,better
+1,NB1-Ctrl_B,NB3,better
+1,NB1-Ctrl_B,NB1-Fade_1M,better
+1,NB1-Ctrl_B,NB1-Ctrl_A,no clear difference
+1,NB1-Ctrl_B,NB1-Ctrl_BR,no clear difference
+1,NB1-Ctrl_B,NB1-LLM_C,no clear difference
+1,NB1-Ctrl_BR,LinUCB,better
+1,NB1-Ctrl_BR,NB1,better
+1,NB1-Ctrl_BR,NB2,better
+1,NB1-Ctrl_BR,NB3,better
+1,NB1-Ctrl_BR,NB1-Fade_1M,better
+1,NB1-Ctrl_BR,NB1-Ctrl_A,no clear difference
+1,NB1-Ctrl_BR,NB1-Ctrl_B,no clear difference
+1,NB1-Ctrl_BR,NB1-LLM_C,no clear difference
+1,NB1-LLM_C,LinUCB,better
+1,NB1-LLM_C,NB1,better
+1,NB1-LLM_C,NB2,better
+1,NB1-LLM_C,NB3,better
+1,NB1-LLM_C,NB1-Fade_1M,better
+1,NB1-LLM_C,NB1-Ctrl_A,no clear difference
+1,NB1-LLM_C,NB1-Ctrl_B,no clear difference
+1,NB1-LLM_C,NB1-Ctrl_BR,no clear difference
+2,LinUCB,NB1,worse
+2,LinUCB,NB2,worse
+2,LinUCB,NB3,worse
+2,LinUCB,NB1-Fade_1M,worse
+2,LinUCB,NB1-Ctrl_A,worse
+2,LinUCB,NB1-Ctrl_B,worse
+2,LinUCB,NB1-Ctrl_BR,worse
+2,LinUCB,NB1-LLM_C,worse
+2,NB1,LinUCB,better
+2,NB1,NB2,worse
+2,NB1,NB3,worse
+2,NB1,NB1-Fade_1M,worse
+2,NB1,NB1-Ctrl_A,worse
+2,NB1,NB1-Ctrl_B,worse
+2,NB1,NB1-Ctrl_BR,worse
+2,NB1,NB1-LLM_C,worse
+2,NB2,LinUCB,better
+2,NB2,NB1,better
+2,NB2,NB3,no clear difference
+2,NB2,NB1-Fade_1M,no clear difference
+2,NB2,NB1-Ctrl_A,worse
+2,NB2,NB1-Ctrl_B,worse
+2,NB2,NB1-Ctrl_BR,worse
+2,NB2,NB1-LLM_C,no clear difference
+2,NB3,LinUCB,better
+2,NB3,NB1,better
+2,NB3,NB2,no clear difference
+2,NB3,NB1-Fade_1M,no clear difference
+2,NB3,NB1-Ctrl_A,worse
+2,NB3,NB1-Ctrl_B,worse
+2,NB3,NB1-Ctrl_BR,worse
+2,NB3,NB1-LLM_C,no clear difference
+2,NB1-Fade_1M,LinUCB,better
+2,NB1-Fade_1M,NB1,better
+2,NB1-Fade_1M,NB2,no clear difference
+2,NB1-Fade_1M,NB3,no clear difference
+2,NB1-Fade_1M,NB1-Ctrl_A,worse
+2,NB1-Fade_1M,NB1-Ctrl_B,worse
+2,NB1-Fade_1M,NB1-Ctrl_BR,worse
+2,NB1-Fade_1M,NB1-LLM_C,no clear difference
+2,NB1-Ctrl_A,LinUCB,better
+2,NB1-Ctrl_A,NB1,better
+2,NB1-Ctrl_A,NB2,better
+2,NB1-Ctrl_A,NB3,better
+2,NB1-Ctrl_A,NB1-Fade_1M,better
+2,NB1-Ctrl_A,NB1-Ctrl_B,worse
+2,NB1-Ctrl_A,NB1-Ctrl_BR,no clear difference
+2,NB1-Ctrl_A,NB1-LLM_C,no clear difference
+2,NB1-Ctrl_B,LinUCB,better
+2,NB1-Ctrl_B,NB1,better
+2,NB1-Ctrl_B,NB2,better
+2,NB1-Ctrl_B,NB3,better
+2,NB1-Ctrl_B,NB1-Fade_1M,better
+2,NB1-Ctrl_B,NB1-Ctrl_A,trades performance for robustness
+2,NB1-Ctrl_B,NB1-Ctrl_BR,better
+2,NB1-Ctrl_B,NB1-LLM_C,better
+2,NB1-Ctrl_BR,LinUCB,better
+2,NB1-Ctrl_BR,NB1,better
+2,NB1-Ctrl_BR,NB2,better
+2,NB1-Ctrl_BR,NB3,better
+2,NB1-Ctrl_BR,NB1-Fade_1M,better
+2,NB1-Ctrl_BR,NB1-Ctrl_A,no clear difference
+2,NB1-Ctrl_BR,NB1-Ctrl_B,worse
+2,NB1-Ctrl_BR,NB1-LLM_C,no clear difference
+2,NB1-LLM_C,LinUCB,better
+2,NB1-LLM_C,NB1,better
+2,NB1-LLM_C,NB2,no clear difference
+2,NB1-LLM_C,NB3,no clear difference
+2,NB1-LLM_C,NB1-Fade_1M,no clear difference
+2,NB1-LLM_C,NB1-Ctrl_A,no clear difference
+2,NB1-LLM_C,NB1-Ctrl_B,worse
+2,NB1-LLM_C,NB1-Ctrl_BR,no clear difference
+3,LinUCB,NB1,no clear difference
+3,LinUCB,NB2,worse
+3,LinUCB,NB3,worse
+3,LinUCB,NB1-Fade_1M,worse
+3,LinUCB,NB1-Ctrl_A,worse
+3,LinUCB,NB1-Ctrl_B,worse
+3,LinUCB,NB1-Ctrl_BR,worse
+3,LinUCB,NB1-LLM_C,worse
+3,NB1,LinUCB,no clear difference
+3,NB1,NB2,worse
+3,NB1,NB3,worse
+3,NB1,NB1-Fade_1M,worse
+3,NB1,NB1-Ctrl_A,worse
+3,NB1,NB1-Ctrl_B,worse
+3,NB1,NB1-Ctrl_BR,worse
+3,NB1,NB1-LLM_C,worse
+3,NB2,LinUCB,better
+3,NB2,NB1,better
+3,NB2,NB3,no clear difference
+3,NB2,NB1-Fade_1M,no clear difference
+3,NB2,NB1-Ctrl_A,worse
+3,NB2,NB1-Ctrl_B,worse
+3,NB2,NB1-Ctrl_BR,no clear difference
+3,NB2,NB1-LLM_C,no clear difference
+3,NB3,LinUCB,better
+3,NB3,NB1,better
+3,NB3,NB2,no clear difference
+3,NB3,NB1-Fade_1M,no clear difference
+3,NB3,NB1-Ctrl_A,worse
+3,NB3,NB1-Ctrl_B,worse
+3,NB3,NB1-Ctrl_BR,no clear difference
+3,NB3,NB1-LLM_C,no clear difference
+3,NB1-Fade_1M,LinUCB,better
+3,NB1-Fade_1M,NB1,better
+3,NB1-Fade_1M,NB2,no clear difference
+3,NB1-Fade_1M,NB3,no clear difference
+3,NB1-Fade_1M,NB1-Ctrl_A,worse
+3,NB1-Fade_1M,NB1-Ctrl_B,worse
+3,NB1-Fade_1M,NB1-Ctrl_BR,no clear difference
+3,NB1-Fade_1M,NB1-LLM_C,no clear difference
+3,NB1-Ctrl_A,LinUCB,better
+3,NB1-Ctrl_A,NB1,better
+3,NB1-Ctrl_A,NB2,better
+3,NB1-Ctrl_A,NB3,better
+3,NB1-Ctrl_A,NB1-Fade_1M,better
+3,NB1-Ctrl_A,NB1-Ctrl_B,worse
+3,NB1-Ctrl_A,NB1-Ctrl_BR,no clear difference
+3,NB1-Ctrl_A,NB1-LLM_C,no clear difference
+3,NB1-Ctrl_B,LinUCB,better
+3,NB1-Ctrl_B,NB1,better
+3,NB1-Ctrl_B,NB2,better
+3,NB1-Ctrl_B,NB3,better
+3,NB1-Ctrl_B,NB1-Fade_1M,better
+3,NB1-Ctrl_B,NB1-Ctrl_A,trades performance for robustness
+3,NB1-Ctrl_B,NB1-Ctrl_BR,better
+3,NB1-Ctrl_B,NB1-LLM_C,better
+3,NB1-Ctrl_BR,LinUCB,better
+3,NB1-Ctrl_BR,NB1,better
+3,NB1-Ctrl_BR,NB2,no clear difference
+3,NB1-Ctrl_BR,NB3,no clear difference
+3,NB1-Ctrl_BR,NB1-Fade_1M,no clear difference
+3,NB1-Ctrl_BR,NB1-Ctrl_A,no clear difference
+3,NB1-Ctrl_BR,NB1-Ctrl_B,worse
+3,NB1-Ctrl_BR,NB1-LLM_C,no clear difference
+3,NB1-LLM_C,LinUCB,better
+3,NB1-LLM_C,NB1,better
+3,NB1-LLM_C,NB2,no clear difference
+3,NB1-LLM_C,NB3,no clear difference
+3,NB1-LLM_C,NB1-Fade_1M,no clear difference
+3,NB1-LLM_C,NB1-Ctrl_A,no clear difference
+3,NB1-LLM_C,NB1-Ctrl_B,worse
+3,NB1-LLM_C,NB1-Ctrl_BR,no clear difference
+4,LinUCB,NB1,worse
+4,LinUCB,NB2,worse
+4,LinUCB,NB3,worse
+4,LinUCB,NB1-Fade_1M,worse
+4,LinUCB,NB1-Ctrl_A,worse
+4,LinUCB,NB1-Ctrl_B,worse
+4,LinUCB,NB1-Ctrl_BR,worse
+4,LinUCB,NB1-LLM_C,worse
+4,NB1,LinUCB,better
+4,NB1,NB2,worse
+4,NB1,NB3,worse
+4,NB1,NB1-Fade_1M,no clear difference
+4,NB1,NB1-Ctrl_A,worse
+4,NB1,NB1-Ctrl_B,worse
+4,NB1,NB1-Ctrl_BR,worse
+4,NB1,NB1-LLM_C,worse
+4,NB2,LinUCB,better
+4,NB2,NB1,better
+4,NB2,NB3,worse
+4,NB2,NB1-Fade_1M,no clear difference
+4,NB2,NB1-Ctrl_A,worse
+4,NB2,NB1-Ctrl_B,worse
+4,NB2,NB1-Ctrl_BR,worse
+4,NB2,NB1-LLM_C,worse
+4,NB3,LinUCB,better
+4,NB3,NB1,better
+4,NB3,NB2,trades performance for robustness
+4,NB3,NB1-Fade_1M,better
+4,NB3,NB1-Ctrl_A,worse
+4,NB3,NB1-Ctrl_B,worse
+4,NB3,NB1-Ctrl_BR,worse
+4,NB3,NB1-LLM_C,no clear difference
+4,NB1-Fade_1M,LinUCB,better
+4,NB1-Fade_1M,NB1,no clear difference
+4,NB1-Fade_1M,NB2,no clear difference
+4,NB1-Fade_1M,NB3,worse
+4,NB1-Fade_1M,NB1-Ctrl_A,worse
+4,NB1-Fade_1M,NB1-Ctrl_B,worse
+4,NB1-Fade_1M,NB1-Ctrl_BR,worse
+4,NB1-Fade_1M,NB1-LLM_C,worse
+4,NB1-Ctrl_A,LinUCB,better
+4,NB1-Ctrl_A,NB1,better
+4,NB1-Ctrl_A,NB2,better
+4,NB1-Ctrl_A,NB3,better
+4,NB1-Ctrl_A,NB1-Fade_1M,better
+4,NB1-Ctrl_A,NB1-Ctrl_B,no clear difference
+4,NB1-Ctrl_A,NB1-Ctrl_BR,better
+4,NB1-Ctrl_A,NB1-LLM_C,better
+4,NB1-Ctrl_B,LinUCB,better
+4,NB1-Ctrl_B,NB1,better
+4,NB1-Ctrl_B,NB2,better
+4,NB1-Ctrl_B,NB3,better
+4,NB1-Ctrl_B,NB1-Fade_1M,better
+4,NB1-Ctrl_B,NB1-Ctrl_A,no clear difference
+4,NB1-Ctrl_B,NB1-Ctrl_BR,no clear difference
+4,NB1-Ctrl_B,NB1-LLM_C,better
+4,NB1-Ctrl_BR,LinUCB,better
+4,NB1-Ctrl_BR,NB1,better
+4,NB1-Ctrl_BR,NB2,better
+4,NB1-Ctrl_BR,NB3,better
+4,NB1-Ctrl_BR,NB1-Fade_1M,better
+4,NB1-Ctrl_BR,NB1-Ctrl_A,worse
+4,NB1-Ctrl_BR,NB1-Ctrl_B,no clear difference
+4,NB1-Ctrl_BR,NB1-LLM_C,no clear difference
+4,NB1-LLM_C,LinUCB,better
+4,NB1-LLM_C,NB1,better
+4,NB1-LLM_C,NB2,better
+4,NB1-LLM_C,NB3,no clear difference
+4,NB1-LLM_C,NB1-Fade_1M,better
+4,NB1-LLM_C,NB1-Ctrl_A,worse
+4,NB1-LLM_C,NB1-Ctrl_B,worse
+4,NB1-LLM_C,NB1-Ctrl_BR,no clear difference

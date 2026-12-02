@@ -1,0 +1,11 @@
+# Phase 6g Forest step 3 (plan phase-6g-category-check.md rev. 2 + Forest execution plan, user Nov 23: F-G2 full 2.25M): burst check on
+# STATIONARY Forest, held-out seeds 100-109. Sensitive alarm lambda 30.2, warm-up 23k, base fade 1/1M, first look 3k after the alarm.
+# Probe never boosts: look 1 logs the input and always checks (gamma 0.2 for 3k, Eq. 1 weight held), look 2 logs the input. Twin = same
+# probe with gamma left at 0.005 (paired cost of a check, [C]). Descriptive; fills [K] [A] [W] [C] by the pre-stated rule only.
+name: phase6g_forest_burst_check
+steps: 2250000
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+drift_every: null
+algorithms:
+  - {label: NB1-CheckProbe, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, controller: check_probe, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, first_wait: 3000, explore_gamma: 0.2}}
+  - {label: NB1-CheckTwin, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, controller: check_probe, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, first_wait: 3000, explore_gamma: 0.005}}

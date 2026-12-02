@@ -1,0 +1,8 @@
+# Forest plan F7 validation (plan forest-full-model.md step 3): MIND-small's calm spike check (exactly configs/phase6d_spike_check.yaml)
+# re-run with the per-step surprise saved. Pass = alarm steps identical to results/raw/phase6d_spike_check, surprise dips median 0
+# and max 8,671 (scripts/check_spikes.py mind_spike_recheck). Calm data only; nothing is tuned.
+name: mind_spike_recheck
+env: mind_small
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+algorithms:
+  - {label: NB1-Probe, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00001, threshold: 90.9, controller: probe, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, save_surprise: true}}

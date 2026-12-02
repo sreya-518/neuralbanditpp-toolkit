@@ -1,0 +1,8 @@
+# Phase 6d step 3 (plan phase-6d.md): spike check on calm MIND-small (no planted shifts), seeds 100-109. The sensitive alarm
+# (lambda 90.9, as 6c rule B) with a probe controller that never boosts and records the LLM's would-be input at every alarm.
+# Descriptive only (D19): what natural alarms look like and how long natural drops last (-> [N] in prompt v3). Nothing is tuned.
+name: phase6d_spike_check
+env: mind_small
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+algorithms:
+  - {label: NB1-Probe, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00001, threshold: 90.9, controller: probe, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000}}

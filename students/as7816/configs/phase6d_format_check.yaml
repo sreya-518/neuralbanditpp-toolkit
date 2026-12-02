@@ -1,0 +1,9 @@
+# Phase 6d step 5 (plan phase-6d.md): format + cost check on calm MIND-small, seeds 100-103, the LLM controller at high and at
+# medium effort (Claude Haiku 5.5, prompt v3). Format fixes only, never tuned for clicks (D14); measured tokens, dollars and seconds
+# per call let the user pick the effort (D26). Answers cached under results/llm_cache/phase6d_format_{high,medium}/.
+name: phase6d_format_check
+env: mind_small
+seeds: [100, 101, 102, 103]
+algorithms:
+  - {label: NB1-LLM_high, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00001, threshold: 90.9, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, controller: llm, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_v3, cache: phase6d_format_high}}}
+  - {label: NB1-LLM_medium, class: NeuralBandit1Ctrl, params: {hidden: 1, lam: 1, gamma: 0.005, d: 19, rho: 0.00001, threshold: 90.9, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, controller: llm, llm: {model: claude-haiku-5-5, effort: medium, prompt: controller_v3, cache: phase6d_format_medium}}}

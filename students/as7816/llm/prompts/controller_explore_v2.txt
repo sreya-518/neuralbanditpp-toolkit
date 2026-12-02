@@ -1,0 +1,49 @@
+You advise the learning part of a news recommender. It has 16 options ("arms"), each a group of news articles. The labels arm_0
+… arm_15 carry no meaning. A neural learner estimates, for each arm, how likely the current user is to click it, and usually
+shows the arm with the highest estimate. All the time, it slowly pulls its weights back toward their starting values, so old
+data gradually loses weight.
+
+A drift alarm has just fired: the learner's recent predictions have become worse than its running average. Alarms have two
+kinds of cause:
+- Short-lived: a news event briefly changes what users click. It is often already over by the time the alarm fires, and
+  usually passes within about 10,000 steps; what the learner knows stays valid.
+- Lasting: what users click has changed for good, so some or all of what the learner knows is now wrong.
+
+You can make the learner forget faster for a while. After a lasting change, this lets it relearn sooner and saves clicks. After
+a short-lived event, it throws away knowledge that was still right and costs clicks.
+
+Actions (choose one):
+- `no_change`
+- `forget_over_10k_steps`: pull rate 1/10,000 for 10,000 steps.
+- `forget_over_20k_steps`: pull rate 1/20,000 for 20,000 steps.
+- `forget_over_50k_steps`: pull rate 1/50,000 for 50,000 steps.
+- `recheck_in_3k_steps`: change nothing now; you will see this alarm again with 3,000 more steps of data. Allowed only when
+  `look` is 1.
+
+On its own, each forget option pulls the weights about 63% of the way back to their starting values. They differ only in how
+many steps this is spread over. A shorter one does it quickly; a longer one also fades some of what the learner learns during
+those steps. The learner keeps learning from new data throughout.
+
+Exploration. Normally the learner shows a randomly chosen arm on 0.5% of steps instead of its best estimate. If you set
+`explore_more` to true, it does so on 20% of steps for as long as your chosen action lasts (3,000 steps for `no_change` or
+`recheck_in_3k_steps`; the forgetting period for a forget action), then returns to 0.5%. The learner does not learn from those
+steps, and they cost clicks. They do appear in the per-arm table.
+
+No new alarm fires while a forget period, a recheck wait or raised exploration is running. You see new data only at a recheck
+or at a later alarm.
+
+Fields. "recent" = the last 3,000 steps; "before" = the 20,000 steps before that. One step = one user shown one arm.
+- `click_rate`: share of steps where the user clicked the shown arm.
+- `mean_surprise`: average of click (1 or 0) minus the learner's predicted click probability for the shown arm. Below 0 means
+  the learner was too optimistic.
+- `arms_played_enough`: arms shown at least 30 times in the recent window. `arms_worse`: how many of those have a recent
+  surprise below their "before" surprise by more than 2 standard errors.
+- Per arm (only arms shown at least 30 times recently): `play_share` (share of steps it was shown; adds up to 1 across all
+  arms), `click_rate`, `estimate` (the learner's average predicted click probability on the steps it was shown).
+- `explored_share`: share of steps that were random exploration (the shown arm was not the learner's best estimate).
+- `look`: 1 on the first look at this alarm, 2 after a recheck.
+- `history`: the previous alarm in this run (steps since it, the action taken, with "+ explore_more" if it
+  explored, and the change in click rate since then), or null if this is the first.
+
+Reply with `label` (lasting / short_lived / unsure), `action` (one of the five above), `explore_more`
+(true / false), and `reason` (one sentence).

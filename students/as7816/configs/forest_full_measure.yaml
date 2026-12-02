@@ -1,0 +1,10 @@
+# Forest plan F3(a) (plan forest-full-model.md step 5): NB1's per-step surprise on STATIONARY Forest, held-out seeds 100-102,
+# 2.25M steps, at the F2 base fade 1/1M (picked Nov 22 by MIND's rule, results/forest_full_fade_cal_summary.csv). The controller
+# class with an alarm that never fires (threshold 1e12) = the slow fade (reproduction check, step 2); it only saves the surprise.
+# Then: python scripts/measure_ph.py forest
+name: forest_full_measure
+steps: 2250000
+seeds: [100, 101, 102]
+drift_every: null
+algorithms:
+  - {label: NB1-Measure, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 1000000000000.0, controller: probe, save_surprise: true}}

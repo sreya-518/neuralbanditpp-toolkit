@@ -1,0 +1,10 @@
+# Forest plan F7 (plan forest-full-model.md step 6): spike check on STATIONARY Forest (no drift), held-out seeds 100-109, 2.25M steps,
+# base fade 1/1M, the sensitive alarm (lambda 30.2, F3) with the 23k warm-up (F3b), a probe that never boosts and records the LLM's
+# would-be input at every alarm; per-step surprise saved. python scripts/check_spikes.py forest_full_spike_check -> [N] and the
+# "already over" sentence by the pre-registered F7 rules. Descriptive only; nothing is tuned.
+name: forest_full_spike_check
+steps: 2250000
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+drift_every: null
+algorithms:
+  - {label: NB1-Probe, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, controller: probe, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, save_surprise: true}}

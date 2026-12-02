@@ -1,0 +1,5 @@
+row,lasting,short_lived,unsure,forget_over_10k_steps,forget_over_20k_steps,no_change,first_forget_over_20k_steps,first_no_change,first_recheck_in_3k_steps
+shift1,0,4,6,0,0,10,0,1,9
+shift2,4,2,3,3,2,4,0,0,9
+shift3,7,0,3,0,7,3,0,0,10
+natural,15,20,87,10,14,98,2,2,118

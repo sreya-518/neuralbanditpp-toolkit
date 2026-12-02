@@ -1,0 +1,9 @@
+# Forest plan step 9: format check of prompt controller_forest_v1 (approved by the user Nov 22; sha256 78dd2625e415400d...) on
+# STATIONARY Forest, held-out seeds 100-101, 500k steps: every answer valid; labels, actions, reasons read; dataset-name search
+# (scripts/forest_checks.py names forest_full_format). Format fixes only (MIND D14); nothing is tuned on its behaviour.
+name: forest_full_format_check
+steps: 500000
+seeds: [100, 101]
+drift_every: null
+algorithms:
+  - {label: NB1-LLM_C, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, controller: llm, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, boost_rho: 0.00005, boost_length: 20000, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_forest_v1, cache: forest_full_format}}}

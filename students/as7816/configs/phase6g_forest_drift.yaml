@@ -1,0 +1,16 @@
+# Phase 6g Forest (plan phase-6g-category-check.md rev. 2 + the Forest execution plan, approved Nov 23): the LLM with category check on
+# Forest Cover. Settings as forest_full_* (plan forest-full-model.md): NB1 C 100, lambda 1, gamma 0.005; base fade 1/1M; sensitive lambda
+# 30.2; warm-up 23k; boost 1/20k x 20k; windows 3k/20k; Claude Haiku 5.5, effort high. 'LLM looks later' = first look 3k after the alarm
+# (prompt controller_forest_wait_v1); 'LLM with category check' = + check_other_arms_in_3k_steps (gamma 0.2 for 3k, then look 2;
+# prompt controller_forest_check_v1). E2 class rotation every 500k, FRESH seeds 10-19, 6 versions, 2.25M. Run AFTER phase6g_forest_stationary. --jobs 3.
+name: phase6g_forest_drift
+steps: 2250000
+seeds: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+drift_every: 500000
+algorithms:
+  - {label: NB1, class: NeuralBandit1, params: {hidden: 100, lam: 1, gamma: 0.005}}
+  - {label: NB1-Fade_1M, class: NeuralBandit1Fade, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001}}
+  - {label: NB1-Ctrl_BR, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, controller: recheck_rule, boost_rho: 0.00005, boost_length: 20000}}
+  - {label: NB1-LLM_C, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, boost_rho: 0.00005, boost_length: 20000, controller: llm, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_forest_v1, cache: phase6g_forest_e2_C}}}
+  - {label: NB1-LLM_Wait, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, first_wait: 3000, controller: llm, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_forest_wait_v1, menu: wait, cache: phase6g_forest_e2_wait}}}
+  - {label: NB1-LLM_Check, class: NeuralBandit1Ctrl, params: {hidden: 100, lam: 1, gamma: 0.005, d: 94, rho: 0.000001, threshold: 30.2, warmup: 23000, recent: 3000, before: 20000, min_plays: 30, recheck_after: 3000, first_wait: 3000, explore_gamma: 0.2, controller: llm, llm: {model: claude-haiku-5-5, effort: high, prompt: controller_forest_check_v1, menu: check, cache: phase6g_forest_e2_check}}}
