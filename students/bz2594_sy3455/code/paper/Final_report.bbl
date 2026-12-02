@@ -1,0 +1,208 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{18}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Agrawal and Goyal(2013)]%
+        {agrawal2013thompson}
+\bibfield{author}{\bibinfo{person}{Shipra Agrawal} {and} \bibinfo{person}{Navin Goyal}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Thompson Sampling for Contextual Bandits with Linear Payoffs}. In \bibinfo{booktitle}{\emph{Proceedings of the 30th International Conference on Machine Learning (ICML 2013)}} \emph{(\bibinfo{series}{Proceedings of Machine Learning Research}, Vol.~\bibinfo{volume}{28})}. \bibinfo{pages}{127--135}.
+\newblock
+
+
+\bibitem[Allesiardo({[n.\,d.]})]%
+        {allesiardo_neuralbandit_package}
+\bibfield{author}{\bibinfo{person}{Robin Allesiardo}.} \bibinfo{year}{[n.\,d.]}\natexlab{}.
+\newblock \bibinfo{title}{{NeuralBandit}: Reproducing the Experiments of the {NeuralBandit} and {BanditForest} Papers}.
+\newblock \bibinfo{howpublished}{Python package, version 0.1.2}.
+\newblock
+\urldef\tempurl%
+\url{https://github.com/rallesiardo/NeuralBandit}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Allesiardo et~al\mbox{.}(2014)]%
+        {allesiardo2014neural}
+\bibfield{author}{\bibinfo{person}{Robin Allesiardo}, \bibinfo{person}{Rapha{\"e}l F{\'e}raud}, {and} \bibinfo{person}{Djallel Bouneffouf}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{A Neural Networks Committee for the Contextual Bandit Problem}. In \bibinfo{booktitle}{\emph{Neural Information Processing (ICONIP 2014)}} \emph{(\bibinfo{series}{Lecture Notes in Computer Science}, Vol.~\bibinfo{volume}{8834})}. \bibinfo{publisher}{Springer}, \bibinfo{pages}{374--381}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1007/978-3-319-12637-1_47}
+\showDOI{\tempurl}
+
+
+\bibitem[Auer et~al\mbox{.}(2002)]%
+        {auer2002nonstochastic}
+\bibfield{author}{\bibinfo{person}{Peter Auer}, \bibinfo{person}{Nicol{\`o} Cesa-Bianchi}, \bibinfo{person}{Yoav Freund}, {and} \bibinfo{person}{Robert~E. Schapire}.} \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{The Nonstochastic Multiarmed Bandit Problem}.
+\newblock \bibinfo{journal}{\emph{SIAM J. Comput.}} \bibinfo{volume}{32}, \bibinfo{number}{1} (\bibinfo{year}{2002}), \bibinfo{pages}{48--77}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1137/S0097539701398375}
+\showDOI{\tempurl}
+
+
+\bibitem[Besbes et~al\mbox{.}(2014)]%
+        {besbes2014stochastic}
+\bibfield{author}{\bibinfo{person}{Omar Besbes}, \bibinfo{person}{Yonatan Gur}, {and} \bibinfo{person}{Assaf Zeevi}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Stochastic Multi-Armed-Bandit Problem with Non-stationary Rewards}. In \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems 27 (NeurIPS 2014)}}. \bibinfo{pages}{199--207}.
+\newblock
+
+
+\bibitem[Blackard(1998)]%
+        {blackard1998covertype}
+\bibfield{author}{\bibinfo{person}{Jock Blackard}.} \bibinfo{year}{1998}\natexlab{}.
+\newblock \bibinfo{title}{Covertype}.
+\newblock \bibinfo{howpublished}{UCI Machine Learning Repository}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.24432/C50K5N}
+\showDOI{\tempurl}
+
+
+\bibitem[Caruana(1997)]%
+        {caruana1997multitask}
+\bibfield{author}{\bibinfo{person}{Rich Caruana}.} \bibinfo{year}{1997}\natexlab{}.
+\newblock \showarticletitle{Multitask Learning}.
+\newblock \bibinfo{journal}{\emph{Machine Learning}} \bibinfo{volume}{28}, \bibinfo{number}{1} (\bibinfo{year}{1997}), \bibinfo{pages}{41--75}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1023/A:1007379606734}
+\showDOI{\tempurl}
+
+
+\bibitem[Gama et~al\mbox{.}(2014)]%
+        {gama2014survey}
+\bibfield{author}{\bibinfo{person}{Jo{\~a}o Gama}, \bibinfo{person}{Indr{\.e} {\v{Z}}liobait{\.e}}, \bibinfo{person}{Albert Bifet}, \bibinfo{person}{Mykola Pechenizkiy}, {and} \bibinfo{person}{Abdelhamid Bouchachia}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{A Survey on Concept Drift Adaptation}.
+\newblock \bibinfo{journal}{\emph{Comput. Surveys}} \bibinfo{volume}{46}, \bibinfo{number}{4}, Article \bibinfo{articleno}{44} (\bibinfo{year}{2014}), \bibinfo{numpages}{37}~pages.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/2523813}
+\showDOI{\tempurl}
+
+
+\bibitem[Garivier and Moulines(2011)]%
+        {garivier2011upper}
+\bibfield{author}{\bibinfo{person}{Aur{\'e}lien Garivier} {and} \bibinfo{person}{Eric Moulines}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{On Upper-Confidence Bound Policies for Switching Bandit Problems}. In \bibinfo{booktitle}{\emph{Algorithmic Learning Theory (ALT 2011)}} \emph{(\bibinfo{series}{Lecture Notes in Computer Science}, Vol.~\bibinfo{volume}{6925})}. \bibinfo{publisher}{Springer}, \bibinfo{pages}{174--188}.
+\newblock
+
+
+\bibitem[Glorot and Bengio(2010)]%
+        {glorot2010understanding}
+\bibfield{author}{\bibinfo{person}{Xavier Glorot} {and} \bibinfo{person}{Yoshua Bengio}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{Understanding the Difficulty of Training Deep Feedforward Neural Networks}. In \bibinfo{booktitle}{\emph{Proceedings of the 13th International Conference on Artificial Intelligence and Statistics (AISTATS 2010)}} \emph{(\bibinfo{series}{Proceedings of Machine Learning Research}, Vol.~\bibinfo{volume}{9})}. \bibinfo{pages}{249--256}.
+\newblock
+
+
+\bibitem[Golik et~al\mbox{.}(2013)]%
+        {golik2013cross}
+\bibfield{author}{\bibinfo{person}{Pavel Golik}, \bibinfo{person}{Patrick Doetsch}, {and} \bibinfo{person}{Hermann Ney}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Cross-Entropy vs. Squared Error Training: A Theoretical and Experimental Comparison}. In \bibinfo{booktitle}{\emph{Proceedings of Interspeech 2013}}. \bibinfo{pages}{1756--1760}.
+\newblock
+
+
+\bibitem[Kingma and Ba(2015)]%
+        {kingma2015adam}
+\bibfield{author}{\bibinfo{person}{Diederik~P. Kingma} {and} \bibinfo{person}{Jimmy Ba}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Adam: A Method for Stochastic Optimization}. In \bibinfo{booktitle}{\emph{3rd International Conference on Learning Representations (ICLR 2015)}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/1412.6980}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Li et~al\mbox{.}(2010)]%
+        {li2010contextual}
+\bibfield{author}{\bibinfo{person}{Lihong Li}, \bibinfo{person}{Wei Chu}, \bibinfo{person}{John Langford}, {and} \bibinfo{person}{Robert~E. Schapire}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{A Contextual-Bandit Approach to Personalized News Article Recommendation}. In \bibinfo{booktitle}{\emph{Proceedings of the 19th International Conference on World Wide Web (WWW '10)}}. \bibinfo{publisher}{ACM}, \bibinfo{pages}{661--670}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/1772690.1772758}
+\showDOI{\tempurl}
+
+
+\bibitem[Loshchilov and Hutter(2019)]%
+        {loshchilov2019decoupled}
+\bibfield{author}{\bibinfo{person}{Ilya Loshchilov} {and} \bibinfo{person}{Frank Hutter}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Decoupled Weight Decay Regularization}. In \bibinfo{booktitle}{\emph{7th International Conference on Learning Representations (ICLR 2019)}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/1711.05101}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Riquelme et~al\mbox{.}(2018)]%
+        {riquelme2018deep}
+\bibfield{author}{\bibinfo{person}{Carlos Riquelme}, \bibinfo{person}{George Tucker}, {and} \bibinfo{person}{Jasper Snoek}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Deep {Bayesian} Bandits Showdown: An Empirical Comparison of {Bayesian} Deep Networks for {Thompson} Sampling}. In \bibinfo{booktitle}{\emph{6th International Conference on Learning Representations (ICLR 2018)}}.
+\newblock
+
+
+\bibitem[Yu and Zhao(2026)]%
+        {yu2026repo}
+\bibfield{author}{\bibinfo{person}{Shijun Yu} {and} \bibinfo{person}{Bowen Zhao}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{COMS} 4726 Neural Bandit Project}.
+\newblock \bibinfo{howpublished}{GitHub repository}.
+\newblock
+\urldef\tempurl%
+\url{https://github.com/Bowen-Zhao9/COMS-4726-Neural-Bandit-Project}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Retrieved November 30, 2026}.
+
+
+\bibitem[Zhang et~al\mbox{.}(2021)]%
+        {zhang2021neural}
+\bibfield{author}{\bibinfo{person}{Weitong Zhang}, \bibinfo{person}{Dongruo Zhou}, \bibinfo{person}{Lihong Li}, {and} \bibinfo{person}{Quanquan Gu}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Neural {Thompson} Sampling}. In \bibinfo{booktitle}{\emph{9th International Conference on Learning Representations (ICLR 2021)}}.
+\newblock
+
+
+\bibitem[Zhou et~al\mbox{.}(2020)]%
+        {zhou2020neural}
+\bibfield{author}{\bibinfo{person}{Dongruo Zhou}, \bibinfo{person}{Lihong Li}, {and} \bibinfo{person}{Quanquan Gu}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Neural Contextual Bandits with {UCB}-based Exploration}. In \bibinfo{booktitle}{\emph{Proceedings of the 37th International Conference on Machine Learning (ICML 2020)}} \emph{(\bibinfo{series}{Proceedings of Machine Learning Research}, Vol.~\bibinfo{volume}{119})}. \bibinfo{pages}{11492--11502}.
+\newblock
+
+
+\end{thebibliography}

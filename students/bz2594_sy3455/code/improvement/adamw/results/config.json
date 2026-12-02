@@ -1,0 +1,28 @@
+{
+  "optimizer": "adamw",
+  "lrs": [
+    0.001,
+    0.003,
+    0.01
+  ],
+  "weight_decay": 0.0001,
+  "T": 2500000,
+  "seeds": 10,
+  "seed_offset": 0,
+  "algos": [
+    "nb2",
+    "nb3"
+  ],
+  "jobs": 4,
+  "out": "improvement/adamw/results",
+  "baseline_commit": "5a4c5638722d3d225d2844a2db00730cb06000ca",
+  "effective_lrs": [
+    0.001,
+    0.003,
+    0.01
+  ],
+  "effective_weight_decay": 0.0001,
+  "drift_interval": 500000,
+  "record_every": 10000,
+  "reference_accuracy": 0.93
+}

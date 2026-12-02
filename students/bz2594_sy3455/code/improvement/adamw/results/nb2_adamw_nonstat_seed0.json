@@ -1,0 +1,10 @@
+{
+  "algorithm": "nb2",
+  "drift": true,
+  "seed": 0,
+  "start": 374873,
+  "steps": 2500000,
+  "reward": 1826403,
+  "final_regret": 498597.0,
+  "loop_seconds": 8422.219404042
+}

@@ -1,0 +1,489 @@
+\documentclass[sigconf]{acmart}
+
+% Course paper: no ACM copyright block, reference-format box or conference header.
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\newcommand{\pp}{\,pp}
+\newcommand{\ci}[2]{[#1,\,#2]}
+
+\begin{document}
+
+\title{Modernizing NeuralBandit with Shared Representations, BCE, and AdamW}
+
+\author{Shijun Yu}
+\authornote{Both authors contributed equally to this work.}
+\affiliation{%
+  \institution{Columbia University}
+  \city{New York}
+  \state{NY}
+  \country{USA}}
+
+\author{Bowen Zhao}
+\authornotemark[1]
+\affiliation{%
+  \institution{Columbia University}
+  \city{New York}
+  \state{NY}
+  \country{USA}}
+
+\renewcommand{\shortauthors}{Yu and Zhao}
+
+\begin{abstract}
+Neural contextual bandits must learn from partial feedback while adapting to changes in rewards. We reproduce the
+NeuralBandit committee and study three extensions of its neural learner: a hidden layer shared across actions,
+binary cross-entropy (BCE) on output logits, and AdamW. The EXP3 model selection of the NB2 and NB3 variants is kept
+unchanged, and all eight combinations of the three components are evaluated on the Covertype stream, once with
+stationary labels and once with a label shift every 500,000 rounds. Performance is measured by reference-relative
+regret, the gap between the reward of a fixed 93\%-accuracy reference and the reward collected. Across ten seeds of
+2.5 million rounds, the full model reduces final regret by 17.1\% (NB2) and 16.6\% (NB3) on the stationary stream and
+by 38.1\% and 31.1\% under label shifts, where online accuracy rises from 70.0\% to 78.8\% for NB2 and from 72.0\% to
+78.5\% for NB3. Single components behave differently across settings, and on the stationary NB2 stream the
+combination of sharing and AdamW is as good as the full model within uncertainty. These results support a targeted
+modernization of the original committee and identify which conclusions the benchmark can and cannot support.
+\end{abstract}
+
+\keywords{neural contextual bandits, concept drift, shared representation learning, binary cross-entropy, AdamW}
+
+\maketitle
+\pagestyle{plain} % page numbers only, no running headers
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Introduction}
+
+Contextual bandits describe repeated decisions in which a learner observes a context, chooses an action, and
+receives feedback only for that action. News recommendation and advertising are natural examples, because the reward
+of an item that was not shown is unavailable~\cite{li2010contextual}. The learner must improve its predictions while
+continuing to make decisions. When user preferences or item relevance change, the same system must also revise
+predictions that previously performed well.
+
+NeuralBandit addresses this setting through neural reward prediction and online model
+selection~\cite{allesiardo2014neural}. Its NB2 and NB3 variants maintain a committee of candidate networks and use
+EXP3 to choose among their predictions. This architecture makes the interaction between prediction, exploration, and
+optimization explicit, and it is a practical starting point for testing whether changes to a neural learner
+translate into higher cumulative reward.
+
+We focus on three properties of the baseline learner. Independent per-action networks receive uneven amounts of
+feedback. A squared loss applied after a sigmoid attenuates the gradient of confident errors. Fixed-step SGD can be
+sensitive to the scale of the candidate learning rates. We therefore introduce a shared representation, a binary
+cross-entropy objective, and adaptive optimization with decoupled weight decay. Each change targets one of these
+properties while the committee and its exploration mechanism are preserved.
+
+Our central question is whether these extensions improve online decision quality, especially after reward changes.
+We evaluate the complete factorial design rather than assume that individually useful techniques combine
+successfully. The primary evidence consists of 320 neural runs: eight configurations, two committee variants, two
+reward streams, and ten seeds. Forty additional runs provide Random and LinUCB references. All runs share the same
+horizon and reward construction.
+
+The full model has the lowest mean final regret in each of the four neural settings, and its largest gains appear
+under label shifts. The single components, however, behave differently. AdamW is the strongest single component on
+the stationary stream for both NB2 and NB3. Under label shifts, sharing and BCE give the largest single-component
+gains for NB2, whereas AdamW remains the strongest for NB3. BCE alone increases stationary regret for NB2 and has no
+detectable effect for NB3. We therefore analyze conditional contributions as well as the final combined result.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Related Work}
+
+\paragraph{Contextual bandits.}
+LinUCB keeps a ridge-regression estimate of the reward of each action and adds an upper confidence bound to
+it~\cite{li2010contextual}; linear Thompson sampling replaces the bound with a posterior
+sample~\cite{agrawal2013thompson}. Both serve as references in the original NeuralBandit
+study~\cite{allesiardo2014neural}, and we keep LinUCB as the linear reference. EXP3 makes no stochastic assumption
+about rewards and maintains exponential weights over arms~\cite{auer2002nonstochastic}; NeuralBandit uses it not to
+choose actions but to choose among candidate networks.
+
+\paragraph{Neural contextual bandits.}
+NeuralBandit predicts the reward of each action with sigmoid networks and selects among networks with different
+hidden widths and learning rates through EXP3~\cite{allesiardo2014neural}. Later work studies how to obtain
+exploration from neural models: Riquelme et al.\ compare approximate Bayesian deep networks for Thompson sampling on
+several benchmarks, Covertype among them~\cite{riquelme2018deep}, and NeuralUCB and Neural Thompson Sampling build
+confidence bounds or posterior variances from the gradient features of the network~\cite{zhou2020neural,
+zhang2021neural}. These methods change how uncertainty drives exploration. We keep the constant exploration and the
+EXP3 selection of NeuralBandit and change only the network, its loss, and its optimizer, so the two directions are
+complementary.
+
+\paragraph{Non-stationary rewards.}
+Concept drift adaptation is surveyed by Gama et al.~\cite{gama2014survey}. In bandits, discounted and sliding-window
+UCB discard old observations when rewards switch~\cite{garivier2011upper}, and regret bounds under a budget of reward
+variation have been derived for the multi-armed case~\cite{besbes2014stochastic}. These methods forget explicitly.
+NeuralBandit has no forgetting mechanism and relies on constant exploration and continued online updates; we ask
+whether changes to the learner alone improve adaptation without drift detection or resets.
+
+\paragraph{Learner components.}
+Sharing hidden units across related tasks is the core idea of multitask learning~\cite{caruana1997multitask}.
+For sigmoid outputs, cross-entropy avoids the gradient attenuation of the squared error~\cite{golik2013cross}, and
+saturating sigmoid units are a known obstacle to training~\cite{glorot2010understanding}. Adam estimates first and
+second gradient moments~\cite{kingma2015adam}, and AdamW decouples weight decay from that adaptive
+update~\cite{loshchilov2019decoupled}. Our contribution is a controlled empirical study of these three components
+within the NeuralBandit framework: all combinations are evaluated, and every implementation choice that departs from
+the original paper is stated explicitly.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{NeuralBandit and the Proposed Extensions}
+
+\subsection{Baseline Committee and Model Selection}\label{sec:baseline}
+
+At round $t$ the context $x_t$ is a $D = 94$-dimensional binary vector, and the action set contains $K = 7$ actions.
+For each candidate model $m$, the baseline predicts the reward of each action $k$ with a separate network
+$f_{m,k}$ that has one hidden layer. Hidden units and outputs use sigmoid activations, biases are omitted, and
+weights are initialized uniformly in $[-0.5, 0.5]$. The committee contains $M = 15$ candidate models, formed from five
+hidden widths and three learning rates.
+
+NB2 samples one model $m_t$ with EXP3 and uses it to score all actions, $s_{t,k} = f_{m_t,k}(x_t)$. NB3 runs one EXP3
+instance per action and samples a model $m_{t,k}$ separately for each action, $s_{t,k} = f_{m_{t,k},k}(x_t)$, so the
+scores of different actions can come from different networks. In both cases, with greedy action
+$\hat{k}_t = \arg\max_k s_{t,k}$, the played action $\tilde{k}_t$ is drawn from
+\begin{equation}
+  \pi_t(k) = (1-\gamma)\,\mathbf{1}[k = \hat{k}_t] + \gamma/K ,
+  \label{eq:explore}
+\end{equation}
+with action exploration $\gamma = 0.005$. Each EXP3 instance stores log weights $\ell_{t,m}$ and samples a model with
+probability
+\begin{equation}
+  P_t(m) = (1-\gamma_m)\,\frac{\exp(\ell_{t,m})}{\sum_{j} \exp(\ell_{t,j})} + \frac{\gamma_m}{M} ,
+  \label{eq:exp3}
+\end{equation}
+with model exploration $\gamma_m = 0.1$. After the binary reward $r_t$ is observed, the log weight of the selected
+model is increased by
+\begin{equation}
+  \ell_{t+1,m_t} = \ell_{t,m_t} + \frac{\gamma_m\, r_t}{M\, P_t(m_t)} .
+  \label{eq:exp3update}
+\end{equation}
+Every candidate model updates its network for the played action with this reward, and in NB3 every per-action EXP3
+instance receives the same reward; this credit-assignment convention is kept in all configurations. The environment
+uses the true label only to compute $r_t$, and the learner observes only the played action and its reward.
+
+\paragraph{Importance weight.}
+The network update of~\cite{allesiardo2014neural} scales each gradient step by $1/\pi_t(\tilde{k}_t)$, the inverse
+probability of the played action. With $\gamma = 0.005$ and $K = 7$, this factor is about 1,400 on exploration
+rounds, where $\pi_t(\tilde{k}_t) = \gamma/K$. In our first reproduction run, which kept the factor, 13 of the 15
+models ended with saturated sigmoid networks that kept predicting the majority class, and NB2 and NB3 reached only
+about 63\% accuracy. In a one-million-round NB2 diagnostic without the factor, no model saturated and accuracy
+reached about 78\%. The original authors' implementation~\cite{allesiardo_neuralbandit_package} also omits the
+factor. We therefore drop it in every configuration, the baseline included. Without $1/\pi_t$ the update is no longer
+unbiased, so the guarantee attached to the importance-weighted rule does not apply.
+
+\subsection{Shared Hidden Representation}
+
+The shared variant gives all seven output heads of a candidate model access to a single hidden layer. Only the head
+of the played action receives an output update, but its gradient also updates the shared layer. Consequently,
+observations associated with any action can shape features used by every head. Under a label permutation, useful
+input features may remain relevant even though the mapping from features to rewarded actions changes.
+
+We match the total number of hidden units by setting the width of the shared layer to $K$ times the per-action width
+$C$ of the baseline. A baseline model then has $K(D+1)C = 665C$ weights and a shared model $K(D+K)C = 707C$. Across
+the committee, the counts are 361,095 and 383,901, so the shared variant has 6.32\% more weights.
+
+\subsection{Binary Cross-Entropy on Logits}
+
+For binary reward $r$ and predicted probability $o = \sigma(z)$, the baseline minimizes the half-squared error
+$L_{\mathrm{sq}} = \frac{1}{2}(o-r)^2$, whereas the extension minimizes the binary cross-entropy
+$L_{\mathrm{BCE}} = -r\log o - (1-r)\log(1-o)$ of the played action. Their derivatives with respect to the output
+logit are
+\begin{equation}
+  \frac{\partial L_{\mathrm{sq}}}{\partial z} = (o-r)\,o\,(1-o), \qquad
+  \frac{\partial L_{\mathrm{BCE}}}{\partial z} = o - r .
+  \label{eq:grad}
+\end{equation}
+When $o$ is close to one and the reward is zero, the squared-loss derivative is suppressed by $o(1-o)$.
+Cross-entropy removes this factor and produces a larger corrective signal, although hidden sigmoid units can still
+saturate. In the BCE variants, actions are ranked by their logits, which preserves the ordering of the sigmoid
+probabilities.
+
+\subsection{AdamW and Update State}
+
+AdamW keeps first- and second-moment estimates of each gradient with $\beta_1 = 0.9$, $\beta_2 = 0.999$, and
+$\epsilon = 10^{-8}$. With local update count $u$, bias-corrected moments $\hat{m}_u$ and $\hat{v}_u$, learning rate
+$\eta$, and weight decay $\lambda_w = 10^{-4}$, a parameter $\theta$ is updated as
+\begin{equation}
+  \theta_{u+1} = (1 - \eta\lambda_w)\,\theta_u - \eta\, \frac{\hat{m}_u}{\sqrt{\hat{v}_u} + \epsilon} .
+  \label{eq:adamw}
+\end{equation}
+In the independent networks, each action has its own moments and update count, and only the played action advances.
+Within the updated network, input rows that are inactive in $x_t$ have zero gradient but still apply their momentum
+and decay. With a shared hidden layer, the state of that layer advances every round, while each head keeps its own
+action-specific state. All gradients are computed with the pre-update head weights.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Experimental Setup}
+
+\subsection{Data and Reward Streams}
+
+Covertype contains 581,012 observations with 54 attributes and seven classes~\cite{blackard1998covertype}. Each of
+the ten continuous attributes is discretized into five equal-frequency bins, and the four wilderness and 40 soil
+indicators are added, giving $D = 94$ binary features of which exactly 12 are active per row. Quantiles are fitted
+on the complete dataset before streaming. The data order is fixed by a single shuffle with seed zero, each run starts
+at a random position, and the finite dataset is replayed cyclically over the horizon of $T = 2.5$ million rounds.
+
+The reward is one when the chosen action equals the current class and zero otherwise. The stationary stream keeps
+the original labels. The non-stationary stream replaces label $y$ at round $t$ by
+$(y + \lfloor t/500{,}000 \rfloor) \bmod 7$, which produces four label shifts. Learners receive no notification,
+reset, or change in exploration at a shift. The input distribution is unchanged; only the rewarded action changes.
+
+\subsection{Configurations}
+
+Each committee has 15 models: hidden widths $C \in \{1, 5, 25, 50, 100\}$ crossed with three learning rates, namely
+$\eta \in \{0.01, 0.1, 1\}$ for SGD and $\eta \in \{0.001, 0.003, 0.01\}$ for AdamW. Exploration rates are
+$\gamma = 0.005$ and $\gamma_m = 0.1$ throughout. We evaluate all eight subsets of \{sharing, BCE, AdamW\} for NB2 and
+NB3 on both streams with seeds 0--9, which gives 320 neural runs. Forty additional runs cover Random and disjoint
+LinUCB~\cite{li2010contextual}, whose ridge matrix is initialized to the identity and whose exploration coefficient is
+$\alpha = 1$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../reproduce/figure1.png}
+  \caption{Reproduction: mean regret over ten seeds of Random, LinUCB, NB2, and NB3 on the stationary and
+  non-stationary streams. Dotted vertical lines mark the label shifts. Lower is better.}
+  \Description{Two line charts of cumulative regret against rounds up to 2.5 million. Random rises linearly to about
+  2 million in both panels. On the stationary stream LinUCB ends near 0.53 million and NB2 and NB3 near 0.36 million.
+  On the non-stationary stream LinUCB rises in steps to about 1.16 million, while NB2 and NB3 end between 0.5 and
+  0.6 million.}
+  \label{fig:reproduction}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Accuracy (\%) of the reproduced baselines. The original paper~\cite{allesiardo2014neural} reports
+  stationary accuracy over the last 100,000 rounds; online accuracy averages all rounds. Means over ten seeds;
+  standard deviations are at most 0.5\pp{} except for non-stationary online LinUCB (2.7) and NB2 (1.7).}
+  \label{tab:reproduction}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{Last 100k, stationary} & \multicolumn{2}{c}{Online, ours} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Method & \cite{allesiardo2014neural} & Ours & Stationary & Non-stat. \\
+    \midrule
+    Random & -- & 14.3 & 14.3 & 14.3 \\
+    LinUCB & 72 & 72.0 & 71.9 & 46.6 \\
+    NB2    & 76 & 81.1 & 78.6 & 70.0 \\
+    NB3    & 73 & 81.1 & 78.2 & 72.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../ablation/ablation_curves.png}
+  \caption{Mean regret over ten seeds of the baseline, each single component, and the full model
+  (Shared + BCE + AdamW) for NB2 (top) and NB3 (bottom). Panels in a column share the vertical scale; dotted vertical
+  lines mark the label shifts. Lower is better.}
+  \Description{Four line charts of cumulative regret against rounds. In every panel the black full-model curve ends
+  lowest. In the non-stationary panels all curves bend upward after each label shift, the dashed baseline most
+  strongly.}
+  \label{fig:curves}
+\end{figure*}
+
+\subsection{Metrics}
+
+Following~\cite{allesiardo2014neural}, performance is measured against a reference policy with 93\% accuracy. The
+reference-relative regret, called regret below, is
+\begin{equation}
+  R_t = 0.93\,t - \sum_{s \le t} r_s ,
+  \label{eq:regret}
+\end{equation}
+recorded every 10,000 rounds. The online accuracy over the whole stream is $A_T = 0.93 - R_T/T$. For comparison with
+the original paper, we also report the accuracy over the last 100,000 rounds, computed from the regret increase over
+that window. The 0.93 reference is taken from~\cite{allesiardo2014neural} rather than estimated here; at a fixed
+horizon, regret ranks methods identically to cumulative reward.
+
+\subsection{Uncertainty}
+
+We report means and standard deviations over the ten seeds. For a regret reduction relative to a baseline,
+$1 - \bar{R}^{\,\text{variant}}_T / \bar{R}^{\,\text{baseline}}_T$, a 95\% percentile interval is formed from
+10,000 bootstrap resamples; for absolute regret, a 95\% $t$-interval is used. The seeds are not paired across
+architectures: the start position is drawn after network initialization, and the shared variant consumes more random
+draws during initialization, so the same seed yields a different start position. The variant and baseline seeds are
+therefore resampled independently. Each interval compares one configuration with its own baseline; it is not a direct
+test between two configurations.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Results}
+
+\subsection{Reproduction of the Baselines}\label{sec:reproduction}
+
+\begin{table*}[t]
+  \caption{Final regret at $T = 2.5$M in thousands (mean $\pm$ standard deviation over ten seeds) and its reduction
+  relative to the same algorithm's baseline (Red., \%; positive values mean lower regret). Bold: lowest regret in each
+  column. $^\dagger$The 95\% bootstrap interval of the reduction includes zero; all other intervals exclude it (see
+  Figure~\ref{fig:reduction}).}
+  \label{tab:ablation}
+  \small
+  \begin{tabular}{l rr rr rr rr}
+    \toprule
+    & \multicolumn{4}{c}{NB2} & \multicolumn{4}{c}{NB3} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+    & \multicolumn{2}{c}{Stationary} & \multicolumn{2}{c}{Non-stationary}
+    & \multicolumn{2}{c}{Stationary} & \multicolumn{2}{c}{Non-stationary} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+    Configuration & Regret & Red. & Regret & Red. & Regret & Red. & Regret & Red. \\
+    \midrule
+    Baseline             & $360.8 \pm 6.5$  & --      & $575.3 \pm 43.2$ & --      & $370.8 \pm 5.4$  & --                  & $525.6 \pm 8.3$  & --      \\
+    \midrule
+    Shared               & $342.8 \pm 11.7$ & $+5.0$  & $472.2 \pm 15.5$ & $+17.9$ & $374.4 \pm 13.9$ & $-1.0^\dagger$      & $481.5 \pm 11.1$ & $+8.4$  \\
+    BCE                  & $368.9 \pm 7.5$  & $-2.2$  & $483.3 \pm 3.1$  & $+16.0$ & $372.9 \pm 5.6$  & $-0.6^\dagger$      & $491.8 \pm 7.8$  & $+6.4$  \\
+    AdamW                & $319.5 \pm 4.2$  & $+11.4$ & $496.8 \pm 14.5$ & $+13.6$ & $331.3 \pm 5.5$  & $+10.7$             & $474.3 \pm 6.4$  & $+9.8$  \\
+    \midrule
+    Shared + BCE         & $328.1 \pm 4.1$  & $+9.0$  & $392.6 \pm 3.1$  & $+31.8$ & $346.1 \pm 4.5$  & $+6.7$              & $409.0 \pm 5.9$  & $+22.2$ \\
+    Shared + AdamW       & $300.4 \pm 1.4$  & $+16.7$ & $442.2 \pm 10.1$ & $+23.1$ & $334.6 \pm 11.1$ & $+9.8$              & $451.9 \pm 12.0$ & $+14.0$ \\
+    BCE + AdamW          & $319.2 \pm 2.0$  & $+11.5$ & $434.1 \pm 3.2$  & $+24.5$ & $335.9 \pm 4.8$  & $+9.4$              & $447.7 \pm 5.1$  & $+14.8$ \\
+    \midrule
+    Shared + BCE + AdamW & $\mathbf{298.9 \pm 2.6}$ & $+17.1$ & $\mathbf{356.0 \pm 5.1}$ & $+38.1$
+                         & $\mathbf{309.1 \pm 3.1}$ & $+16.6$ & $\mathbf{362.0 \pm 6.9}$ & $+31.1$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../ablation/ablation_reduction.png}
+  \caption{Final regret reduction of each configuration relative to the same algorithm's baseline (zero line), with
+  95\% bootstrap intervals over ten seeds. Higher is better.}
+  \Description{Two horizontal bar charts, stationary and non-stationary, with one pair of NB2 and NB3 bars per
+  configuration. The full model has the longest bars: 17.1\% and 16.6\% on the stationary stream, 38.1\% and 31.1\%
+  on the non-stationary stream.}
+  \label{fig:reduction}
+\end{figure*}
+
+
+Figure~\ref{fig:reproduction} and Table~\ref{tab:reproduction} summarize the reproduction. Random reaches 14.3\%
+accuracy, the chance level of $1/7$. On the stationary stream, LinUCB reaches 72.0\% over the last 100,000 rounds,
+matching the 72\% of~\cite{allesiardo2014neural}. NB2 and NB3 both reach 81.1\% over the same window, above the 76\%
+and 73\% reported originally, and in our runs NB3 is as accurate as NB2, whereas the original paper found NB2 clearly
+better. The unweighted network update (Section~\ref{sec:baseline}) is the main implementation difference and a plausible source of
+this gap, so we do not claim exact numeric agreement with the original results.
+
+Under label shifts, LinUCB has no forgetting mechanism and its online accuracy falls to 46.6\%. Its final regret of
+1.16M is lower than the approximately 1.5M visible in Figure~1 of~\cite{allesiardo2014neural}, but it remains far
+above both committees. The ordering of NB2 and NB3 reverses between the streams: NB2 is slightly more accurate on the
+stationary stream (78.6\% vs.\ 78.2\% online), whereas NB3 is more accurate under label shifts (72.0\% vs.\ 70.0\%).
+This agrees with the observation of~\cite{allesiardo2014neural} that NB3 is more robust to non-stationarity, which
+its authors attribute to per-action model selection: a network stuck in a poor solution penalizes the whole NB2
+committee but only one action in NB3. These baselines are the common reference for all extensions below.
+
+\subsection{Single Components}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../ablation/ablation_final.png}
+  \caption{Final regret of all eight configurations, mean over ten seeds with 95\% $t$-intervals. Dotted vertical
+  lines mark the NB2 (dark) and NB3 (light) baselines. Lower is better.}
+  \Description{Two horizontal bar charts of final regret for the eight configurations. The full model has the shortest
+  bars, near 300 thousand on the stationary stream and near 360 thousand on the non-stationary stream.}
+  \label{fig:final}
+\end{figure*}
+
+
+Figure~\ref{fig:curves} shows how the differences accumulate over the stream rather than only at the final round.
+On the stationary stream, AdamW is the strongest single component for both algorithms, lowering final regret by
+11.4\% for NB2 and 10.7\% for NB3. Sharing lowers NB2 regret by 5.0\%, and BCE alone raises it by 2.2\%, an increase
+whose interval \ci{0.6}{3.9}\% excludes zero. For NB3, neither sharing ($-1.0\%$, interval \ci{-3.4}{1.3}\%) nor BCE
+($-0.6\%$, \ci{-1.8}{0.7}\%) differs detectably from the baseline, while AdamW and the full model separate clearly
+below it.
+
+In the non-stationary panels, regret increases more steeply after each dotted shift. Over an interval of length
+$\Delta t$, regret grows by $0.93\,\Delta t$ minus the reward collected in that interval, so a steeper segment means
+a lower reward rate. The baseline NB2 curve shows pronounced increases after the shifts, and its gap to the full
+model widens over successive periods; baseline NB3 is less affected, consistent with Section~\ref{sec:reproduction}. Every single
+component lowers final regret under label shifts: sharing by 17.9\% and 8.4\%, BCE by 16.0\% and 6.4\%, and AdamW by
+13.6\% and 9.8\% for NB2 and NB3, respectively. For NB2, sharing and BCE overtake AdamW as the strongest single
+components; for NB3, AdamW remains the strongest, followed by sharing and BCE. The full model has the smallest slope
+increases after the shifts and the lowest accumulated regret in all four panels.
+
+\subsection{Full Factorial Ablation}
+
+Table~\ref{tab:ablation} lists the endpoint of every configuration, Figure~\ref{fig:reduction} places the effects on a
+common relative scale, and Figure~\ref{fig:final} shows the absolute regret. Combining all three components gives
+the largest mean reduction in every setting: 17.1\% and 16.6\% for stationary NB2 and NB3, with intervals
+\ci{16.2}{18.1}\% and \ci{15.8}{17.5}\%, and 38.1\% and 31.1\% under label shifts, with intervals
+\ci{35.3}{40.8}\% and \ci{30.1}{32.1}\%. The full model reaches stationary regret of 298.9k for NB2 and 309.1k for
+NB3, corresponding to online accuracies of 81.0\% and 80.6\%; under label shifts, its regret of 356.0k and 362.0k
+corresponds to 78.8\% and 78.5\%. The wider intervals of non-stationary NB2 reflect the larger seed-to-seed variation
+of its baseline (standard deviation 43.2k).
+
+The pairwise configurations show why single-component rankings are insufficient. Under label shifts, Shared + BCE
+reduces regret by 31.8\% for NB2 and 22.2\% for NB3, more than either component alone; Shared + AdamW gives 23.1\% and
+14.0\%, and BCE + AdamW gives 24.5\% and 14.8\%. On the stationary stream for NB2, by contrast, Shared + AdamW is the
+strongest pair at 16.7\%, and adding BCE to it lowers mean regret by only 1.4k, from 300.4k to 298.9k. Their intervals
+overlap, so in this setting the two configurations are close competitors despite the full model's lower mean. The
+most effective pair therefore depends on the environment.
+
+Under label shifts, removing any one component from the full model raises mean regret: removing sharing by 78.1k for
+NB2 and 85.7k for NB3, removing BCE by 86.2k and 89.9k, and removing AdamW by 36.6k and 47.0k. Each component
+therefore contributes to the best non-stationary configuration.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Discussion}
+
+The stationary results show that a stronger output gradient alone does not guarantee better decisions: BCE by
+itself slightly increases NB2 regret, yet it helps in combination with sharing and under label shifts. The loss,
+exploration, and EXP3 selection interact, so the effect of BCE has to be judged together with the architecture and
+the optimizer. On a stationary stream, the evidence favors improving optimization first: AdamW is the only single
+component that helps both algorithms, consistent with adaptive per-parameter step sizes reducing the sensitivity to
+the learning-rate grid.
+
+Under label shifts, the ranking of single components for NB2 changes in the direction the proposed mechanisms
+predict. A shared hidden layer is updated every round, whatever action is played, so features learned before a shift
+remain trained for every head after it. BCE removes the $o(1-o)$ factor of Eq.~\eqref{eq:grad}, so confident
+predictions that become wrong after a shift receive a larger correction. For NB3, AdamW remains the strongest single
+component; one possible explanation is that per-action model selection already makes the NB3 baseline more robust
+to shifts (Section~\ref{sec:reproduction}), which leaves less room for the other two components. These explanations are consistent
+with the results but untested, because neither representation reuse nor saturation is measured directly.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Limitations and Future Work}
+
+\paragraph{Benchmark.}
+The evidence comes from one transformed multiclass dataset and a deterministic label-permutation process. Relabeling
+preserves the input distribution, which favors reusing a learned representation. Context drift, gradual reward
+changes, stochastic rewards, delayed feedback, and changing action sets could produce different results. The finite
+dataset is replayed several times, and the quantile transformation is fitted before streaming, so generalization to
+unseen contexts and to operational recommendation traffic is not measured.
+
+\paragraph{Attribution.}
+The shared model has 6.32\% more weights and gives each head access to a wider hidden representation. Matching the
+total number of hidden units removes one capacity difference but does not isolate a pure sharing effect; a comparison
+with fixed per-model parameter budgets and several shared widths would clarify the role of the extra access and
+capacity. The AdamW switch changes the adaptive moments, the weight decay, and the learning-rate grid together. The
+factorial design separates this configured component from sharing and BCE, but not the optimizer's internal
+ingredients; an Adam variant without weight decay and a learning-rate study with matched budgets would support
+stronger attribution. We did not hold out a separate stream for tuning, so the reported settings do not come from an
+unbiased model-selection protocol. Complementarity between components is described, not modeled: we fit no factorial
+interaction model and claim no additive law. The proposed mechanisms (representation reuse, gradient saturation) are
+not measured directly, and the cumulative curves do not isolate a recovery delay after a shift; a recovery measure
+would need its threshold and resolution to be fixed before the experiment.
+
+\paragraph{Statistics and theory.}
+The intervals summarize variation across ten runs on one fixed data order, not uncertainty over datasets, drift
+processes, or hyperparameter selection. Because initialization and the start position share one random generator,
+seeds cannot be paired across architectures; separate generators for data order and initialization would make paired
+comparisons possible. The neural updates omit the inverse-probability weight, and NB3 passes the same reward to all
+its EXP3 instances, so the theoretical guarantees of the original components do not transfer directly. Further
+comparisons should include drift-aware linear bandits, modern neural uncertainty methods, more datasets, and equal
+tuning budgets.
+
+\paragraph{Computation and reproducibility.}
+\begin{sloppypar}
+All runs use NumPy with double-precision arrays. AdamW stores two moment arrays and two scratch arrays per parameter,
+and inactive input rows of an updated network still require momentum and decay updates, which adds work compared
+with sparse SGD updates. Code, saved regret curves, and the scripts behind every figure and table are
+available~\cite{yu2026repo}. The baselines are produced by \texttt{reproduce/run.py}, the single components by the
+\texttt{improvement/} folders, and the combinations by \texttt{ablation/run.py}. Figure~\ref{fig:reproduction} and
+the accuracies of Table~\ref{tab:reproduction} come from \texttt{reproduce/plot.py}; the other figures and the numbers
+of Table~\ref{tab:ablation} come from \texttt{ablation/plot.py}.
+\end{sloppypar}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Conclusion}
+
+Shared representations, binary cross-entropy, and AdamW together improve the NeuralBandit committee in all four
+settings, most strongly under label shifts, where the full model reduces regret by 38.1\% for NB2 and 31.1\% for NB3.
+The components play different roles: AdamW is the most reliable single change on the stationary stream, sharing and
+BCE contribute most for NB2 under label shifts, and on the stationary NB2 stream sharing plus AdamW matches the full
+model within uncertainty. Stronger controls on model capacity, tuning, data order, and computation are the next step
+toward attributing these gains.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
