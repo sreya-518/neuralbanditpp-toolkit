@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{R0: all classes shift} & \multicolumn{3}{c}{R3: two classes swap} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+NB3 variant & regret area & adapt.\ time & acc.\ \% & regret area & adapt.\ time & acc.\ \% \\
+\midrule
+no reset & 39.3 $\pm$ 3.5 & 241.5 $\pm$ 61.0 & 71.5 $\pm$ 0.5 & 28.4 $\pm$ 0.8 & 85.1 $\pm$ 6.1 & 73.5 $\pm$ 0.4 \\
+reset: weights and re-initialization & 32.8 $\pm$ 0.4 & 173.1 $\pm$ 19.1 & 72.6 $\pm$ 0.2 & 27.6 $\pm$ 0.3 & 47.8 $\pm$ 4.0 & 73.9 $\pm$ 0.1 \\
+reset: EXP3 weights only & 33.0 $\pm$ 0.2 & 182.9 $\pm$ 28.4 & 72.4 $\pm$ 0.1 & 27.1 $\pm$ 0.2 & 47.7 $\pm$ 4.9 & 74.2 $\pm$ 0.1 \\
+reset: re-initialization only & 36.3 $\pm$ 1.2 & 219.1 $\pm$ 40.4 & 71.9 $\pm$ 0.3 & 28.2 $\pm$ 0.5 & 79.5 $\pm$ 18.0 & 73.6 $\pm$ 0.2 \\
+discount .9999 & 34.3 $\pm$ 0.3 & 151.4 $\pm$ 17.9 & 70.7 $\pm$ 0.1 & 28.8 $\pm$ 0.3 & 42.5 $\pm$ 5.8 & 72.3 $\pm$ 0.1 \\
+discount .9999 and reset & 33.9 $\pm$ 0.3 & 152.7 $\pm$ 13.2 & 70.7 $\pm$ 0.1 & 29.7 $\pm$ 0.4 & 42.6 $\pm$ 8.5 & 71.7 $\pm$ 0.2 \\
+\bottomrule
+\end{tabular}

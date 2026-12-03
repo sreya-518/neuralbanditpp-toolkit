@@ -1,0 +1,8 @@
+# the floor on the paper's protocol (expect 1/7 = 0.143). downloads covertype on first run.
+name: r0_uniform
+dataset: covertype
+context: bins94
+regime: r0
+policy: uniform
+rounds: 1500000
+seeds: [0, 1, 2, 3, 4]

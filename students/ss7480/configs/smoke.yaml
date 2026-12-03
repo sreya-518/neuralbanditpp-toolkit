@@ -1,0 +1,10 @@
+# harness check: no download, runs in seconds
+name: smoke
+dataset: synthetic
+regime: r0
+stream: {period: 5000}
+policy: uniform
+rounds: 20000
+seeds: [0, 1]
+window: 1000
+horizon: 2000

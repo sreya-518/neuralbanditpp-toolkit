@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{R1: R0 with 10\% reward noise} & \multicolumn{3}{c}{R2: R0 phased in over 100k rounds} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+policy & regret area & adapt.\ time & acc.\ \% & regret area & adapt.\ time & acc.\ \% \\
+\midrule
+LinUCB & 84.1 $\pm$ 1.1 & 445.0 $\pm$ 51.4 & 50.6 $\pm$ 1.6 & 59.0 $\pm$ 1.6 & 279.0 $\pm$ 53.7 & 49.6 $\pm$ 1.2 \\
+NB1, 100 hidden, $\eta = 1$ & 47.0 $\pm$ 4.6 & 490.3 $\pm$ 21.0 & 61.8 $\pm$ 4.4 & 45.6 $\pm$ 0.9 & 437.1 $\pm$ 140.7 & 64.6 $\pm$ 4.4 \\
+NB2 & 39.9 $\pm$ 3.3 & 212.8 $\pm$ 36.7 & 71.1 $\pm$ 0.5 & 44.4 $\pm$ 0.3 & 319.8 $\pm$ 79.5 & 70.6 $\pm$ 0.3 \\
+NB3 & 34.2 $\pm$ 0.4 & 165.2 $\pm$ 24.6 & 71.5 $\pm$ 0.2 & 44.9 $\pm$ 0.2 & 195.3 $\pm$ 21.1 & 70.7 $\pm$ 0.1 \\
+NB3 +discount .9999 & 35.2 $\pm$ 0.2 & 145.6 $\pm$ 10.0 & 69.5 $\pm$ 0.1 & 45.8 $\pm$ 0.1 & 160.0 $\pm$ 34.9 & 68.9 $\pm$ 0.1 \\
+NB3 +discount .999 & 37.1 $\pm$ 0.3 & 182.9 $\pm$ 24.0 & 68.2 $\pm$ 0.0 & 46.8 $\pm$ 0.3 & 194.1 $\pm$ 46.6 & 67.5 $\pm$ 0.1 \\
+NB3 +reset & 34.0 $\pm$ 0.3 & 169.1 $\pm$ 14.9 & 71.3 $\pm$ 0.1 & 46.3 $\pm$ 0.3 & 191.2 $\pm$ 57.6 & 70.5 $\pm$ 0.1 \\
+NB3 +discount .999 +reset & 37.0 $\pm$ 0.3 & 167.6 $\pm$ 23.3 & 68.3 $\pm$ 0.1 & 48.5 $\pm$ 0.2 & 225.9 $\pm$ 17.6 & 67.3 $\pm$ 0.0 \\
+\bottomrule
+\end{tabular}
