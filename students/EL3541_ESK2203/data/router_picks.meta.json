@@ -1,0 +1,27 @@
+{
+  "router model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_pool": [
+    {
+      "name": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "description": "1.5B math specialist and solves English and Chinese math problems step by step using both Chain-of-Thought (CoT) and Tool-integrated Reasoning (TIR). CoT enhances the reasoning capabilities and TIR reinforces computational accuracy and handling complex mathematical or algorithmic reasoning tasks, such as finding the roots of a quadratic equation or computing the eigenvalues of a matrix. TIR can further improve the mdoel's proficiency in precise computation, symbolic manipulation, and algorithmic manipulation.",
+      "price": 0.02
+    },
+    {
+      "name": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "description": "1.5B code specialist that is strong at code generation, reasoning, and fixing, with some math and general competencies.",
+      "price": 0.02
+    },
+    {
+      "name": "google/gemma-2-2b-it",
+      "description": "2.6B general-purpose model from Google. Text-to-Text, decoder-only large language models, available in English, with open weights for both pre-trained variants and instruction-tuned variants. Bets suited to quesiton answering, summarization and reasoning.",
+      "price": 0.03
+    }
+  ],
+  "template": "You are routing a user reqeust toone of these language models:\n\n{options}\n\nPick the model that is most likely to answer the request correctly. If more than one model islikel to\nbe correct, pick the cheapest of them.\n\nRequest:\n\"\"\"\n{request}\n\"\"\"\n\nAnswer with only the letter of the model.",
+  "max_request_chars": 4000,
+  "prompts_file": "data/prompts.parquet",
+  "prompts_sha256": "764d4a657b2caf5e114bcbce817aa4dabfdf6ddd368e6010076d333386eb5cb7",
+  "n": 1800,
+  "pilot": false,
+  "created": "2026-11-23"
+}

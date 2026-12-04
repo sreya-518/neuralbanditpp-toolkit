@@ -1,0 +1,29 @@
+# Python environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Mac files
+.DS_Store
+
+# Credentials
+.env
+.env.*
+!.env.example
+HF_TOKEN
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Model weights
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# Large experimental outputs
+outputs/
+results/full/

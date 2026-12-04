@@ -1,0 +1,4 @@
+algorithm,scenario,seed,n_rounds,accuracy,tail_window,tail_accuracy,cumulative_reward,oracle_regret,reference_regret_93,runtime_seconds
+NB1,stationary,42,100000,0.48569,100000,0.48569,48569,51431,44431.0,21.483076583012007
+NB2,stationary,42,100000,0.45858,100000,0.45858,45858,54142,47142.0,172.26060758403037
+NB3,stationary,42,100000,0.48817,100000,0.48817,48817,51183,44183.0,224.56560062500648

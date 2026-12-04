@@ -1,0 +1,7 @@
+algorithm,scenario,accuracy,cumulative_reward,cumulative_regret
+NB1,nonstationary,0.4536,4536,5464
+NB1,stationary,0.6891,6891,3109
+NB2,nonstationary,0.4632,4632,5368
+NB2,stationary,0.8949,8949,1051
+NB3,nonstationary,0.548,5480,4520
+NB3,stationary,0.8891,8891,1109

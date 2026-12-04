@@ -1,0 +1,4 @@
+algorithm,scenario,mean_accuracy,std_accuracy,mean_tail_accuracy,mean_reward,mean_oracle_regret,mean_reference_regret_93,mean_runtime
+NB1,stationary,0.48569,,0.48569,48569.0,51431.0,44431.0,21.483076583012007
+NB2,stationary,0.45858,,0.45858,45858.0,54142.0,47142.0,172.26060758403037
+NB3,stationary,0.48817,,0.48817,48817.0,51183.0,44183.0,224.56560062500648
