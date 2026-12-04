@@ -1,0 +1,26 @@
+# STEP 3 FINAL EVALUATION, TEST seeds 0-19 (0-9 = test, 10-19 = fresh leakage guard). Settings LOCKED 2026-11-19;
+# nothing may be tuned or changed based on these results. Add-on = fast + slow Page-Hinkley detector, hard output
+# reset, replay x4 (NB3's slow test calibrated on validation: 0.02/200). Primary result (fixed in advance): NB2+addon
+# vs NB2 on the abrupt stream, cost of drift, paired t-test over 20 seeds.
+name: test_abrupt
+stream:
+  T: 2500000
+  drift_every: 500000
+  drift_type: cycle
+  shuffle_seed: 0
+seeds: {start: 0, n: 20}
+algos:
+  - {label: NB1, algo: nb1, hidden: 25, lr: 0.1, gamma: 0.005}
+  - {label: NB1+addon, algo: nb1, hidden: 25, lr: 0.1, gamma: 0.005, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, ph_delta_s: 0.01, ph_lambda_s: 50, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}
+  - {label: NB2, algo: nb2, gamma: 0.005, gamma_model: 0.1}
+  - {label: NB2+addon, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, ph_delta_s: 0.01, ph_lambda_s: 50, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}
+  - {label: NB3, algo: nb3, gamma: 0.005, gamma_model: 0.1}
+  - {label: NB3+addon, algo: nb3, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, ph_delta_s: 0.02, ph_lambda_s: 200, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}
+  - {label: Banditron, algo: banditron, gamma: 0.05}
+  - {label: LinUCB, algo: linucb, alpha: 0.5}
+  - {label: CTS, algo: cts, v: 0.25}
+  # ablations of NB2+addon
+  - {label: NB2+addon-fastonly, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}
+  - {label: NB2+addon-replay2, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, ph_delta_s: 0.01, ph_lambda_s: 50, reinit: output, relearn_len: 50000, replay_k: 2, replay_size: 20000}
+  - {label: NB2+addon-noreplay, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, ph_delta_s: 0.01, ph_lambda_s: 50, reinit: output, relearn_len: 50000}
+  - {label: NB2+addon-oracle, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}

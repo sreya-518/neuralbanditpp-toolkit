@@ -1,0 +1,18 @@
+# BUG CHECK ONLY (validation seeds 100-104): the locked champion add-on, unchanged, on NB1 and NB3.
+# Nothing is tuned from these runs; only code bugs would be fixed. Pass criteria (fixed before running):
+#   no crash, finite weights; zero alarms on stationary; every abrupt drift detected within 100k with no false
+#   alarms; rewards identical to the plain model up to the first alarm; alarms on gradual drift.
+name: val_bugcheck_gradual
+stream:
+  T: 2500000
+  drift_every: 500000
+  drift_type: cycle
+  transition: 100000
+  shuffle_seed: 0
+seeds: [100, 101, 102, 103, 104]
+algos:
+  - {label: NB1, algo: nb1, hidden: 25, lr: 0.1, gamma: 0.005}
+  - {label: NB1-DD-reinitOut+replay4, algo: nb1, hidden: 25, lr: 0.1, gamma: 0.005, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, ph_delta_s: 0.01, ph_lambda_s: 50, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}
+  - {label: NB3, algo: nb3, gamma: 0.005, gamma_model: 0.1}
+  - {label: NB3-DD-reinitOut+replay4, algo: nb3, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, ph_delta_s: 0.01, ph_lambda_s: 50, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}
+  - {label: NB3-DDcal-reinitOut+replay4, algo: nb3, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, ph_delta_s: 0.02, ph_lambda_s: 200, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}  # slow test calibrated for NB3 (scripts/calibrate_detector.py nb3)

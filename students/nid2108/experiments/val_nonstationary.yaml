@@ -1,0 +1,28 @@
+# Step 2 VALIDATION (nonstationary): seeds 100-104 only. Used to choose the re-learning action;
+# the test seeds 0-9 are reserved for the final comparison (step 3). Detector: delta/lambda from
+# scripts/tune_detector.py (validation seeds).
+name: val_nonstationary
+stream:
+  T: 2500000
+  drift_every: 500000
+  drift_type: cycle
+  shuffle_seed: 0
+seeds: [100, 101, 102, 103, 104]
+algos:
+  - {label: NB2, algo: nb2, gamma: 0.005, gamma_model: 0.1}
+  - {label: NB2-D-reinitOut, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output}
+  - {label: NB2-D-reinitOut+reset, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output, reset_exp3: true}
+  - {label: NB2-D-soft0.5, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output, reinit_shrink: 0.5}
+  - {label: NB2-D-soft0.5+reset, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output, reinit_shrink: 0.5, reset_exp3: true}
+  - {label: NB2-D-resetEXP3, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reset_exp3: true}
+  - {label: NB2-O-reinitOut, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reinit: output}
+  - {label: NB2-O-reinitOut+reset, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reinit: output, reset_exp3: true}
+  - {label: NB2-O-soft0.5, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reinit: output, reinit_shrink: 0.5}
+  - {label: NB2-O-soft0.5+reset, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reinit: output, reinit_shrink: 0.5, reset_exp3: true}
+  # --- iteration 2 (option 1): champion + warm-restart output learning rate and/or experience replay
+  - {label: NB2-D-reinitOut+warm3, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output, relearn_len: 50000, out_lr_mult: 3.0}
+  - {label: NB2-D-reinitOut+warm10, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output, relearn_len: 50000, out_lr_mult: 10.0}
+  - {label: NB2-D-reinitOut+replay2, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output, relearn_len: 50000, replay_k: 2, replay_size: 20000}
+  - {label: NB2-D-reinitOut+replay4, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}
+  - {label: NB2-D-reinitOut+warm3+replay2, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, reinit: output, relearn_len: 50000, out_lr_mult: 3.0, replay_k: 2, replay_size: 20000}
+  - {label: NB2-DD-reinitOut+replay4, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: detector, ph_delta: 0.2, ph_lambda: 10, ph_delta_s: 0.01, ph_lambda_s: 50, reinit: output, relearn_len: 50000, replay_k: 4, replay_size: 20000}  # champion + slow detector (gradual-drift iteration)

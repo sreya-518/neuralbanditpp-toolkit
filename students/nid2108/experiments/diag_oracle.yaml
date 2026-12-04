@@ -1,0 +1,23 @@
+# Step 1 diagnosis: why do NB2/NB3 recover slowly after a drift?
+# Each "O-" variant triggers one candidate re-learning mechanism exactly at the true drift points (oracle).
+# This is NOT the proposed method (which must detect drifts itself); it measures how much each mechanism
+# could help with perfect timing, and later serves as the "oracle detector" upper bound in the ablations.
+# Mechanism settings (50k-step window, gamma 0.1, lr x3) are untuned first guesses for diagnosis.
+name: diag_oracle
+stream:
+  T: 2500000
+  drift_every: 500000
+  drift_type: cycle
+  shuffle_seed: 0
+seeds: {start: 0, n: 10}
+algos:
+  # baseline, re-run to get the new diagnostic logs (rewards are identical to experiments/nonstationary)
+  - {label: NB2, algo: nb2, gamma: 0.005, gamma_model: 0.1}
+  - {label: NB2-O-resetEXP3, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reset_exp3: true}
+  - {label: NB2-O-explore, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, relearn_len: 50000, gamma_boost: 0.1}
+  - {label: NB2-O-lr3x, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, relearn_len: 50000, lr_mult: 3.0}
+  - {label: NB2-O-reinitOut, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reinit: output}
+  - {label: NB2-O-reinitAll, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reinit: all}
+  - {label: NB2-O-reset+explore, algo: nb2, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reset_exp3: true, relearn_len: 50000, gamma_boost: 0.1}
+  - {label: NB3, algo: nb3, gamma: 0.005, gamma_model: 0.1}
+  - {label: NB3-O-resetEXP3, algo: nb3, gamma: 0.005, gamma_model: 0.1, relearn_at: oracle, reset_exp3: true}

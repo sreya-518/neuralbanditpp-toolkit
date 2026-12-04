@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.vscode/
+
+# data is downloaded / rebuilt by scripts/prepare_data.py
+data/raw/
+data/processed/
+
+# large raw experiment outputs (keep summaries/figures)
+results/raw/
+
+# build metadata
+*.egg-info/
+
+# copyrighted paper (link to arXiv instead)
+Neural_Bandit.pdf
+
+# run logs
+results/*.log
+results/logs/

@@ -1,0 +1,187 @@
+{
+  "experiment": "val_stationary",
+  "reference_accuracy": 0.93,
+  "recovery_metric": {
+    "window": 10000,
+    "tol": 0.02,
+    "horizon": 100000
+  },
+  "algorithms": {
+    "NB2": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.8152840000000001,
+        0.004093073380053361
+      ],
+      "acc_overall": [
+        0.78744616,
+        0.0014620377817707111
+      ],
+      "final_regret": [
+        356384.6,
+        3655.0944544267068
+      ],
+      "runtime_sec": [
+        101.00091193346307,
+        0.5256663353179435
+      ]
+    },
+    "NB2-D-reinitOut": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.8152840000000001,
+        0.004093073380053361
+      ],
+      "acc_overall": [
+        0.78744616,
+        0.0014620377817707111
+      ],
+      "final_regret": [
+        356384.6,
+        3655.0944544267068
+      ],
+      "runtime_sec": [
+        101.28872281657532,
+        0.5308184235531077
+      ],
+      "detector": {
+        "alarms_per_run": 0.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": NaN
+      }
+    },
+    "NB2-D-reinitOut+reset": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.8152840000000001,
+        0.004093073380053361
+      ],
+      "acc_overall": [
+        0.78744616,
+        0.0014620377817707111
+      ],
+      "final_regret": [
+        356384.6,
+        3655.0944544267068
+      ],
+      "runtime_sec": [
+        101.41639336673543,
+        0.9688166927836334
+      ],
+      "detector": {
+        "alarms_per_run": 0.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": NaN
+      }
+    },
+    "NB2-D-resetEXP3": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.8152840000000001,
+        0.004093073380053361
+      ],
+      "acc_overall": [
+        0.78744616,
+        0.0014620377817707111
+      ],
+      "final_regret": [
+        356384.6,
+        3655.0944544267068
+      ],
+      "runtime_sec": [
+        88.41182246655225,
+        24.24927398337502
+      ],
+      "detector": {
+        "alarms_per_run": 0.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": NaN
+      }
+    },
+    "NB2-D-soft0.5": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.8152840000000001,
+        0.004093073380053361
+      ],
+      "acc_overall": [
+        0.78744616,
+        0.0014620377817707111
+      ],
+      "final_regret": [
+        356384.6,
+        3655.0944544267068
+      ],
+      "runtime_sec": [
+        102.40534713324159,
+        0.7195132431475694
+      ],
+      "detector": {
+        "alarms_per_run": 0.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": NaN
+      }
+    },
+    "NB2-D-soft0.5+reset": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.8152840000000001,
+        0.004093073380053361
+      ],
+      "acc_overall": [
+        0.78744616,
+        0.0014620377817707111
+      ],
+      "final_regret": [
+        356384.6,
+        3655.0944544267068
+      ],
+      "runtime_sec": [
+        102.48498288327828,
+        0.42537757449003677
+      ],
+      "detector": {
+        "alarms_per_run": 0.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": NaN
+      }
+    },
+    "NB2-DD-reinitOut+replay4": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.8152840000000001,
+        0.004093073380053361
+      ],
+      "acc_overall": [
+        0.78744616,
+        0.0014620377817707111
+      ],
+      "final_regret": [
+        356384.6,
+        3655.0944544267068
+      ],
+      "runtime_sec": [
+        71.50090156653896,
+        0.5602863548307117
+      ],
+      "detector": {
+        "alarms_per_run": 0.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": NaN
+      }
+    }
+  }
+}

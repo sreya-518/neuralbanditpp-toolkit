@@ -1,0 +1,18 @@
+# Paper Section 5, Figure 1 (right): circular class swap (1->2, ..., 7->1) every 500,000 iterations.
+# Paper: model-selection algorithms need 75k-350k iterations to stabilize after each drift.
+name: nonstationary
+stream:
+  T: 2500000
+  drift_every: 500000
+  drift_type: cycle
+  shuffle_seed: 0
+seeds: {start: 0, n: 10}
+# NB1/2/3 use a plain SGD step on the played arm (no 1/P factor from Eq. 1): documented deviation,
+# see docs/baselines.md section 4 and the README.
+algos:
+  - {label: NB1, algo: nb1, hidden: 25, lr: 0.1, gamma: 0.005}
+  - {label: NB2, algo: nb2, gamma: 0.005, gamma_model: 0.1}
+  - {label: NB3, algo: nb3, gamma: 0.005, gamma_model: 0.1}
+  - {label: Banditron, algo: banditron, gamma: 0.05}
+  - {label: LinUCB, algo: linucb, alpha: 0.5}
+  - {label: CTS, algo: cts, v: 0.25}

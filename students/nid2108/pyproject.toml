@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nbandit"
+version = "0.1.0"
+description = "Reproduction of 'A Neural Networks Committee for the Contextual Bandit Problem' and a drift-aware re-learning extension"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "numba",
+    "tqdm",
+    "pyyaml",
+    "certifi",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]  # works even if the editable-install .pth is skipped (see README "macOS + iCloud warning")

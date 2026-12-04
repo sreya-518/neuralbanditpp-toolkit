@@ -1,0 +1,1416 @@
+{
+  "fast": {
+    "delta": 0.2,
+    "lambda": 10,
+    "stationary": {
+      "false_alarms": 0,
+      "missed": 0,
+      "mean_delay": null
+    },
+    "abrupt": {
+      "false_alarms": 0,
+      "missed": 0,
+      "mean_delay": 21.25
+    }
+  },
+  "slow": {
+    "delta_s": 0.01,
+    "lambda_s": 50,
+    "stationary": {
+      "false_alarms": 0,
+      "missed": 0,
+      "mean_delay": null
+    },
+    "abrupt": {
+      "false_alarms": 1,
+      "missed": 0,
+      "mean_delay": 21.25
+    },
+    "gradual": {
+      "false_alarms": 0,
+      "missed": 0,
+      "mean_delay": 17115.7
+    }
+  },
+  "slow_status": "near miss (no setting passes the rule)",
+  "fast_grid": [
+    {
+      "delta": 0.05,
+      "lambda": 5,
+      "stationary": {
+        "false_alarms": 242,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 205,
+        "missed": 0,
+        "mean_delay": 19819.0
+      }
+    },
+    {
+      "delta": 0.05,
+      "lambda": 10,
+      "stationary": {
+        "false_alarms": 127,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 108,
+        "missed": 2,
+        "mean_delay": 19851.055555555555
+      }
+    },
+    {
+      "delta": 0.05,
+      "lambda": 20,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": 31.65
+      }
+    },
+    {
+      "delta": 0.05,
+      "lambda": 50,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 89.55
+      }
+    },
+    {
+      "delta": 0.05,
+      "lambda": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 1,
+        "mean_delay": 240.78947368421052
+      }
+    },
+    {
+      "delta": 0.1,
+      "lambda": 5,
+      "stationary": {
+        "false_alarms": 211,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 189,
+        "missed": 0,
+        "mean_delay": 31942.3
+      }
+    },
+    {
+      "delta": 0.1,
+      "lambda": 10,
+      "stationary": {
+        "false_alarms": 4,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 6,
+        "missed": 0,
+        "mean_delay": 16.9
+      }
+    },
+    {
+      "delta": 0.1,
+      "lambda": 20,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 36.55
+      }
+    },
+    {
+      "delta": 0.1,
+      "lambda": 50,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 107.15
+      }
+    },
+    {
+      "delta": 0.1,
+      "lambda": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 6,
+        "mean_delay": 275.2857142857143
+      }
+    },
+    {
+      "delta": 0.2,
+      "lambda": 5,
+      "stationary": {
+        "false_alarms": 23,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 28,
+        "missed": 1,
+        "mean_delay": 3597.4736842105262
+      }
+    },
+    {
+      "delta": 0.2,
+      "lambda": 10,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      }
+    },
+    {
+      "delta": 0.2,
+      "lambda": 20,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 46.55
+      }
+    },
+    {
+      "delta": 0.2,
+      "lambda": 50,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 2,
+        "mean_delay": 157.11111111111111
+      }
+    },
+    {
+      "delta": 0.2,
+      "lambda": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 18,
+        "mean_delay": 393.0
+      }
+    },
+    {
+      "delta": 0.3,
+      "lambda": 5,
+      "stationary": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": 13.85
+      }
+    },
+    {
+      "delta": 0.3,
+      "lambda": 10,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 30.65
+      }
+    },
+    {
+      "delta": 0.3,
+      "lambda": 20,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 1,
+        "mean_delay": 63.63157894736842
+      }
+    },
+    {
+      "delta": 0.3,
+      "lambda": 50,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 14,
+        "mean_delay": 183.0
+      }
+    },
+    {
+      "delta": 0.3,
+      "lambda": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta": 0.5,
+      "lambda": 5,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 3,
+        "mean_delay": 29.0
+      }
+    },
+    {
+      "delta": 0.5,
+      "lambda": 10,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 7,
+        "mean_delay": 67.15384615384616
+      }
+    },
+    {
+      "delta": 0.5,
+      "lambda": 20,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta": 0.5,
+      "lambda": 50,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta": 0.5,
+      "lambda": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    }
+  ],
+  "slow_grid": [
+    {
+      "delta_s": 0.002,
+      "lambda_s": 20,
+      "stationary": {
+        "false_alarms": 235,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 188,
+        "missed": 0,
+        "mean_delay": 27911.6
+      },
+      "gradual": {
+        "false_alarms": 157,
+        "missed": 0,
+        "mean_delay": 24099.5
+      }
+    },
+    {
+      "delta_s": 0.002,
+      "lambda_s": 50,
+      "stationary": {
+        "false_alarms": 43,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 32,
+        "missed": 1,
+        "mean_delay": 2205.157894736842
+      },
+      "gradual": {
+        "false_alarms": 14,
+        "missed": 0,
+        "mean_delay": 9703.6
+      }
+    },
+    {
+      "delta_s": 0.002,
+      "lambda_s": 100,
+      "stationary": {
+        "false_alarms": 4,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 9,
+        "missed": 0,
+        "mean_delay": 1651.45
+      },
+      "gradual": {
+        "false_alarms": 2,
+        "missed": 0,
+        "mean_delay": 10931.2
+      }
+    },
+    {
+      "delta_s": 0.002,
+      "lambda_s": 200,
+      "stationary": {
+        "false_alarms": 2,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 4,
+        "missed": 1,
+        "mean_delay": 21.157894736842106
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 19060.55
+      }
+    },
+    {
+      "delta_s": 0.002,
+      "lambda_s": 500,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 7,
+        "mean_delay": 53642.846153846156
+      }
+    },
+    {
+      "delta_s": 0.002,
+      "lambda_s": 1000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.002,
+      "lambda_s": 2000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.002,
+      "lambda_s": 5000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.002,
+      "lambda_s": 10000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.005,
+      "lambda_s": 20,
+      "stationary": {
+        "false_alarms": 220,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 166,
+        "missed": 1,
+        "mean_delay": 33351.31578947369
+      },
+      "gradual": {
+        "false_alarms": 146,
+        "missed": 0,
+        "mean_delay": 26439.2
+      }
+    },
+    {
+      "delta_s": 0.005,
+      "lambda_s": 50,
+      "stationary": {
+        "false_alarms": 5,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 5,
+        "missed": 0,
+        "mean_delay": 267.85
+      },
+      "gradual": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": 8391.95
+      }
+    },
+    {
+      "delta_s": 0.005,
+      "lambda_s": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 3,
+        "missed": 1,
+        "mean_delay": 21.157894736842106
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 14655.65
+      }
+    },
+    {
+      "delta_s": 0.005,
+      "lambda_s": 200,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 4,
+        "mean_delay": 31248.0625
+      }
+    },
+    {
+      "delta_s": 0.005,
+      "lambda_s": 500,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 18,
+        "mean_delay": 59210.0
+      }
+    },
+    {
+      "delta_s": 0.005,
+      "lambda_s": 1000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.005,
+      "lambda_s": 2000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.005,
+      "lambda_s": 5000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.005,
+      "lambda_s": 10000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.01,
+      "lambda_s": 20,
+      "stationary": {
+        "false_alarms": 171,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 113,
+        "missed": 3,
+        "mean_delay": 18904.117647058825
+      },
+      "gradual": {
+        "false_alarms": 107,
+        "missed": 0,
+        "mean_delay": 22538.85
+      }
+    },
+    {
+      "delta_s": 0.01,
+      "lambda_s": 50,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 17115.7
+      }
+    },
+    {
+      "delta_s": 0.01,
+      "lambda_s": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 9,
+        "mean_delay": 26316.636363636364
+      }
+    },
+    {
+      "delta_s": 0.01,
+      "lambda_s": 200,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 18,
+        "mean_delay": 50993.0
+      }
+    },
+    {
+      "delta_s": 0.01,
+      "lambda_s": 500,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.01,
+      "lambda_s": 1000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.01,
+      "lambda_s": 2000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.01,
+      "lambda_s": 5000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.01,
+      "lambda_s": 10000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.02,
+      "lambda_s": 20,
+      "stationary": {
+        "false_alarms": 43,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 21,
+        "missed": 3,
+        "mean_delay": 773.4705882352941
+      },
+      "gradual": {
+        "false_alarms": 22,
+        "missed": 0,
+        "mean_delay": 15850.25
+      }
+    },
+    {
+      "delta_s": 0.02,
+      "lambda_s": 50,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.02,
+      "lambda_s": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.02,
+      "lambda_s": 200,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.02,
+      "lambda_s": 500,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.02,
+      "lambda_s": 1000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.02,
+      "lambda_s": 2000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.02,
+      "lambda_s": 5000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.02,
+      "lambda_s": 10000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.05,
+      "lambda_s": 20,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 1,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 18,
+        "mean_delay": 37301.5
+      }
+    },
+    {
+      "delta_s": 0.05,
+      "lambda_s": 50,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.05,
+      "lambda_s": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.05,
+      "lambda_s": 200,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.05,
+      "lambda_s": 500,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.05,
+      "lambda_s": 1000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.05,
+      "lambda_s": 2000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.05,
+      "lambda_s": 5000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.05,
+      "lambda_s": 10000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.1,
+      "lambda_s": 20,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.1,
+      "lambda_s": 50,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.1,
+      "lambda_s": 100,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.1,
+      "lambda_s": 200,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.1,
+      "lambda_s": 500,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.1,
+      "lambda_s": 1000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.1,
+      "lambda_s": 2000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.1,
+      "lambda_s": 5000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    },
+    {
+      "delta_s": 0.1,
+      "lambda_s": 10000,
+      "stationary": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": null
+      },
+      "abrupt": {
+        "false_alarms": 0,
+        "missed": 0,
+        "mean_delay": 21.25
+      },
+      "gradual": {
+        "false_alarms": 0,
+        "missed": 20,
+        "mean_delay": null
+      }
+    }
+  ]
+}

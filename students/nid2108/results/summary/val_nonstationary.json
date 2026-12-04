@@ -1,0 +1,2061 @@
+{
+  "experiment": "val_nonstationary",
+  "reference_accuracy": 0.93,
+  "recovery_metric": {
+    "window": 10000,
+    "tol": 0.02,
+    "horizon": 100000
+  },
+  "algorithms": {
+    "NB2": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.727552,
+        0.010037186600823957
+      ],
+      "acc_overall": [
+        0.7147872,
+        0.005935170629694845
+      ],
+      "final_regret": [
+        538032.0,
+        14837.926574237059
+      ],
+      "runtime_sec": [
+        92.83859790852293,
+        0.486584668922844
+      ],
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.40754,
+            0.10888432595847966
+          ],
+          "recovery_steps": [
+            231093.8,
+            97952.85131367453
+          ],
+          "recovery_median": 203475.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            12722.0,
+            4815.682767100251
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.7647400000000001,
+            0.0073387489451391145
+          ],
+          "first_window_acc": [
+            0.34184,
+            0.03037557836636299
+          ],
+          "recovery_steps": [
+            236311.2,
+            109577.65999014069
+          ],
+          "recovery_median": 227950.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            12866.0,
+            4272.69319383134
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.75858,
+            0.016546634520422026
+          ],
+          "first_window_acc": [
+            0.37263999999999997,
+            0.0936760646451524
+          ],
+          "recovery_steps": [
+            212261.6,
+            117243.35239601735
+          ],
+          "recovery_median": 218886.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            22031.8,
+            14506.67282731155
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.75874,
+            0.012543756523565968
+          ],
+          "first_window_acc": [
+            0.33957999999999994,
+            0.01610228056841283
+          ],
+          "recovery_steps": [
+            407489.3333333333,
+            118129.8590726261
+          ],
+          "recovery_median": 383217.0,
+          "n_not_recovered": 2,
+          "post_drift_loss": [
+            18046.0,
+            7181.8335643728105
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        256711.16666666666,
+        51124.440740758786
+      ],
+      "recovery_all_median": 249680.0,
+      "recovery_range": [
+        115093.0,
+        462281.0
+      ],
+      "n_not_recovered": 2,
+      "recovery_censored_median": 274713.5,
+      "recovery_censored_median_per_drift": [
+        203475.0,
+        227950.0,
+        218886.0,
+        462281.0
+      ],
+      "share_recovered": 0.9
+    },
+    "NB2-D-reinitOut": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.7773720000000001,
+        0.00421556722118818
+      ],
+      "acc_overall": [
+        0.7512449600000001,
+        0.0017533210381877938
+      ],
+      "final_regret": [
+        446887.6,
+        4383.302595469443
+      ],
+      "runtime_sec": [
+        92.68497335845605,
+        0.2743478617820983
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 20.55
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.60836,
+            0.015128084804694812
+          ],
+          "recovery_steps": [
+            121870.8,
+            45245.63687354954
+          ],
+          "recovery_median": 103543.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5642.4,
+            409.87853303575133
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.7758799999999999,
+            0.00860671113368318
+          ],
+          "first_window_acc": [
+            0.6122,
+            0.01657121441295727
+          ],
+          "recovery_steps": [
+            163144.0,
+            76538.90469641305
+          ],
+          "recovery_median": 185699.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6471.0,
+            593.809499124048
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.7748999999999999,
+            0.006117637063006335
+          ],
+          "first_window_acc": [
+            0.62234,
+            0.013627679561690394
+          ],
+          "recovery_steps": [
+            153719.4,
+            28924.725629203196
+          ],
+          "recovery_median": 163147.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6007.0,
+            764.2348607058766
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7767799999999999,
+            0.008415148167387478
+          ],
+          "first_window_acc": [
+            0.61892,
+            0.013568098339412684
+          ],
+          "recovery_steps": [
+            171247.8,
+            44909.395961927796
+          ],
+          "recovery_median": 166117.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6335.6,
+            527.4731301807988
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        152495.5,
+        20068.632927073544
+      ],
+      "recovery_all_median": 159141.0,
+      "recovery_range": [
+        83737.0,
+        235022.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 159141.0,
+      "recovery_censored_median_per_drift": [
+        103543.0,
+        185699.0,
+        163147.0,
+        166117.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-D-reinitOut+replay2": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.7857160000000001,
+        0.001669948066058081
+      ],
+      "acc_overall": [
+        0.7596520800000001,
+        0.0017163426689522597
+      ],
+      "final_regret": [
+        425869.8,
+        4290.856672380673
+      ],
+      "runtime_sec": [
+        107.74243808286265,
+        1.6978527637142542
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 20.15
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.6624399999999999,
+            0.006433089813666401
+          ],
+          "recovery_steps": [
+            68992.0,
+            17375.6060678514
+          ],
+          "recovery_median": 60494.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            3610.0,
+            352.8303555746863
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.7794599999999999,
+            0.008068236735576972
+          ],
+          "first_window_acc": [
+            0.6584800000000001,
+            0.009831673992034305
+          ],
+          "recovery_steps": [
+            108999.6,
+            66790.28300179208
+          ],
+          "recovery_median": 94626.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4555.8,
+            826.6575179268391
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.7844599999999999,
+            0.004447168293008146
+          ],
+          "first_window_acc": [
+            0.66196,
+            0.008085892899113526
+          ],
+          "recovery_steps": [
+            110885.8,
+            16865.98162408474
+          ],
+          "recovery_median": 113916.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4946.0,
+            513.820156249155
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.78136,
+            0.009162100576207213
+          ],
+          "first_window_acc": [
+            0.6599,
+            0.014458589469308974
+          ],
+          "recovery_steps": [
+            118891.0,
+            72385.61133728757
+          ],
+          "recovery_median": 85556.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5179.4,
+            2234.069033943153
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        101942.1,
+        19857.14131436765
+      ],
+      "recovery_all_median": 89802.0,
+      "recovery_range": [
+        55952.0,
+        209396.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 89802.0,
+      "recovery_censored_median_per_drift": [
+        60494.0,
+        94626.0,
+        113916.0,
+        85556.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-D-reinitOut+replay4": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.7828240000000001,
+        0.00544563169330262
+      ],
+      "acc_overall": [
+        0.7618781600000001,
+        0.003442158369774429
+      ],
+      "final_regret": [
+        420304.6,
+        8605.395924436001
+      ],
+      "runtime_sec": [
+        121.69895405853167,
+        0.5530453063185559
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 21.05
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.6671600000000001,
+            0.009699136543078302
+          ],
+          "recovery_steps": [
+            50952.6,
+            8518.712951391044
+          ],
+          "recovery_median": 53526.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            3163.0,
+            358.0656291664791
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.7821,
+            0.008564331860805718
+          ],
+          "first_window_acc": [
+            0.6644599999999999,
+            0.00843628224930801
+          ],
+          "recovery_steps": [
+            116245.2,
+            61436.7877799916
+          ],
+          "recovery_median": 108411.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4483.6,
+            899.707711065375
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.78118,
+            0.005958305534134054
+          ],
+          "first_window_acc": [
+            0.6671199999999999,
+            0.008096277693467413
+          ],
+          "recovery_steps": [
+            74733.2,
+            18318.50784939018
+          ],
+          "recovery_median": 73742.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4208.4,
+            587.7784780229672
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7865400000000001,
+            0.010786265900854923
+          ],
+          "first_window_acc": [
+            0.6700200000000001,
+            0.010139690041048638
+          ],
+          "recovery_steps": [
+            123574.8,
+            65466.586438192775
+          ],
+          "recovery_median": 120609.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4591.0,
+            819.0390707601422
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        91376.45,
+        21420.966896370508
+      ],
+      "recovery_all_median": 78732.5,
+      "recovery_range": [
+        43509.0,
+        196608.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 78732.5,
+      "recovery_censored_median_per_drift": [
+        53526.0,
+        108411.0,
+        73742.0,
+        120609.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-D-reinitOut+reset": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.778964,
+        0.0035722999071924385
+      ],
+      "acc_overall": [
+        0.75095688,
+        0.0011042597822520381
+      ],
+      "final_regret": [
+        447607.8,
+        2760.6494556300813
+      ],
+      "runtime_sec": [
+        93.4758566584438,
+        3.3461674896733005
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 20.65
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.5919599999999999,
+            0.016771337225422435
+          ],
+          "recovery_steps": [
+            121292.4,
+            44397.70094484426
+          ],
+          "recovery_median": 104107.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5981.8,
+            420.0472412341143
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.77594,
+            0.00865102157915151
+          ],
+          "first_window_acc": [
+            0.59056,
+            0.013523767421824352
+          ],
+          "recovery_steps": [
+            146954.0,
+            49532.083765870964
+          ],
+          "recovery_median": 123503.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7326.8,
+            706.2860523439313
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.7771199999999999,
+            0.0018961311024565538
+          ],
+          "first_window_acc": [
+            0.5992200000000001,
+            0.004670208455337615
+          ],
+          "recovery_steps": [
+            164850.0,
+            25416.699313150213
+          ],
+          "recovery_median": 158879.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6826.8,
+            282.5289038979822
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.77986,
+            0.0070182030156402024
+          ],
+          "first_window_acc": [
+            0.5898,
+            0.005099899646309178
+          ],
+          "recovery_steps": [
+            179069.8,
+            44270.50693309325
+          ],
+          "recovery_median": 162950.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7404.2,
+            577.6476613492357
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        153041.55,
+        17821.57262303203
+      ],
+      "recovery_all_median": 151811.5,
+      "recovery_range": [
+        102801.0,
+        234648.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 151811.5,
+      "recovery_censored_median_per_drift": [
+        104107.0,
+        123503.0,
+        158879.0,
+        162950.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-D-reinitOut+warm10": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.767548,
+        0.006510698060183083
+      ],
+      "acc_overall": [
+        0.73944736,
+        0.004026841408091826
+      ],
+      "final_regret": [
+        476381.6,
+        10067.10352022952
+      ],
+      "runtime_sec": [
+        92.20046839984134,
+        0.690713188695744
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 21.45
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.58582,
+            0.01368660716970666
+          ],
+          "recovery_steps": [
+            252718.6,
+            122735.857011903
+          ],
+          "recovery_median": 278151.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            8735.6,
+            777.8420939497562
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.76176,
+            0.019817400857798474
+          ],
+          "first_window_acc": [
+            0.54962,
+            0.1225426564393978
+          ],
+          "recovery_steps": [
+            239794.2,
+            148926.29190569677
+          ],
+          "recovery_median": 179282.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            8900.0,
+            2022.5793746093138
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.7635400000000001,
+            0.01182341902929127
+          ],
+          "first_window_acc": [
+            0.6093400000000001,
+            0.02983465645406971
+          ],
+          "recovery_steps": [
+            116047.8,
+            43769.90088879554
+          ],
+          "recovery_median": 116300.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5323.8,
+            1003.0760150077725
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7649,
+            0.011280707054315955
+          ],
+          "first_window_acc": [
+            0.5982000000000001,
+            0.021589784243404672
+          ],
+          "recovery_steps": [
+            116421.4,
+            30844.794050843884
+          ],
+          "recovery_median": 122744.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5442.8,
+            645.427886575886
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        181245.5,
+        46679.61233497751
+      ],
+      "recovery_all_median": 146823.5,
+      "recovery_range": [
+        76848.0,
+        438748.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 146823.5,
+      "recovery_censored_median_per_drift": [
+        278151.0,
+        179282.0,
+        116300.0,
+        122744.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-D-reinitOut+warm3": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.77551,
+        0.005526723030798511
+      ],
+      "acc_overall": [
+        0.7507088000000001,
+        0.0011448556841729062
+      ],
+      "final_regret": [
+        448228.0,
+        2862.139210432237
+      ],
+      "runtime_sec": [
+        91.95604165000842,
+        0.7760501651414744
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 21.3
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.60954,
+            0.01453346361182006
+          ],
+          "recovery_steps": [
+            107473.4,
+            32871.74872209865
+          ],
+          "recovery_median": 106049.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5616.6,
+            396.80209010416365
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.7733800000000001,
+            0.007411288440074268
+          ],
+          "first_window_acc": [
+            0.60914,
+            0.017147690003611698
+          ],
+          "recovery_steps": [
+            157862.2,
+            52537.29699167885
+          ],
+          "recovery_median": 163249.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6781.2,
+            1389.2151655550929
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.77516,
+            0.002323935968131896
+          ],
+          "first_window_acc": [
+            0.62714,
+            0.01020909096522715
+          ],
+          "recovery_steps": [
+            145211.8,
+            27843.622800927227
+          ],
+          "recovery_median": 150268.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5623.4,
+            424.56339666277375
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7746999999999999,
+            0.003381112853349938
+          ],
+          "first_window_acc": [
+            0.61638,
+            0.024846841440288547
+          ],
+          "recovery_steps": [
+            130961.6,
+            21558.54980622519
+          ],
+          "recovery_median": 133131.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6280.8,
+            1828.1328594499196
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        135377.25,
+        15254.096018997028
+      ],
+      "recovery_all_median": 132668.0,
+      "recovery_range": [
+        70348.0,
+        202573.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 132668.0,
+      "recovery_censored_median_per_drift": [
+        106049.0,
+        163249.0,
+        150268.0,
+        133131.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-D-reinitOut+warm3+replay2": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.7827459999999999,
+        0.004053929322354577
+      ],
+      "acc_overall": [
+        0.75889304,
+        0.00243897999663753
+      ],
+      "final_regret": [
+        427767.4,
+        6097.449991593829
+      ],
+      "runtime_sec": [
+        108.48646290842444,
+        1.9845808295013254
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 21.1
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.65046,
+            0.012115803291632952
+          ],
+          "recovery_steps": [
+            66658.0,
+            17868.561123971
+          ],
+          "recovery_median": 58284.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            3708.4,
+            415.66600957476027
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.77884,
+            0.0070193013087903045
+          ],
+          "first_window_acc": [
+            0.6491800000000001,
+            0.015072133702402474
+          ],
+          "recovery_steps": [
+            87053.0,
+            23307.71598093441
+          ],
+          "recovery_median": 82180.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4518.0,
+            603.694558722743
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.7791199999999999,
+            0.004895841939290544
+          ],
+          "first_window_acc": [
+            0.66214,
+            0.008891389346040151
+          ],
+          "recovery_steps": [
+            89653.8,
+            18018.143375798296
+          ],
+          "recovery_median": 89761.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4277.4,
+            342.10445813604935
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7783200000000001,
+            0.009449462765154579
+          ],
+          "first_window_acc": [
+            0.64772,
+            0.016975958255415976
+          ],
+          "recovery_steps": [
+            123224.0,
+            39026.35268834434
+          ],
+          "recovery_median": 126202.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5505.6,
+            1668.4595412706221
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        91647.2,
+        13265.665069368199
+      ],
+      "recovery_all_median": 85550.0,
+      "recovery_range": [
+        55064.0,
+        149743.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 85550.0,
+      "recovery_censored_median_per_drift": [
+        58284.0,
+        82180.0,
+        89761.0,
+        126202.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-D-resetEXP3": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.7285860000000002,
+        0.013078231223943745
+      ],
+      "acc_overall": [
+        0.72750768,
+        0.005176462742020039
+      ],
+      "final_regret": [
+        506230.8,
+        12941.156855050083
+      ],
+      "runtime_sec": [
+        98.64187702508643,
+        0.6576987452050262
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 20.65
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.52128,
+            0.03578151640880341
+          ],
+          "recovery_steps": [
+            190651.4,
+            66121.12802967828
+          ],
+          "recovery_median": 201891.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            8664.8,
+            1114.618540749555
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.7633000000000001,
+            0.011257791624826272
+          ],
+          "first_window_acc": [
+            0.4886000000000001,
+            0.10630554741999002
+          ],
+          "recovery_steps": [
+            201489.4,
+            95817.38096540053
+          ],
+          "recovery_median": 201758.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            11205.8,
+            4670.514169516892
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.7644399999999999,
+            0.012319597218913833
+          ],
+          "first_window_acc": [
+            0.4649000000000001,
+            0.09249050858261067
+          ],
+          "recovery_steps": [
+            181633.0,
+            83849.58934851646
+          ],
+          "recovery_median": 163801.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            9846.6,
+            2240.808901147744
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.76254,
+            0.010897891877537997
+          ],
+          "first_window_acc": [
+            0.50216,
+            0.04023706013960952
+          ],
+          "recovery_steps": [
+            479114.6666666667,
+            35324.95153518207
+          ],
+          "recovery_median": 480655.0,
+          "n_not_recovered": 2,
+          "post_drift_loss": [
+            11941.4,
+            592.6709524480599
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        239234.05555555556,
+        61729.63535373954
+      ],
+      "recovery_all_median": 201824.5,
+      "recovery_range": [
+        123749.0,
+        492502.0
+      ],
+      "n_not_recovered": 2,
+      "recovery_censored_median": 205027.5,
+      "recovery_censored_median_per_drift": [
+        201891.0,
+        201758.0,
+        163801.0,
+        492502.0
+      ],
+      "share_recovered": 0.9
+    },
+    "NB2-D-soft0.5": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.773284,
+        0.007340285524564938
+      ],
+      "acc_overall": [
+        0.7445436799999999,
+        0.002353698075867676
+      ],
+      "final_regret": [
+        463640.8,
+        5884.2451896691755
+      ],
+      "runtime_sec": [
+        98.42218255028129,
+        0.24473836323048398
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 20.85
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.57062,
+            0.04337900275184152
+          ],
+          "recovery_steps": [
+            137704.0,
+            35481.93794034873
+          ],
+          "recovery_median": 134832.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7167.0,
+            2159.2901070971334
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.77038,
+            0.001985497995894537
+          ],
+          "first_window_acc": [
+            0.5285400000000001,
+            0.1302892120735379
+          ],
+          "recovery_steps": [
+            157242.8,
+            27651.130344058707
+          ],
+          "recovery_median": 150660.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            8223.0,
+            3099.125559640899
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.77254,
+            0.009034161579639786
+          ],
+          "first_window_acc": [
+            0.50288,
+            0.10428090528376767
+          ],
+          "recovery_steps": [
+            175724.2,
+            74693.36757661846
+          ],
+          "recovery_median": 169017.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7765.4,
+            1507.6676230960159
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7731399999999999,
+            0.006791005379758934
+          ],
+          "first_window_acc": [
+            0.44939999999999997,
+            0.13233094862349498
+          ],
+          "recovery_steps": [
+            176769.8,
+            51947.776616292525
+          ],
+          "recovery_median": 156676.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            10050.8,
+            1991.5828772359798
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        161860.2,
+        19153.759946744267
+      ],
+      "recovery_all_median": 153065.5,
+      "recovery_range": [
+        102772.0,
+        266094.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 153065.5,
+      "recovery_censored_median_per_drift": [
+        134832.0,
+        150660.0,
+        169017.0,
+        156676.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-D-soft0.5+reset": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.776596,
+        0.0063336707301569675
+      ],
+      "acc_overall": [
+        0.747232,
+        0.0013967054395183226
+      ],
+      "final_regret": [
+        456920.0,
+        3491.7635987958297
+      ],
+      "runtime_sec": [
+        98.70468866685405,
+        0.4147847757393126
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 20.9
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.56738,
+            0.017499402912812226
+          ],
+          "recovery_steps": [
+            155369.8,
+            38428.77527079528
+          ],
+          "recovery_median": 157088.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6777.6,
+            427.85064113986436
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.77116,
+            0.007027533036202517
+          ],
+          "first_window_acc": [
+            0.5700200000000001,
+            0.008430706535720449
+          ],
+          "recovery_steps": [
+            142068.2,
+            43960.77776239926
+          ],
+          "recovery_median": 125480.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7047.2,
+            521.8973898156123
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.7749599999999999,
+            0.005811730340011448
+          ],
+          "first_window_acc": [
+            0.5692,
+            0.006692327063349998
+          ],
+          "recovery_steps": [
+            180542.0,
+            50741.82389768952
+          ],
+          "recovery_median": 187302.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7925.2,
+            775.5180264567597
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7749400000000001,
+            0.004500582403035385
+          ],
+          "first_window_acc": [
+            0.5620800000000001,
+            0.00799085790493479
+          ],
+          "recovery_steps": [
+            152811.8,
+            12436.308112980114
+          ],
+          "recovery_median": 154790.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7751.2,
+            655.3612679880217
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        157697.95,
+        15147.906260661253
+      ],
+      "recovery_all_median": 154983.0,
+      "recovery_range": [
+        111072.0,
+        239772.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 154983.0,
+      "recovery_censored_median_per_drift": [
+        157088.0,
+        125480.0,
+        187302.0,
+        154790.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-DD-reinitOut+replay4": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.7828240000000001,
+        0.00544563169330262
+      ],
+      "acc_overall": [
+        0.7618781600000001,
+        0.003442158369774429
+      ],
+      "final_regret": [
+        420304.6,
+        8605.395924436001
+      ],
+      "runtime_sec": [
+        93.83426387477667,
+        0.47746051631764214
+      ],
+      "detector": {
+        "alarms_per_run": 4.0,
+        "false_alarms_total": 0,
+        "missed_total": 0,
+        "mean_delay": 21.05
+      },
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.6671600000000001,
+            0.009699136543078302
+          ],
+          "recovery_steps": [
+            50952.6,
+            8518.712951391044
+          ],
+          "recovery_median": 53526.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            3163.0,
+            358.0656291664791
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.7821,
+            0.008564331860805718
+          ],
+          "first_window_acc": [
+            0.6644599999999999,
+            0.00843628224930801
+          ],
+          "recovery_steps": [
+            116245.2,
+            61436.7877799916
+          ],
+          "recovery_median": 108411.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4483.6,
+            899.707711065375
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.78118,
+            0.005958305534134054
+          ],
+          "first_window_acc": [
+            0.6671199999999999,
+            0.008096277693467413
+          ],
+          "recovery_steps": [
+            74733.2,
+            18318.50784939018
+          ],
+          "recovery_median": 73742.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4208.4,
+            587.7784780229672
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7865400000000001,
+            0.010786265900854923
+          ],
+          "first_window_acc": [
+            0.6700200000000001,
+            0.010139690041048638
+          ],
+          "recovery_steps": [
+            123574.8,
+            65466.586438192775
+          ],
+          "recovery_median": 120609.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            4591.0,
+            819.0390707601422
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        91376.45,
+        21420.966896370508
+      ],
+      "recovery_all_median": 78732.5,
+      "recovery_range": [
+        43509.0,
+        196608.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 78732.5,
+      "recovery_censored_median_per_drift": [
+        53526.0,
+        108411.0,
+        73742.0,
+        120609.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-O-reinitOut": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.77667,
+        0.003409865710888331
+      ],
+      "acc_overall": [
+        0.75055744,
+        0.0021014660034721255
+      ],
+      "final_regret": [
+        448606.4,
+        5253.665008680271
+      ],
+      "runtime_sec": [
+        98.79315255824477,
+        0.44871261330849216
+      ],
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.6154200000000001,
+            0.015468661850442524
+          ],
+          "recovery_steps": [
+            111848.0,
+            25860.164409122288
+          ],
+          "recovery_median": 105065.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5549.2,
+            322.77461040385185
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.77246,
+            0.007812918499334872
+          ],
+          "first_window_acc": [
+            0.61284,
+            0.011012586727655689
+          ],
+          "recovery_steps": [
+            156924.0,
+            80102.238115596
+          ],
+          "recovery_median": 116298.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6451.4,
+            890.0460254689468
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.77654,
+            0.0053475226486016155
+          ],
+          "first_window_acc": [
+            0.6281000000000001,
+            0.0034038356416741895
+          ],
+          "recovery_steps": [
+            177004.4,
+            41343.886813836565
+          ],
+          "recovery_median": 182058.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6199.2,
+            487.1252167095352
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7735199999999999,
+            0.004819671995269758
+          ],
+          "first_window_acc": [
+            0.60734,
+            0.018855435404658442
+          ],
+          "recovery_steps": [
+            140708.0,
+            34321.35993377041
+          ],
+          "recovery_median": 129331.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6125.6,
+            439.06878813189536
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        146621.1,
+        20719.990314722294
+      ],
+      "recovery_all_median": 129193.0,
+      "recovery_range": [
+        91748.0,
+        253024.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 129193.0,
+      "recovery_censored_median_per_drift": [
+        105065.0,
+        116298.0,
+        182058.0,
+        129331.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-O-reinitOut+reset": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.7787219999999999,
+        0.002549457017003155
+      ],
+      "acc_overall": [
+        0.7507020000000001,
+        0.001016587798119154
+      ],
+      "final_regret": [
+        448245.0,
+        2541.4694952979007
+      ],
+      "runtime_sec": [
+        99.19652285017074,
+        0.5549844196277444
+      ],
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.59694,
+            0.014114230119717667
+          ],
+          "recovery_steps": [
+            113349.8,
+            23395.152907063206
+          ],
+          "recovery_median": 105314.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            5963.2,
+            331.8605753510199
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.77596,
+            0.006728283796888768
+          ],
+          "first_window_acc": [
+            0.5972199999999999,
+            0.012723693959385517
+          ],
+          "recovery_steps": [
+            148444.0,
+            51923.77976867296
+          ],
+          "recovery_median": 124482.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6860.6,
+            595.784364211025
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.7779800000000001,
+            0.004647871936263747
+          ],
+          "first_window_acc": [
+            0.59638,
+            0.008111972500857599
+          ],
+          "recovery_steps": [
+            175331.2,
+            44096.28457387788
+          ],
+          "recovery_median": 190377.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7179.8,
+            713.6108847527308
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7766200000000001,
+            0.003675409329941704
+          ],
+          "first_window_acc": [
+            0.58518,
+            0.005628313754286746
+          ],
+          "recovery_steps": [
+            149352.6,
+            30953.84447651651
+          ],
+          "recovery_median": 148022.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6970.0,
+            507.09852596185317
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        146619.4,
+        17197.953600893114
+      ],
+      "recovery_all_median": 143020.0,
+      "recovery_range": [
+        99837.0,
+        211983.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 143020.0,
+      "recovery_censored_median_per_drift": [
+        105314.0,
+        124482.0,
+        190377.0,
+        148022.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-O-soft0.5": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.7753059999999999,
+        0.005166624920026962
+      ],
+      "acc_overall": [
+        0.7442264,
+        0.0018898273550673752
+      ],
+      "final_regret": [
+        464434.0,
+        4724.568387668412
+      ],
+      "runtime_sec": [
+        87.14730619993061,
+        13.816215264611493
+      ],
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.57382,
+            0.04327670199089547
+          ],
+          "recovery_steps": [
+            135232.8,
+            29356.735714476243
+          ],
+          "recovery_median": 140181.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6629.2,
+            720.225808080925
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.76996,
+            0.00555330666154505
+          ],
+          "first_window_acc": [
+            0.47096,
+            0.11965629979311085
+          ],
+          "recovery_steps": [
+            141487.6,
+            44737.94180872934
+          ],
+          "recovery_median": 124147.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            8604.2,
+            2300.656200208995
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.7741,
+            0.006296473115344455
+          ],
+          "first_window_acc": [
+            0.49162,
+            0.13433514536963134
+          ],
+          "recovery_steps": [
+            211256.4,
+            93016.73268099468
+          ],
+          "recovery_median": 184273.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            8840.6,
+            2501.3987061478015
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.76926,
+            0.00961892985468853
+          ],
+          "first_window_acc": [
+            0.46874000000000005,
+            0.12326870971204328
+          ],
+          "recovery_steps": [
+            152403.8,
+            64587.09804960376
+          ],
+          "recovery_median": 138816.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            8701.0,
+            2574.2770207962512
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        160095.15,
+        26058.944649495785
+      ],
+      "recovery_all_median": 147055.5,
+      "recovery_range": [
+        91908.0,
+        334977.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 147055.5,
+      "recovery_censored_median_per_drift": [
+        140181.0,
+        124147.0,
+        184273.0,
+        138816.0
+      ],
+      "share_recovered": 1.0
+    },
+    "NB2-O-soft0.5+reset": {
+      "n_seeds": 5,
+      "T": 2500000,
+      "acc_last100k": [
+        0.776032,
+        0.004844378782387059
+      ],
+      "acc_overall": [
+        0.7472772800000002,
+        0.0013766107571758896
+      ],
+      "final_regret": [
+        456806.8,
+        3441.5268929397234
+      ],
+      "runtime_sec": [
+        78.95575522519648,
+        0.47324716983995463
+      ],
+      "drifts": [
+        {
+          "drift": 500000,
+          "pre_acc": [
+            0.76924,
+            0.004498869265900856
+          ],
+          "first_window_acc": [
+            0.56662,
+            0.013030197348176011
+          ],
+          "recovery_steps": [
+            147011.2,
+            30442.527372445977
+          ],
+          "recovery_median": 149328.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            6845.6,
+            486.0092411729177
+          ]
+        },
+        {
+          "drift": 1000000,
+          "pre_acc": [
+            0.7723600000000002,
+            0.006485599858444095
+          ],
+          "first_window_acc": [
+            0.55738,
+            0.016550826855659503
+          ],
+          "recovery_steps": [
+            157921.6,
+            39691.6259321919
+          ],
+          "recovery_median": 150841.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7441.8,
+            721.2915832429084
+          ]
+        },
+        {
+          "drift": 1500000,
+          "pre_acc": [
+            0.77488,
+            0.0057623109865994025
+          ],
+          "first_window_acc": [
+            0.56834,
+            0.014970832987540171
+          ],
+          "recovery_steps": [
+            171774.4,
+            44647.64370879481
+          ],
+          "recovery_median": 166915.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7763.4,
+            508.3538304866164
+          ]
+        },
+        {
+          "drift": 2000000,
+          "pre_acc": [
+            0.7743,
+            0.00860563628006975
+          ],
+          "first_window_acc": [
+            0.5614600000000001,
+            0.019417973543842983
+          ],
+          "recovery_steps": [
+            185385.0,
+            49347.93508162701
+          ],
+          "recovery_median": 189279.0,
+          "n_not_recovered": 0,
+          "post_drift_loss": [
+            7750.4,
+            1158.6174286011578
+          ]
+        }
+      ],
+      "recovery_all_drifts": [
+        165523.05,
+        15980.491955606936
+      ],
+      "recovery_all_median": 161644.0,
+      "recovery_range": [
+        111112.0,
+        243083.0
+      ],
+      "n_not_recovered": 0,
+      "recovery_censored_median": 161644.0,
+      "recovery_censored_median_per_drift": [
+        149328.0,
+        150841.0,
+        166915.0,
+        189279.0
+      ],
+      "share_recovered": 1.0
+    }
+  }
+}
