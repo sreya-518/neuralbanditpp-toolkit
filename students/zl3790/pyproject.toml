@@ -1,0 +1,35 @@
+# 项目的构建和安装设置。此文件不会启动实验。
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuralbandit-reproduction"
+version = "0.1.0"
+description = "Reproduction of NeuralBandit1, NeuralBandit2, NeuralBandit3 and a LinUCB baseline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "torch",
+    # 从已保存的实验结果绘图。
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+# 包代码位于 src/，安装后的导入名称为 neuralbandit。
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["neuralbandit", "neuralbandit.*"]
+# 显式发现 namespace packages，无需批量创建 __init__.py。
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
