@@ -1,0 +1,8 @@
+# The paper's exact setting (2.5M rounds, 10 runs, 4 drifts). Not run: no reported result uses it.
+T: 2_500_000
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+settings: {stationary: null, drift: 500_000}
+algos: [Random, Banditron, LinUCB, CTS, NB1, NB2, NB3-raw]
+run_tuning: true
+include: [dev]
+workers: 8

@@ -1,0 +1,10 @@
+# Every main method on evaluation seeds 5-9 (DEVIATIONS, entry 45). Reported together with main as main10,
+# as secondary results: the primary claim of entry 39 stays on seeds 0-4.
+T: 1_500_000
+seeds: [5, 6, 7, 8, 9]
+settings: {stationary: null, drift: 500_000}
+algos: [Random, Banditron, LinUCB, CTS, NB1, NB2, NB3-raw, NB3-clip, NB3-clip+C1,
+        NB3-clip+C1-alpha0, NB3-clip+EXP3-FS]
+run_tuning: true
+include: []
+workers: 8

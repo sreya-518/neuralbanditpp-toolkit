@@ -1,0 +1,10 @@
+# C1 ablations and the clipped single-model reference on the development seeds (DEVIATIONS, section I).
+# Descriptive only: no decision depends on them. The dev profile stays as the record of the C1 go/no-go;
+# these runs reuse its seeds, length, and settings.
+T: 1_000_000
+seeds: [100, 101, 102, 103, 104]
+settings: {stationary: null, drift: 500_000}
+algos: [NB3-clip+EXP3-FS, NB3-raw+C1, NB3-clip+C1-grid, NB1-clip]
+run_tuning: true
+include: [dev]
+workers: 8

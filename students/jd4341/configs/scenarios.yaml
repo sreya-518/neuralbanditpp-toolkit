@@ -1,0 +1,12 @@
+# Alternative drift scenarios on evaluation seeds 0-4 (DEVIATIONS, entry 44). Hyperparameters stay as tuned;
+# descriptive only. Each setting is a drift scenario: name: drift_every, with the drift kind in `drift`.
+T: 1_500_000
+seeds: [0, 1, 2, 3, 4]
+settings: {fast: 250_000, gradual: 500_000, permutation: 500_000}
+drift:                # BanditEnv options other than drift_every; a setting not listed is the cyclic shift
+  gradual: {kind: gradual, transition: 100_000}
+  permutation: {kind: permutation}
+algos: [LinUCB, CTS, NB3-clip, NB3-clip+EXP3-FS, NB3-clip+C1-alpha0, NB3-clip+C1]
+run_tuning: true
+include: []
+workers: 8

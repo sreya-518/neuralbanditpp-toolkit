@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+Contrast & \begin{tabular}[b]{@{}c@{}}Accuracy, \\ stationary (pp)\end{tabular} & $p$ & \begin{tabular}[b]{@{}c@{}}Oracle regret, \\ 500k--750k\end{tabular} & $p$ & \begin{tabular}[b]{@{}c@{}}Recovery: \\ A better / \\ tie / B better\end{tabular} & \begin{tabular}[b]{@{}c@{}}Total oracle \\ regret, drift\end{tabular} & $p$ \\
+\midrule
+\begin{tabular}[t]{@{}l@{}}Forgetting under EXP3: \\ NB3-clip+EXP3-FS $-$ \\ NB3-clip\end{tabular} & $+3.67 \pm 0.40$ (5/5) & $3.2 \times 10^{-5}$ & $-18{,}178 \pm 2{,}686$ (5/5) & $1.1 \times 10^{-4}$ & 2 / 0 / 3 & $-59{,}222 \pm 13{,}833$ (5/5) & $6.7 \times 10^{-4}$ \\
+\begin{tabular}[t]{@{}l@{}}Forgetting under C1 weighting: \\ NB3-clip+C1 $-$ \\ NB3-clip+C1-alpha0\end{tabular} & $-0.06 \pm 0.29$ (2/5) & 0.649 & $-39{,}931 \pm 34{,}057$ (5/5) & 0.059 & 5 / 0 / 0 & $-140{,}274 \pm 123{,}642$ (5/5) & 0.064 \\
+\begin{tabular}[t]{@{}l@{}}Weighting without forgetting: \\ NB3-clip+C1-alpha0 $-$ \\ NB3-clip\end{tabular} & $+9.72 \pm 0.30$ (5/5) & $2.0 \times 10^{-7}$ & $+2{,}800 \pm 36{,}017$ (3/5) & 0.870 & 3 / 0 / 2 & $-19{,}560 \pm 129{,}136$ (3/5) & 0.752 \\
+\begin{tabular}[t]{@{}l@{}}Weighting with fixed share: \\ NB3-clip+C1 $-$ \\ NB3-clip+EXP3-FS\end{tabular} & $+5.98 \pm 0.19$ (5/5) & $2.5 \times 10^{-7}$ & $-18{,}954 \pm 877$ (5/5) & $1.1 \times 10^{-6}$ & 3 / 0 / 2 & $-100{,}611 \pm 2{,}471$ (5/5) & $8.7 \times 10^{-8}$ \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,36 @@
+# Shared hyperparameters. Paper values unless noted. The banditron, linucb, cts, nb3_clip, c1, and exp3_fs
+# values are selected from results/tuning/ (docs/DEVIATIONS.md, sections D, F, and I); reproduce.py checks them.
+gamma: 0.005          # arm exploration (paper)
+gamma_model: 0.1      # EXP3 exploration for NB2 and NB3-raw (paper)
+init_scale: 0.5       # initial weights ~ U(-0.5, 0.5) (paper)
+learning_speed_threshold: 0.65   # 10k-round moving accuracy; set after the smoke run (DEVIATIONS, entry 33)
+committee:            # 15 models: hidden size x learning step (paper)
+  hidden: [1, 5, 25, 50, 100]
+  lr: [0.01, 0.1, 1.0]
+
+banditron: {gamma: 0.01}
+linucb: {alpha: 0.01}
+cts: {v: 0.1}
+nb3_clip: {c: 3, gamma_model: 0.3}
+c1: {eta: 1.0, alpha: 1.0e-3}  # NB3-clip+C1; uses nb3_clip.c
+exp3_fs: {gamma_model: 0.1, alpha: 1.0e-3}  # NB3-clip+EXP3-FS (ablation, DEVIATIONS entry 40); uses nb3_clip.c
+
+tuning:               # every metric is averaged over a stage's seeds before its selection rule
+  prefix:             # Banditron, LinUCB, CTS: stationary prefix, lowest oracle regret
+    seeds: [999]
+    setting: stationary
+    T: 100_000
+    drift_every: null
+    grids:
+      Banditron: {gamma: [0.005, 0.01, 0.05, 0.1]}
+      LinUCB: {alpha: [0.01, 0.1, 0.5, 1.0]}
+      CTS: {v: [0.01, 0.1, 0.5, 1.0]}
+  drift:              # NB3-clip, C1, EXP3-FS: one drift at 500k, selected by the rule in DEVIATIONS (entry 17)
+    seeds: [997, 998, 999]
+    setting: drift
+    T: 1_000_000
+    drift_every: 500_000
+    grids:            # floats need a decimal point (1.0e-4): YAML reads 1e-4 as a string
+      NB3-clip: {c: [3, 10, 100], gamma_model: [0.01, 0.03, 0.1, 0.3]}
+      NB3-clip+C1: {eta: [0.1, 1.0], alpha: [1.0e-4, 1.0e-3, 1.0e-2]}
+      NB3-clip+EXP3-FS: {gamma_model: [0.01, 0.03, 0.1, 0.3], alpha: [1.0e-4, 1.0e-3, 1.0e-2]}

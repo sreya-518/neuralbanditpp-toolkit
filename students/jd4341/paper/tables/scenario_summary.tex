@@ -1,0 +1,9 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Scenario & \begin{tabular}[b]{@{}c@{}}Drift \\ every\end{tabular} & \begin{tabular}[b]{@{}c@{}}Oracle regret \\ window\end{tabular} & NB3-clip & NB3-clip+C1 & \begin{tabular}[b]{@{}c@{}}NB3-clip+C1 \\ $-$ NB3-clip\end{tabular} & $p$ & \begin{tabular}[b]{@{}c@{}}Recovery, \\ NB3-clip+C1 better \\ / tie / worse\end{tabular} & \begin{tabular}[b]{@{}c@{}}Accuracy, last \\ 100k, NB3-clip / \\ NB3-clip+C1 (\%)\end{tabular} \\
+\midrule
+fast & 250k & 250k--500k & 99,530 $\pm$ 4,247 & 67,524 $\pm$ 521 & $-32{,}006 \pm 4{,}081$ (5/5) & $6.2 \times 10^{-5}$ & 4 / 0 / 1 & 64.5 / 75.2 \\
+gradual & 500k & 500k--750k & 116,454 $\pm$ 1,434 & 82,903 $\pm$ 181 & $-33{,}551 \pm 1{,}401$ (5/5) & $7.3 \times 10^{-7}$ & 4 / 0 / 1 & 68.8 / 77.0 \\
+permutation & 500k & 500k--750k & 104,575 $\pm$ 9,762 & 68,116 $\pm$ 5,615 & $-36{,}458 \pm 4{,}767$ (5/5) & $6.9 \times 10^{-5}$ & 4 / 0 / 1 & 67.2 / 77.8 \\
+\bottomrule
+\end{tabular}

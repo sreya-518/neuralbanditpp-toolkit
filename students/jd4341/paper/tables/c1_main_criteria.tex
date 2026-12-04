@@ -1,0 +1,13 @@
+\begin{tabular}{p{0.34\linewidth}lp{0.54\linewidth}}
+\toprule
+Criterion & Result & Evidence \\
+\midrule
+Regret criterion: oracle regret, 500k--750k & pass & mean paired difference $-$37,132; 5/5 seeds favor C1; $p = 5.2 \times 10^{-6}$ \\
+Recovery criterion: recovery at 500k & fail & 3/5 seeds favor C1; recovered: NB3-clip+C1 5/5, NB3-clip 5/5; all runs recovered, so the mean condition applies, and the mean ($+$18,800 rounds) favors NB3-clip \\
+Stationary guard: last-100k accuracy & pass & mean paired difference $+$9.65 pp; the limit is $-$1 pp \\
+Pre-registered verdict & pass & via oracle regret \\
+Regret criterion (secondary, drift at 1000k): oracle regret, 1000k--1250k & pass & mean paired difference $-$35,955; 5/5 seeds favor C1; $p = 3.2 \times 10^{-4}$ \\
+Recovery criterion (secondary, drift at 1000k): recovery at 1000k & fail & 2/5 seeds favor C1; recovered: NB3-clip+C1 5/5, NB3-clip 4/5; 1 run without a recovery time, so the mean condition does not apply \\
+Drift at 1000k against the first drift (secondary) & agrees & regret criterion pass at the first drift, pass here; recovery criterion fail at the first drift, fail here \\
+\bottomrule
+\end{tabular}

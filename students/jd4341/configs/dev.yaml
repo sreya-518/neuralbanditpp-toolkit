@@ -1,0 +1,8 @@
+# Development and decision runs (the C1 go/no-go). Seeds 100-104 only (DEVIATIONS, entry 13).
+T: 1_000_000
+seeds: [100, 101, 102, 103, 104]
+settings: {stationary: null, drift: 500_000}
+algos: [NB3-raw, NB3-clip, NB3-clip+C1, NB3-clip+C1-alpha0]
+run_tuning: true
+include: []
+workers: 8

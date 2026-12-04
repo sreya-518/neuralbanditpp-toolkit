@@ -1,0 +1,8 @@
+# Quick checks. `drift5k` is a sanity setting only: no reported number comes from it.
+T: 20_000
+seeds: [100]
+settings: {stationary: null, drift5k: 5_000}
+algos: [Random, Banditron, LinUCB, CTS, NB1, NB2, NB3-raw, NB3-clip, NB3-clip+C1, NB3-clip+C1-alpha0]
+run_tuning: false
+include: []
+workers: 8

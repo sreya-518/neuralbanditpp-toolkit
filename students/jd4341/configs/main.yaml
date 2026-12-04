@@ -1,0 +1,9 @@
+# Paper results. Evaluation seeds 0-4 only; shorter than the paper's 2.5M rounds x 10 runs.
+T: 1_500_000
+seeds: [0, 1, 2, 3, 4]
+settings: {stationary: null, drift: 500_000}
+algos: [Random, Banditron, LinUCB, CTS, NB1, NB2, NB3-raw, NB3-clip, NB3-clip+C1,
+        NB3-clip+C1-alpha0, NB3-clip+EXP3-FS]  # the last two complete the 2x2 ablation (DEVIATIONS, section I)
+run_tuning: true
+include: [ablation, scenarios, more_seeds]
+workers: 8

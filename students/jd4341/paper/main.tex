@@ -1,0 +1,247 @@
+\documentclass[sigconf]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false, printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[COMS 4726 Final Project]{COMS 4726 Final Project}{}{}
+% The running headers show only the short name, without acmart's ", date, venue". acmart defines its page
+% style at \begin{document}, so the change has to run after that.
+\makeatletter
+\AtBeginDocument{%
+  \let\ps@acmstandardpagestyle\ps@standardpagestyle
+  \def\ps@standardpagestyle{\ps@acmstandardpagestyle
+    \fancyhead[LE]{\ACM@linecountL\@headfootfont\acmConference@shortname}%
+    \fancyhead[RO]{\@headfootfont\acmConference@shortname\ACM@linecountR}}%
+  \pagestyle{standardpagestyle}}
+\makeatother
+
+\usepackage{amsmath}
+\graphicspath{{../figures/}}
+\emergencystretch=1.5em
+
+\newcommand{\nbraw}{\texttt{NB3-raw}}
+\newcommand{\nbclip}{\texttt{NB3-clip}}
+\newcommand{\nbcone}{\texttt{NB3-clip+C1}}
+\newcommand{\nbconezero}{\texttt{NB3-clip+C1-alpha0}}
+\newcommand{\nbfs}{\texttt{NB3-clip+EXP3-FS}}
+\newcommand{\pp}{~points}
+\input{tables/numbers}
+
+\begin{document}
+
+\title[Tracking the Best Committee Member]{Tracking the Best Committee Member: Drift-Aware Model Weighting for Neural Contextual Bandits}
+
+\author{Joseph Dekel}
+\affiliation{%
+  \institution{Columbia University}
+  \city{New York}
+  \state{NY}
+  \country{USA}}
+
+\begin{abstract}
+Contextual bandits drive news recommendation and online advertising, where user behavior keeps shifting. NeuralBandit3 (NB3), introduced by Allesiardo et al. (ICONIP 2014), selects online among a committee of neural networks with one EXP3 learner per arm and was reported to be robust to concept drift. We reproduce the NeuralBandit family (NB1–NB3) on Forest Covertype. The non-neural baselines come within \numBaselineGap\pp{} of the accuracies the original paper reports, but its committees do not: their raw importance-weighted updates saturate up to \numSatLrOneMax\% of the networks with learning rate 1, and our faithful implementation, \nbraw, collapses on all evaluation seeds. We add \nbclip, our stabilized baseline with clipped importance weights, and propose C1, a selected-arm full-information committee weighting: each arm's EXP3 is replaced by Fixed-Share Hedge, which scores every committee member on the played arm and forgets at a constant rate. In an evaluation on five seeds with a pre-registered regret criterion and stationary-accuracy guard, C1 lowers post-drift oracle regret by \numRegretPct\% and raises stationary accuracy by \numAccDiff\pp, on every seed. A post hoc analysis that subtracts matched stationary runs shows that C1 also pays \numExcessPct\% less for the drift itself than \nbclip, on all five evaluation seeds. C1 does not, however, return to its own pre-drift accuracy faster than \nbclip: the recovery criterion fails (its mean condition was restored after the evaluation, turning it from pass to fail), and the overall verdict still passes via the regret criterion. The oracle-regret gain holds under faster, gradual, and permutation drifts and on ten seeds. Ablations show that the weighting drives the accuracy gain, and that forgetting is needed after abrupt drifts.
+\end{abstract}
+
+\keywords{contextual bandits, neural networks, concept drift, online recommendation, expert tracking}
+
+\maketitle
+
+\section{Introduction}
+Recommending an article, a product, or an ad on a web page is a repeated decision under partial feedback. For each request, the system sees a context (who the user is, what page they are on), shows one item out of $K$, and observes a click or purchase for that item only. This is the contextual bandit problem, and it has become a standard model for news recommendation and online advertising~\cite{li2010linucb,bottou2013counterfactual}. Web traffic adds a second difficulty: user behavior shifts. Seasonality, trends, new campaigns, and changes to the site all alter which item is best for a given context, so a policy that has converged can become wrong without warning~\cite{gama2014drift}.
+
+NeuralBandit~\cite{allesiardo2014neural} addresses both difficulties with a committee of neural networks. Each network predicts the reward of one arm, and an EXP3 learner~\cite{auer2002nonstochastic} selects online among committee members that differ in hidden-layer size and learning rate, so no architecture has to be chosen in advance. The original paper reports that its committee variants match LinUCB and contextual Thompson sampling on stationary data and are the most robust methods under concept drift. Its own experiments also show the weak point: after each drift, model selection needs 75k to 350k rounds to re-stabilize.
+
+We hypothesize that this slow recovery is partly due to how the committee is weighted. EXP3 never forgets: weight that a committee member accumulated before a drift has to be outweighed by new rewards before the selection changes. EXP3 also treats model selection as bandit feedback and credits only the model it sampled, although the reward of the played arm is revealed and every committee member's prediction for that arm can be scored. Separately, the original paper's importance-weighted updates use weights of up to $K/\gamma = 1{,}400$ ($K = 7$ arms, $\gamma = 0.005$), which makes the networks unstable.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A reproduction of NeuralBandit on Forest Covertype, with its code, configurations, and generation scripts released (Section~\ref{sec:repro}). Banditron, LinUCB, and CTS come within \numBaselineGap\pp{} of the stationary accuracies the original paper reports; its committees do not, and we document every inconsistency we resolved, including a corrected statement of its Theorem~1.
+  \item A diagnosis of the gap: the raw importance weights saturate \numSatLrSmallMin--\numSatLrSmallMax\% of the networks with learning rate $\lambda = 0.01$ and \numSatLrOneMin--\numSatLrOneMax\% of those with $\lambda = 1$, and \nbraw{} collapses below 50\% accuracy on \numCollapsedNBThreeRaw{} of 5 seeds.
+  \item \nbclip, a stabilized baseline that clips the importance weight and is tuned with the same drift-aware protocol as our method. It is not from the original paper.
+  \item C1, \emph{selected-arm full-information committee weighting}: each arm's EXP3 is replaced by Fixed-Share Hedge~\cite{herbster1998tracking}, which scores every committee member on the played arm and forgets at a constant rate (Section~\ref{sec:method}).
+  \item A pre-registered evaluation with separate tuning, development, and evaluation seeds (Section~\ref{sec:experiments}), a $2 \times 2$ ablation of weighting and forgetting, single-network references, three further drift scenarios, and five more seeds (Sections~\ref{sec:experiments} and~\ref{sec:ablations}).
+\end{itemize}
+
+\section{Background and NeuralBandit}
+\label{sec:background}
+
+\paragraph{Setting.}
+At each round $t = 1, \dots, T$, the learner observes a context $x_t \in \{0,1\}^N$, plays an arm $\tilde{k}_t \in \{1, \dots, K\}$, and observes only the reward $y_{t,\tilde{k}_t} \in \{0, 1\}$ of that arm. The original paper's Definition~2 measures regret against the best arm in each round, $R_T = \sum_{t=1}^{T} (\max_k y_{t,k} - y_{t,\tilde{k}_t})$. On a classification dataset used as a bandit, exactly one arm (the true class) has reward 1, so $\max_k y_{t,k} = 1$ and $R_T$ counts mistakes. We call this \emph{oracle regret}. The original paper's figures instead measure regret against an unnamed offline model with 93\% accuracy. Its per-round predictions are unavailable, so our reconstruction of this \emph{93\%-reference regret} uses the model's expected reward of 0.93 per round: $\sum_t (0.93 - y_{t,\tilde{k}_t})$. We report oracle regret throughout. It is the original paper's own Definition~2, and on a labeled dataset it can be computed exactly. The 93\% model is not described (model type, training data, whether it was evaluated in-sample, how it behaves under drift), so it cannot be reproduced, and 93\%-reference regret is not a true regret: its slope turns negative when accuracy exceeds 93\%. Oracle regret equals cumulative mistakes, a transparent benchmark. We use 93\%-reference regret only to compare with the original paper's Figure~1.
+
+\paragraph{NeuralBandit1 (NB1).}
+For each arm $k$, a network $N^k$ with one hidden layer of sigmoid units, a sigmoid output, and no bias terms predicts the reward of $k$ from $x_t$. The policy is $\gamma$-greedy around the greedy arm $\hat{k}_t = \arg\max_k N^k(x_t)$:
+\begin{equation}
+  P_t(k) = (1 - \gamma)\, \mathbf{1}[k = \hat{k}_t] + \gamma / K .
+\end{equation}
+After playing $\tilde{k}_t \sim P_t$, the network of the played arm takes one backpropagation step of learning rate $\lambda$ on the squared error, multiplied by the importance weight $1/P_t(\tilde{k}_t)$ (the original paper's Eq.~1). With this weight, the expected update over the draw of $\tilde{k}_t$ equals the full-information update in which every arm's network is trained on its true reward. This is the corrected form of the original paper's Theorem~1: its update indicator uses the greedy arm $\hat{k}_t$, for which the importance weight does not cancel, whereas with the played arm $\tilde{k}_t \sim P_t$ and $P_t(k) > 0$ for all $k$ the expectation over the draw of $\tilde{k}_t$ is exactly the full-information step.
+
+\paragraph{Committees: NB2 and NB3.}
+A committee holds $M = 15$ models, one per combination of hidden size $C \in \{1, 5, 25, 50, 100\}$ and learning rate $\lambda \in \{0.01, 0.1, 1\}$; each model has one network per arm, and every model's network for the played arm is trained on the revealed reward. NB2 runs one EXP3 over the models: each round it samples a model, and that model's $\gamma$-greedy policy picks the arm. NB3 runs one EXP3 algorithm per arm — each EXP3 samples a committee model to score its corresponding arm, and the arm with the highest score becomes the greedy arm; our faithful implementation is \nbraw. In both, EXP3~\cite{auer2002nonstochastic} keeps weights $w_m$, samples model $m$ with probability $p_m = (1-\gamma_{\mathrm{model}})\, w_m / \sum_j w_j + \gamma_{\mathrm{model}}/M$, and after a reward $r$ updates only the sampled model, $w_m \leftarrow w_m \exp(\gamma_{\mathrm{model}}\, r / (p_m M))$ (the original paper's Eq.~3). In NB3, only the played arm's EXP3 is updated.
+
+\paragraph{Related work.}
+Linear contextual bandits use optimism (LinUCB~\cite{li2010linucb}) or posterior sampling (contextual Thompson sampling, CTS~\cite{agrawal2013thompson}); the Banditron~\cite{kakade2008banditron} is a bandit version of the multiclass perceptron. Neural contextual bandits more recently derive exploration from the network's gradient features (NeuralUCB~\cite{zhou2020neuralucb}, NeuralTS~\cite{zhang2021neuralts}) or from approximate posteriors~\cite{riquelme2018showdown}. For non-stationary rewards, the classical remedies discount or window the past~\cite{garivier2011switching}, restart periodically~\cite{besbes2019optimal}, or detect changes and adapt~\cite{wu2018dlinucb}. In prediction with expert advice, Fixed-Share~\cite{herbster1998tracking} tracks the best expert of each segment by redistributing a constant fraction of the weight in every round, and EXP3.S~\cite{auer2002nonstochastic} applies the same idea under bandit feedback. Clipping importance weights trades a bias for lower variance and is standard in off-policy estimation~\cite{ionides2008truncated,strehl2010logged,bottou2013counterfactual}. Our method sits between these lines: it keeps NeuralBandit's committee and adds tracking-style forgetting to the model weighting.
+
+\section{Reproduction}
+\label{sec:repro}
+
+\paragraph{Setup.}
+We use the 581,012 rows of UCI Forest Covertype~\cite{blackard1999covertype}, recoded as in the original paper: each continuous variable into five equal-frequency bins and each categorical variable into indicators, which gives 94 binary features, 12 of them active in every row. The 7 cover types are the arms, and the reward is 1 if the played arm is the true class. Each run shuffles the rows with its seed and plays them in a loop from a random start. As in the original paper, the drift setting shifts every label cyclically ($c \to c + 1 \bmod 7$) every 500k rounds, $\gamma = 0.005$, and $\gamma_{\mathrm{model}} = 0.1$. We run $T = 1.5$M rounds on evaluation seeds 0--4, against its 2.5M rounds and 10 runs. The original paper gives no hyperparameters for the baselines, so we tune each on the first 100k rounds of a separate tuning seed by oracle regret (Banditron $\gamma = \numTuneBanditron$, LinUCB $\alpha = \numTuneLinUCB$, CTS $v = \numTuneCTS$). NB1 runs at each of the 15 committee configurations. We report oracle regret, last-100k accuracy, and drift recovery: the rounds after a drift until the 10k-round moving accuracy is back within 2\pp{} of the run's accuracy over the 10k rounds before the drift. A run that has not recovered after 500k rounds is \emph{not recovered}, and a run whose pre-drift accuracy is below 0.65 is \emph{not learned}; neither gets a recovery time. Seeds fix the stream, so methods are compared by paired differences over seeds, with paired $t$-tests.
+
+\paragraph{Deviations and inconsistencies.}
+\texttt{docs/DEVIATIONS.md} logs every choice. The main ones are these. (i) The update indicator of the original paper's Eq.~1 uses the greedy arm and its Algorithm~1 an undefined $k_t$; only the played arm's reward is revealed, so we use the played arm $\tilde{k}_t$, which also makes its Theorem~1 hold (Section~\ref{sec:background}). (ii) Its Definition~2 defines oracle regret, but its figures use a 93\%-accurate reference; we report oracle regret (Section~\ref{sec:background}). (iii) Its conclusion claims that NeuralBandit outperforms LinUCB and CTS, while its Section~5 reports similar stationary accuracies; we compare with its Section~5. (iv) NB2's importance weight uses the probability under the sampled model's policy, and in NB3 only the played arm's EXP3 is updated, with that arm's sampled model. (v) EXP3 weights are kept in log space, because they overflow otherwise. (vi) The weight matrix is $K \times N$ in the original paper's text and $N \times K$ in its Algorithm~1; we store it per arm.
+
+\begin{table}[t]
+  \caption{Reproduction: stationary last-100k accuracy on evaluation seeds 0--4 against the accuracy reported in Section~5 of the original paper. A run has collapsed if its last-100k accuracy is below 50\%.}
+  \label{tab:repro}
+  \small
+  \input{tables/reproduction_main}
+\end{table}
+
+\begin{table}[t]
+  \caption{Saturated networks (no output in $[0.01, 0.99]$ within a 1,000-round block), per learning rate $\lambda$, averaged over rounds and seeds 0--4; NB1 pools its five configurations with each $\lambda$. \nbclip{} is our stabilized baseline, not from the original paper.}
+  \label{tab:saturation}
+  \small
+  \input{tables/saturation_main}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_replica}
+  \Description{Two panels of cumulative 93\%-reference regret against rounds for Random, Banditron, LinUCB, CTS, NB2, and NB3-raw, stationary on the left and with drifts on the right.}
+  \caption{Replica of the original paper's Figure~1: cumulative 93\%-reference regret, $\sum_t (0.93 - y_{t,\tilde{k}_t})$ (our reconstruction, Section~\ref{sec:background}), of its methods, mean over seeds 0--4. Left: stationary; right: labels shift cyclically every 500k rounds (dotted lines). Our runs cover 1.5M rounds instead of 2.5M.}
+  \label{fig:fig1}
+\end{figure*}
+
+\paragraph{Results against the original paper.}
+Table~\ref{tab:repro} compares our stationary accuracies with the original paper's. Banditron, LinUCB, and CTS are within \numBaselineGap\pp. The committees are not: NB2 reaches \numOursNBTwo\% (original: \numPaperNBTwo\%) and \nbraw{} \numOursNBThreeRaw\% (original: \numPaperNBThree\%), and \nbraw{} collapses on all seeds; NB1's best configuration in hindsight reaches \numNBOneBest\%. Figure~\ref{fig:fig1} replicates the original paper's Figure~1. Table~\ref{tab:saturation} shows the cause we identify. With the raw importance weight, which reaches $K/\gamma = 1{,}400$, \numSatLrSmallMin--\numSatLrSmallMax\% of the networks with $\lambda = 0.01$ and \numSatLrOneMin--\numSatLrOneMax\% of those with $\lambda = 1$ are saturated on average in NB1, NB2, and \nbraw, against at most \numSatClipLrOne\% with $\lambda = 1$ for \nbclip. A saturated sigmoid output has a near-zero gradient, so such a network all but stops learning. The original paper does not say whether its implementation bounded the weight, so we cannot tell why its committees did not degrade.
+
+\section{Gaps}
+\label{sec:gaps}
+We identify four gaps in NeuralBandit. The first two concern how the networks explore and learn, the last two how the committee is weighted.
+
+\paragraph{G1: Blind exploration.}
+The exploration rate $\gamma$ is constant and uniform over arms. It never decays, and it ignores what the committee knows, such as how much its members disagree about an arm.
+
+\paragraph{G2: Unstable updates.}
+With $K = 7$ and $\gamma = 0.005$, a non-greedy arm is played with probability $\gamma/K = 0.005/7 \approx 7.1 \times 10^{-4}$, so its importance weight is $1/P_t(k) = K/\gamma = 1{,}400$, against about 1.004 for the greedy arm. On such a round, a network with $\lambda = 1$ takes a step of about 1,400 times its gradient, and even $\lambda = 0.01$ gives an effective step of 14. A sigmoid output pushed this far saturates; its gradient then nearly vanishes, so the network can barely correct itself. On our runs, \texttt{NB3-raw} exhibits an average saturation rate of \numSatLrOneMax\% among networks with $\lambda = 1$ under stationary conditions (Table~\ref{tab:saturation}).
+
+\paragraph{G3: Slow drift recovery.}
+EXP3 has no forgetting: a committee member that earned most of the weight before a drift keeps it until the other members have accumulated more reward since. The original paper itself reports 75k to 350k rounds for model selection to re-stabilize after each drift.
+
+\paragraph{G4: Wasted information.}
+When arm $\tilde{k}_t$ is played, every committee member's network for that arm is trained on the revealed reward, so every member's prediction for that arm could also be scored against it. EXP3 ignores this: it treats model selection as bandit feedback and credits only the member it sampled. The feedback across arms remains bandit feedback; arms that were not played reveal nothing.
+
+\paragraph{What we address.}
+\nbclip{} targets G2 with a clipped importance weight; it serves as our stabilized baseline, so that no gain of our method can come merely from avoiding the raw-weight instability. Our method, C1, targets G3 and G4. We leave G1 to future work (Section~\ref{sec:limitations}).
+
+\section{Method: selected-arm full-information committee weighting}
+\label{sec:method}
+C1 builds on \nbclip, our stabilized baseline, which is identical to \nbraw{} except that the importance weight is clipped to $\min(1/P_t(\tilde{k}_t), c)$. Clipping bounds every step but biases the update: arms played with probability below $1/c$ are under-weighted.
+
+For each arm $k$, C1 replaces EXP3 with a Fixed-Share Hedge distribution $p^k$ over the $M$ committee members, initialized uniformly. Everything else is unchanged from \nbclip: in each round, every arm samples the member that scores it from $p^k$; the policy is $\gamma$-greedy; and the networks are trained with the clipped importance weight. When arm $\tilde{k}$ is played and its reward $y$ is revealed, C1 scores every member on that arm with its prediction made before this round's network update,
+\begin{align}
+  \ell_m &= \bigl(y - N^{m,\tilde{k}}(x_t)\bigr)^2 \in [0, 1], \\
+  p^{\tilde{k}} &\leftarrow \frac{p^{\tilde{k}} \odot \exp(-\eta\, \ell)}{\sum_m p^{\tilde{k}}_m \exp(-\eta\, \ell_m)}, \\
+  p^{\tilde{k}} &\leftarrow (1 - \alpha)\, p^{\tilde{k}} + \alpha / M ,
+\end{align}
+and leaves the distributions of all other arms unchanged.
+
+The exponential step uses the losses of all $M$ members, not only of the sampled one, which addresses G4: C1 is full-information over committee members, for the selected arm only. It is not full-information feedback across actions, because unplayed arms still reveal nothing. The fixed share $\alpha$ addresses G3: every member keeps at least $\alpha/M$ of the weight, so after a drift a member that has become accurate regains weight at the rate set by $\eta$, instead of first having to outweigh everything the old favorite accumulated. With $\alpha = 0$, C1 reduces to plain Hedge~\cite{freund1997decision}; we use this variant, \nbconezero, to separate the selected-arm full-information weighting from the forgetting. C1 adds $O(M)$ work per round to the $O(M)$ forward passes the committee already computes, and no new parameters beyond $\eta$ and $\alpha$.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Protocol.}
+By pre-registered we mean fixed and recorded in \texttt{docs/DEVIATIONS.md} before the corresponding runs; nothing was registered publicly. Tuning, development, and evaluation use disjoint seeds: 997--999 for tuning, 100--104 for development and the go/no-go decision, and 0--4 for the final claims. \nbclip{} and C1 are tuned on the same drift streams (seeds 997--999, $T = 1$M, one drift at 500k) with the same rule, fixed before any run: among configurations within 1~point of the best pre-drift accuracy, take those within 1\% of the lowest post-drift oracle regret (rounds 500k--750k) and pick the fastest recovery. From $c \in \{3, 10, 100\} \times \gamma_{\mathrm{model}} \in \{0.01, 0.03, 0.1, 0.3\}$, \nbclip{} gets $c = \numTuneClipC$ and $\gamma_{\mathrm{model}} = \numTuneClipGamma$; from $\eta \in \{0.1, 1\} \times \alpha \in \{10^{-4}, 10^{-3}, 10^{-2}\}$, C1 gets $\eta = \numTuneEta$ and $\alpha = \numTuneAlpha$. Three selections lie on the edge of their grids (\nbclip: $c = \numTuneClipC$ and $\gamma_{\mathrm{model}} = \numTuneClipGamma$; C1: $\eta = \numTuneEta$); we kept them as the rule specifies, so better values may lie outside the grids. Before the development runs we fixed the go/no-go rule. C1 passes against \nbclip{} if the regret criterion or the recovery criterion holds, and the stationary guard holds. The \emph{regret criterion} requires the mean paired difference in post-drift oracle regret (rounds 500k--750k) to favor C1, with at least 3 of 5 seeds favoring it. The \emph{recovery criterion} requires at least 3 of 5 seeds to favor C1 in a per-seed comparison of recovery outcomes, at least as many recovered runs as \nbclip, and, when every run recovered, a mean paired difference in recovery time that favors C1. The \emph{stationary guard} allows at most 1~point lower last-100k stationary accuracy. On the development seeds, C1 passed (post-drift oracle regret \numDevRegretDiff{} lower, stationary accuracy \numDevAccDiff\pp{} higher). The final claim applies the same criteria to the first drift of the evaluation seeds, with one correction made after the main evaluation: as first recorded, the recovery criterion omitted the condition on the mean recovery time when every run recovers, which an earlier version had. Restoring it made the criterion stricter and turned recovery on the evaluation seeds from a pass into a fail; the regret criterion, the stationary guard, and the overall verdict are unaffected (entry~20 of \texttt{docs/DEVIATIONS.md}). The second drift and the total oracle regret are secondary. All $p$-values are from unadjusted paired $t$-tests; only the primary criteria are confirmatory, and the ablations and robustness results are descriptive.
+
+\begin{table*}[t]
+  \caption{Every method on evaluation seeds 0--4 (mean $\pm$ std over seeds). Oracle regret counts mistakes. Recovery outcomes are at the first drift; a run below 0.65 accuracy before the drift is ``not learned''. \nbclip{} is our stabilized baseline, not from the original paper.}
+  \label{tab:main}
+  \small
+  \input{tables/results_main}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{oracle_regret}
+  \Description{Two panels of cumulative oracle regret against rounds for all eight methods, stationary on the left and with drifts on the right; NB3-clip+C1 has the lowest curve in both.}
+  \caption{Cumulative oracle regret (mistakes), mean over seeds 0--4. Left: stationary; right: labels shift every 500k rounds (dotted lines). \nbclip{} is our stabilized baseline, not from the original paper.}
+  \label{fig:regret}
+\end{figure*}
+
+\paragraph{Main results.}
+Table~\ref{tab:main} and Figure~\ref{fig:regret} compare every method. \nbcone{} has the highest accuracy and the lowest oracle regret in both settings. \nbclip{} is close to LinUCB and CTS on stationary data (\numAccClip\% against \numAccLinUCB\% and \numAccCTS\%), but LinUCB and CTS do not recover from the first drift within 500k rounds, and Banditron and NB2 stay below the 0.65 threshold before it.
+
+\begin{table*}[t]
+  \caption{The pre-registered criteria for \nbcone{} against \nbclip{} on evaluation seeds 0--4. The first drift is primary; the second drift is secondary.}
+  \label{tab:criteria}
+  \small
+  \input{tables/c1_main_criteria}
+\end{table*}
+
+Table~\ref{tab:criteria} applies the pre-registered criteria. The regret criterion passes: C1 lowers post-drift oracle regret by \numRegretDiff{} (\numRegretPct\%) on \numRegretDiffFavor{} seeds ($p = \numRegretDiffP$). The stationary guard passes with \numAccDiff\pp{} higher accuracy ($p = \numAccDiffP$). The recovery criterion is a fail, not a pass: \numRecoveryFavor{} of 5 seeds favor C1, but all runs recovered, so the mean condition applies, and the mean (\numRecoveryMean{} rounds) favors \nbclip. The overall pre-registered verdict is still a pass via oracle regret. The second drift agrees: oracle regret over rounds 1M--1.25M is \numSecondRegretDiff{} lower on \numSecondRegretDiffFavor{} seeds, and the recovery criterion fails again. Over the whole drift run, C1's oracle regret is \numTotalRegretDiff{} lower. Figure~\ref{fig:recovery} shows why the two criteria disagree: C1 loses less accuracy after the drift, but returns to a pre-drift level that is itself higher. C1 costs \numSecondsCOne{} seconds per 100k rounds, the same as \nbclip{} (\numSecondsClip{}) and about twice LinUCB (\numSecondsLinUCB{}).
+
+\paragraph{Excess drift regret (post hoc).}
+C1 is also more accurate without drift, so its lower post-drift oracle regret mixes the cost of the drift with its higher accuracy overall. To separate the two, we added a measure after the evaluation (entry~46 of \texttt{docs/DEVIATIONS.md}): per seed, the drift run's oracle regret over rounds 500k--750k minus that of the same seed's stationary run over the same rounds; the two runs are identical before the drift. C1's excess drift regret is \numExcessCOne{}, against \numExcessClip{} for \nbclip{} (\numExcessDiffSigned{} on \numExcessDiffFavor{} seeds, $p = \numExcessDiffP$), and \numExcessSecondCOne{} against \numExcessSecondClip{} over rounds 1M--1.25M (\numExcessSecondDiffFavor{} seeds, $p = \numExcessSecondDiffP$). Beyond its higher accuracy, C1 thus also pays less for the drift itself. The measure is descriptive and does not change the verdict.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{drift_recovery}
+  \Description{Two panels of moving accuracy around the drifts at 500k and 1M rounds; every method drops at the drift; NB3-clip+C1 drops far less than NB3-clip, LinUCB, and CTS and stays highest.}
+  \caption{10k-round moving accuracy around the two drifts of the drift setting, mean over seeds 0--4; thin lines are the seeds of \nbclip{} (our stabilized baseline) and \nbcone.}
+  \label{fig:recovery}
+\end{figure*}
+
+\paragraph{Robustness.}
+With every hyperparameter fixed, we ran three further drift scenarios on seeds 0--4: the same shift every 250k rounds (\emph{fast}), the shift phased in over 100k rounds (\emph{gradual}; recovery is measured from the end of the phase-in), and a fresh random permutation of the labels every 500k rounds (\emph{permutation}). Before its first drift, every scenario run equals the corresponding run of the main drift setting exactly. Table~\ref{tab:scenarios} and Figure~\ref{fig:scenarios} show that in each scenario C1 lowers first-drift oracle regret against \nbclip{} on \numScenarioFavor{} seeds, by \numScenarioFast{} (fast), \numScenarioGradual{} (gradual), and \numScenarioPermutation{} (permutation); LinUCB and CTS do not recover from the first drift in any scenario. C1's excess drift regret is also lower in each scenario, by \numScenarioExcessFast, \numScenarioExcessGradual, and \numScenarioExcessPermutation, on \numScenarioExcessFavor{} seeds each. Adding seeds 5--9 leaves the sign of both pre-registered quantities unchanged: on ten seeds, C1 lowers post-drift oracle regret by \numTenRegretDiff{} on \numTenRegretDiffFavor{} seeds and raises stationary accuracy by \numTenAccDiff\pp. On ten seeds the mean recovery time favors C1, by \numTenRecoveryMean{} rounds; this was not part of the check, and the verdict on seeds 0--4 stands.
+
+\begin{table*}[t]
+  \caption{Alternative drift scenarios, evaluation seeds 0--4, hyperparameters unchanged: \nbcone{} against \nbclip{} at the first drift (mean $\pm$ std of oracle regret; seeds favoring C1 in parentheses).}
+  \label{tab:scenarios}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \input{tables/scenario_summary}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{scenarios}
+  \Description{Three panels of moving accuracy for the fast, gradual, and permutation drift scenarios, for LinUCB, CTS, and the four committee variants of the ablation.}
+  \caption{10k-round moving accuracy in the three alternative drift scenarios, mean over seeds 0--4. Dotted lines mark drifts; gray bands mark the 100k-round phase-ins of the gradual drift.}
+  \label{fig:scenarios}
+\end{figure*}
+
+\section{Ablations}
+\label{sec:ablations}
+
+\begin{table*}[t]
+  \caption{The $2 \times 2$ ablation on evaluation seeds 0--4: paired differences A $-$ B (mean $\pm$ std; seeds favoring A in parentheses). \nbfs{} adds C1's fixed-share step to each arm's EXP3; \nbconezero{} is C1 without forgetting. \nbfs{} and \nbclip{} are tuned separately, so their contrast also changes $\gamma_{\mathrm{model}}$.}
+  \label{tab:twobytwo}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \input{tables/ablation_2x2_main_contrasts}
+\end{table*}
+
+\paragraph{Weighting $\times$ forgetting.}
+The $2 \times 2$ ablation crosses the committee weighting (EXP3 with bandit feedback, or C1's selected-arm full-information weighting) with forgetting (none, or fixed share). Its cells are \nbclip, \nbfs, \nbconezero, and \nbcone; \nbfs{} applies C1's fixed-share step to the played arm's EXP3 and is tuned like C1 ($\gamma_{\mathrm{model}} = \numTuneFSGamma$, $\alpha = \numTuneFSAlpha$). Because \nbclip{} keeps its own $\gamma_{\mathrm{model}} = \numTuneClipGamma$, the contrast under EXP3 also changes $\gamma_{\mathrm{model}}$: it does not isolate forgetting, and that side of the $2 \times 2$ is not fully controlled. The contrast under C1's weighting holds $\eta$ fixed. A post hoc check on the tuning seeds 997--999 only, not an evaluation result, with $\gamma_{\mathrm{model}} = \numTuneClipGamma$ in both cells, gives nearly the same gains as the selected cell (+\numTuneMatchFSAccGain\pp{} against +\numTuneSelFSAccGain\pp{} pre-drift accuracy; \numTuneMatchFSRegretGain{} against \numTuneSelFSRegretGain{} fewer post-drift mistakes). Table~\ref{tab:twobytwo} shows that the weighting drives stationary accuracy (\numAblWeightNoForgetAccSigned\pp{} without forgetting), while forgetting adds \numAblForgetEXPAccSigned\pp{} under EXP3, confounded with $\gamma_{\mathrm{model}}$, and \numAblForgetCOneAccSigned\pp{} under C1's weighting. After the drift, forgetting lowers oracle regret under both weightings: by \numAblForgetEXP{} under EXP3, confounded with $\gamma_{\mathrm{model}}$, on \numAblForgetEXPFavor{} seeds ($p = \numAblForgetEXPP$), and by \numAblForgetCOne{} under C1's weighting (\numAblForgetCOneFavor{} seeds), where the cell without forgetting varies widely across seeds and the paired test is inconclusive ($p = \numAblForgetCOneP$). The weighting without forgetting has no reliable effect on post-drift oracle regret (\numAblWeightNoForgetSigned, $p = \numAblWeightNoForgetP$; \numAblWeightNoForgetTenSigned{} on ten seeds, $p = \numAblWeightNoForgetTenP$), while with fixed share it lowers it by \numAblWeightShare{} on \numAblWeightShareFavor{} seeds. Excess drift regret (post hoc, Section~\ref{sec:experiments}) separates the cost of the drift from these accuracy differences. Forgetting lowers it under both weightings (\numAblExcessForgetEXPSigned{} under EXP3, confounded with $\gamma_{\mathrm{model}}$, on \numAblExcessForgetEXPFavor{} seeds; \numAblExcessForgetCOneSigned{} under C1's weighting, \numAblExcessForgetCOneFavor{} seeds). Without forgetting, the weighting raises it (\numAblExcessWeightNoForgetSigned, lower on only \numAblExcessWeightNoForgetFavor{} seeds, $p = \numAblExcessWeightNoForgetP$), so its higher accuracy offsets a larger cost of the drift; with fixed share, it lowers it by \numAblExcessWeightShare{} on \numAblExcessWeightShareFavor{} seeds. The scenarios sharpen this: under the fast drift, \nbconezero{} degrades after each drift and ends at \numFastAlphaZeroAcc\% accuracy, collapsed on \numFastAlphaZeroCollapsed{} of 5 seeds; under the gradual drift, forgetting adds nothing (\numGradualForgettingSigned{} oracle regret, $p = \numGradualForgettingP$).
+
+\paragraph{Sensitivity, clipping, and single networks.}
+On the development seeds, every configuration of C1's $\eta \times \alpha$ grid lowers post-drift oracle regret against \nbclip{} on \numGridFavor{} seeds, by \numGridMin{} to \numGridMax. Without clipping, C1 still helps: \texttt{NB3-raw+C1} is \numRawCOneGain\pp{} more accurate than \nbraw, but \numRawCOneSat\% of its $\lambda = 1$ networks remain saturated, and clipping adds another \numClipUnderCOne\pp{} under C1. Against single networks, C1 is \numNBOneGain\pp{} more accurate than NB1's best configuration in hindsight on the evaluation seeds. A clipped NB1 with the same $c$, run at all 15 configurations on the development seeds, comes closer: C1 matches its best configuration in hindsight in stationary accuracy (\numClipRefAccSigned\pp, $p = \numClipRefAccP$) and lowers post-drift oracle regret by \numClipRefRegret{} on \numClipRefRegretFavor{} seeds, although that best network is chosen on the same seeds it is evaluated on.
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+\paragraph{Scope.} We use one dataset, and its drift is simulated by remapping labels; drift in web traffic also changes contexts and rewards gradually and partially. C1's $\eta$ and $\alpha$ were tuned on a drift of the same type and period as the main evaluation drift. The three further scenarios test other periods and shapes, but not drifts of unknown structure. Three of the selected hyperparameters lie on the edge of their grids ($c$, $\gamma_{\mathrm{model}}$, and $\eta$), so better values may lie outside. Our runs are shorter than the original paper's (1.5M rounds and two drifts instead of 2.5M and four), and the primary claims rest on five evaluation seeds, with five more as a secondary check. We compare only against stationary linear baselines; drift-aware bandits such as discounted or sliding-window UCB~\cite{garivier2011switching} and change-detecting contextual bandits~\cite{wu2018dlinucb} are not included, so the robustness results hold relative to NeuralBandit and stationary baselines. We do not compare against modern neural bandits (NeuralUCB~\cite{zhou2020neuralucb}, NeuralTS~\cite{zhang2021neuralts}); this is future work.
+\paragraph{Findings against C1.} The recovery criterion fails at both drifts: C1's gain is in oracle regret, not in returning faster to its own pre-drift level. Forgetting does not help under the gradual drift, and the selected-arm full-information weighting improves post-drift oracle regret reliably only with forgetting.
+\paragraph{Theory and cost.} There is no regret bound: the networks make the problem non-convex, and Fixed-Share's tracking guarantee covers only the weighting step, for the losses it observes. The committee costs about twice LinUCB's time per round. We also could not resolve why the original paper's committees reach accuracies that ours reach only with clipped weights.
+\paragraph{Future work.} G1 remains open. A second stage, C2, would score arms by the committee mean, explore where the members disagree, and train members on bootstrap samples; it is not implemented here, and we claim no results for it.
+
+\section{Conclusion}
+\label{sec:conclusion}
+NeuralBandit's committees do not reproduce as published: with raw importance weights, most networks saturate and our faithful implementation, \nbraw, collapses. With clipped weights, its committee becomes a strong stabilized baseline, \nbclip. Replacing each arm's EXP3 with selected-arm full-information committee weighting and fixed-share forgetting (C1) lowers post-drift oracle regret by \numRegretPct\% and raises stationary accuracy by \numAccDiff\pp{} on every evaluation seed, at no extra cost over \nbclip, and the oracle-regret gain holds under three other drifts and on ten seeds; a post hoc analysis that subtracts matched stationary runs shows that C1 also pays \numExcessPct\% less for the drift itself than \nbclip{} on all five evaluation seeds. It does not make the committee return to its own pre-drift level faster: the recovery criterion, with its mean condition restored after the evaluation, fails.
+
+\paragraph{Reproducibility.}
+The code, the configurations, and the scripts that generate every figure, table, and number in this paper are at \url{https://github.com/josephd03/neuralbanditpp-toolkit/tree/main/students/jd4341}. One command, \texttt{python reproduce.py -{}-profile main}, reruns every experiment in about \numMainHours~h on 8 workers and regenerates all outputs; after that run, \texttt{-{}-figures-only} rebuilds the outputs from its results. The direct dependencies are pinned (Python 3.11). Runs were bit-identical for a fixed seed in our tested environment, verified by rerunning the smoke profile from a fresh clone. Different hardware, numerical libraries, or BLAS implementations may produce different individual trajectories, so exact numerical agreement across platforms is not guaranteed. \texttt{docs/DEVIATIONS.md} records every protocol decision and the point, relative to the runs, at which it was fixed.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
