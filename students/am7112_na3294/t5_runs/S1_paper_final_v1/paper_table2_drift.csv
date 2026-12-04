@@ -1,0 +1,5 @@
+Method,Early post-drift accuracy (%),Recovery rounds,Unrecovered events,Detection delay,Missed detections,False alarms per run
+NeuralBandit2,52.63 ± 4.99,"204,002 ± 59,866",0,—,—,—
+NB2 + PH,64.78 ± 0.25,"102,348 ± 23,594",0,162 ± 7,0,0.20 ± 0.45
+W-NB,62.67 ± 5.63,"184,935 ± 25,853",0,—,—,—
+AW-NB,68.04 ± 0.29,"175,954 ± 20,693",0,150 ± 5,0,0.00 ± 0.00

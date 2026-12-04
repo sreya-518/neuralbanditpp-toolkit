@@ -1,0 +1,5 @@
+Component,Treatment,Control,Overall change (pp),Overall SD (pp),Final change (pp),Final SD (pp)
+Weighted greedy policy,Weighted greedy,NB2,4.739533333333332,0.49577088346219894,5.6686,0.5828638777622065
+Drift adaptation on NB2,NB2 + ours,NB2,1.665426666666665,0.28993819494659173,2.2011999999999987,0.2779958632785706
+Drift adaptation on W-NB,Greedy + drift,Weighted greedy,0.8162800000000026,0.2223579016910475,1.0918000000000005,0.08251787685102249
+Weighted greedy with drift adaptation,Greedy + drift,NB2 + ours,3.8903866666666693,0.3104243633050311,4.5592000000000015,0.41952914082337484

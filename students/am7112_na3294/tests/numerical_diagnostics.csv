@@ -1,0 +1,8 @@
+method,status,rounds,accuracy,alarms,error
+NB1,PASS,5000,0.4568,0,
+NB2,PASS,5000,0.4308,0,
+NB3,PASS,5000,0.3918,0,
+LinUCB,FAIL,1,,0,FloatingPointError('divide by zero encountered in matmul')
+Weighted greedy,PASS,5000,0.5136,0,
+NB2 + ours,PASS,5000,0.4286,1,
+Greedy + drift,PASS,5000,0.5174,1,
