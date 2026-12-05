@@ -1,0 +1,61 @@
+scenario,variant,run,average_reward,n_alarms
+Non-stationary,NB3 (original),1,0.1351812,0
+Non-stationary,NB3 (original),2,0.1867144,0
+Non-stationary,NB3 (original),3,0.1968228,0
+Non-stationary,NB3 (original),4,0.159266,0
+Non-stationary,NB3 (original),5,0.1652404,0
+Non-stationary,NB3 (original),6,0.1914248,0
+Non-stationary,NB3 (original),7,0.09123,0
+Non-stationary,NB3 (original),8,0.1561792,0
+Non-stationary,NB3 (original),9,0.0948296,0
+Non-stationary,NB3 (original),10,0.1775024,0
+Non-stationary,NB3 (Hedge + clipping),1,0.6744236,0
+Non-stationary,NB3 (Hedge + clipping),2,0.6908948,0
+Non-stationary,NB3 (Hedge + clipping),3,0.674634,0
+Non-stationary,NB3 (Hedge + clipping),4,0.6880896,0
+Non-stationary,NB3 (Hedge + clipping),5,0.6806,0
+Non-stationary,NB3 (Hedge + clipping),6,0.6845488,0
+Non-stationary,NB3 (Hedge + clipping),7,0.6768576,0
+Non-stationary,NB3 (Hedge + clipping),8,0.674578,0
+Non-stationary,NB3 (Hedge + clipping),9,0.6963712,0
+Non-stationary,NB3 (Hedge + clipping),10,0.6921156,0
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,1,0.6858284,4
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,2,0.6890932,4
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,3,0.6775688,4
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,4,0.6949096,4
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,5,0.6915948,4
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,6,0.7019384,5
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,7,0.6897112,4
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,8,0.6834836,4
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,9,0.6954972,5
+Non-stationary,NB3 (Hedge + clipping) + adaptive λ,10,0.6879656,5
+Stationary,NB3 (original),1,0.2943644,0
+Stationary,NB3 (original),2,0.2837484,0
+Stationary,NB3 (original),3,0.2651164,0
+Stationary,NB3 (original),4,0.4238616,0
+Stationary,NB3 (original),5,0.3654228,0
+Stationary,NB3 (original),6,0.2235268,0
+Stationary,NB3 (original),7,0.07559,0
+Stationary,NB3 (original),8,0.4182,0
+Stationary,NB3 (original),9,0.36583,0
+Stationary,NB3 (original),10,0.0645456,0
+Stationary,NB3 (Hedge + clipping),1,0.7686292,0
+Stationary,NB3 (Hedge + clipping),2,0.7681028,0
+Stationary,NB3 (Hedge + clipping),3,0.7625672,0
+Stationary,NB3 (Hedge + clipping),4,0.7714828,0
+Stationary,NB3 (Hedge + clipping),5,0.7525092,0
+Stationary,NB3 (Hedge + clipping),6,0.7739432,0
+Stationary,NB3 (Hedge + clipping),7,0.7768844,0
+Stationary,NB3 (Hedge + clipping),8,0.7671712,0
+Stationary,NB3 (Hedge + clipping),9,0.77775,0
+Stationary,NB3 (Hedge + clipping),10,0.7733768,0
+Stationary,NB3 (Hedge + clipping) + adaptive λ,1,0.7686292,0
+Stationary,NB3 (Hedge + clipping) + adaptive λ,2,0.7681028,0
+Stationary,NB3 (Hedge + clipping) + adaptive λ,3,0.7625672,0
+Stationary,NB3 (Hedge + clipping) + adaptive λ,4,0.7714828,0
+Stationary,NB3 (Hedge + clipping) + adaptive λ,5,0.7525092,0
+Stationary,NB3 (Hedge + clipping) + adaptive λ,6,0.7747592,1
+Stationary,NB3 (Hedge + clipping) + adaptive λ,7,0.7768844,0
+Stationary,NB3 (Hedge + clipping) + adaptive λ,8,0.7671712,0
+Stationary,NB3 (Hedge + clipping) + adaptive λ,9,0.7777148,1
+Stationary,NB3 (Hedge + clipping) + adaptive λ,10,0.7721212,1

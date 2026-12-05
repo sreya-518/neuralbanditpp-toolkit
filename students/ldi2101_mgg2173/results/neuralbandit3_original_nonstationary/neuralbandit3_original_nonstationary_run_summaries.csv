@@ -1,0 +1,11 @@
+algorithm,run,seed,average_reward,final_93pct_reference_gap,execution_minutes
+NeuralBandit3 (as in the paper),1,710,0.1351812,1987047.0,14.149976665282157
+NeuralBandit3 (as in the paper),2,711,0.1867144,1858214.0,14.194343227082088
+NeuralBandit3 (as in the paper),3,712,0.1968228,1832943.0,14.011999393747343
+NeuralBandit3 (as in the paper),4,713,0.159266,1926835.0,13.685598699298376
+NeuralBandit3 (as in the paper),5,714,0.1652404,1911899.0,15.250976707650503
+NeuralBandit3 (as in the paper),6,715,0.1914248,1846438.0,15.183071009030876
+NeuralBandit3 (as in the paper),7,716,0.09123,2096925.0,14.826360485415595
+NeuralBandit3 (as in the paper),8,717,0.1561792,1934552.0,15.166078011800225
+NeuralBandit3 (as in the paper),9,718,0.0948296,2087926.0,13.852416304863679
+NeuralBandit3 (as in the paper),10,719,0.1775024,1881244.0,14.081832794449292

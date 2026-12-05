@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# macOS files
+.DS_Store
+
+# Environment files
+.env
+.venv/
+venv/
+
+# Data files
+data/*.pkl
+data/*.csv
+data/*.npy
+data/*.npz
+
+# Generated experiment results (binary files in any subfolder)
+results/**/*.pkl
+results/**/*.npy
+results/**/*.npz
+
+# Old PyTorch results saved inside notebooks/
+notebooks/results/
+*.pt

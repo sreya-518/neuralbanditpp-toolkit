@@ -1,0 +1,11 @@
+algorithm,run,seed,average_reward,final_93pct_reference_gap,execution_minutes
+NeuralBandit3 (Hedge + clipping),1,710,0.6744236,638941.0,18.09185429721838
+NeuralBandit3 (Hedge + clipping),2,711,0.6908948,597763.0,18.064247300002414
+NeuralBandit3 (Hedge + clipping),3,712,0.674634,638415.0,18.381674756947906
+NeuralBandit3 (Hedge + clipping),4,713,0.6880896,604776.0,17.89692347360154
+NeuralBandit3 (Hedge + clipping),5,714,0.6806,623500.0,19.16198124096651
+NeuralBandit3 (Hedge + clipping),6,715,0.6845488,613628.0,18.00926579653363
+NeuralBandit3 (Hedge + clipping),7,716,0.6768576,632856.0,17.92746972986497
+NeuralBandit3 (Hedge + clipping),8,717,0.674578,638555.0,17.893026791668188
+NeuralBandit3 (Hedge + clipping),9,718,0.6963712,584072.0,17.864805510418954
+NeuralBandit3 (Hedge + clipping),10,719,0.6921156,594711.0,18.858297793753444

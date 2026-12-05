@@ -1,0 +1,61 @@
+scenario,variant,run,average_reward,n_alarms
+Non-stationary,NB2 (original),1,0.5766852,0
+Non-stationary,NB2 (original),2,0.605904,0
+Non-stationary,NB2 (original),3,0.5828328,0
+Non-stationary,NB2 (original),4,0.6263268,0
+Non-stationary,NB2 (original),5,0.5509324,0
+Non-stationary,NB2 (original),6,0.5929992,0
+Non-stationary,NB2 (original),7,0.5872572,0
+Non-stationary,NB2 (original),8,0.5980756,0
+Non-stationary,NB2 (original),9,0.5696988,0
+Non-stationary,NB2 (original),10,0.5979708,0
+Non-stationary,NB2 + clipping,1,0.6817408,0
+Non-stationary,NB2 + clipping,2,0.6794044,0
+Non-stationary,NB2 + clipping,3,0.691412,0
+Non-stationary,NB2 + clipping,4,0.6838744,0
+Non-stationary,NB2 + clipping,5,0.685272,0
+Non-stationary,NB2 + clipping,6,0.670974,0
+Non-stationary,NB2 + clipping,7,0.6853032,0
+Non-stationary,NB2 + clipping,8,0.6703332,0
+Non-stationary,NB2 + clipping,9,0.6801808,0
+Non-stationary,NB2 + clipping,10,0.681636,0
+Non-stationary,NB2 + clipping + adaptive λ,1,0.682546,5
+Non-stationary,NB2 + clipping + adaptive λ,2,0.6922632,4
+Non-stationary,NB2 + clipping + adaptive λ,3,0.670606,4
+Non-stationary,NB2 + clipping + adaptive λ,4,0.6858396,5
+Non-stationary,NB2 + clipping + adaptive λ,5,0.6986996,4
+Non-stationary,NB2 + clipping + adaptive λ,6,0.6959728,4
+Non-stationary,NB2 + clipping + adaptive λ,7,0.7037488,4
+Non-stationary,NB2 + clipping + adaptive λ,8,0.6864404,4
+Non-stationary,NB2 + clipping + adaptive λ,9,0.6896196,4
+Non-stationary,NB2 + clipping + adaptive λ,10,0.6562404,4
+Stationary,NB2 (original),1,0.6717988,0
+Stationary,NB2 (original),2,0.678934,0
+Stationary,NB2 (original),3,0.6281176,0
+Stationary,NB2 (original),4,0.6734172,0
+Stationary,NB2 (original),5,0.6710888,0
+Stationary,NB2 (original),6,0.6768656,0
+Stationary,NB2 (original),7,0.682726,0
+Stationary,NB2 (original),8,0.677076,0
+Stationary,NB2 (original),9,0.6682784,0
+Stationary,NB2 (original),10,0.6718304,0
+Stationary,NB2 + clipping,1,0.7561424,0
+Stationary,NB2 + clipping,2,0.7549684,0
+Stationary,NB2 + clipping,3,0.74487,0
+Stationary,NB2 + clipping,4,0.7570416,0
+Stationary,NB2 + clipping,5,0.7548868,0
+Stationary,NB2 + clipping,6,0.7577836,0
+Stationary,NB2 + clipping,7,0.7565604,0
+Stationary,NB2 + clipping,8,0.7535756,0
+Stationary,NB2 + clipping,9,0.751146,0
+Stationary,NB2 + clipping,10,0.755064,0
+Stationary,NB2 + clipping + adaptive λ,1,0.7561584,1
+Stationary,NB2 + clipping + adaptive λ,2,0.7549684,0
+Stationary,NB2 + clipping + adaptive λ,3,0.74487,0
+Stationary,NB2 + clipping + adaptive λ,4,0.7554616,1
+Stationary,NB2 + clipping + adaptive λ,5,0.7548868,0
+Stationary,NB2 + clipping + adaptive λ,6,0.7577836,0
+Stationary,NB2 + clipping + adaptive λ,7,0.7565604,0
+Stationary,NB2 + clipping + adaptive λ,8,0.7535756,0
+Stationary,NB2 + clipping + adaptive λ,9,0.751146,0
+Stationary,NB2 + clipping + adaptive λ,10,0.755064,0

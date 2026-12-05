@@ -1,0 +1,121 @@
+scenario,variant,run,average_reward,n_alarms,execution_minutes
+Non-stationary,Fixed λ = 0.01,1,0.5082944,0,1.0699442715325858
+Non-stationary,Fixed λ = 0.01,2,0.5230528,0,1.0701731777672345
+Non-stationary,Fixed λ = 0.01,3,0.534384,0,1.0707447083337078
+Non-stationary,Fixed λ = 0.01,4,0.4836952,0,1.0643015743155653
+Non-stationary,Fixed λ = 0.01,5,0.4887796,0,1.0645670895833368
+Non-stationary,Fixed λ = 0.01,6,0.5440964,0,1.0644907409655084
+Non-stationary,Fixed λ = 0.01,7,0.5212712,0,1.0649548923499728
+Non-stationary,Fixed λ = 0.01,8,0.530536,0,1.0652773506822997
+Non-stationary,Fixed λ = 0.01,9,0.5206876,0,1.0659406062487202
+Non-stationary,Fixed λ = 0.01,10,0.5406932,0,1.065227519449157
+Non-stationary,Fixed λ = 0.1,1,0.0905816,0,1.0639027895832744
+Non-stationary,Fixed λ = 0.1,2,0.1865976,0,1.0670599465161408
+Non-stationary,Fixed λ = 0.1,3,0.183094,0,1.0667870402665964
+Non-stationary,Fixed λ = 0.1,4,0.1866784,0,1.0948210742984277
+Non-stationary,Fixed λ = 0.1,5,0.1865496,0,1.2055769694503398
+Non-stationary,Fixed λ = 0.1,6,0.284138,0,1.3672682347164178
+Non-stationary,Fixed λ = 0.1,7,0.0905648,0,1.3356603632001982
+Non-stationary,Fixed λ = 0.1,8,0.2736716,0,1.3785842610988766
+Non-stationary,Fixed λ = 0.1,9,0.1864756,0,1.4618630159665675
+Non-stationary,Fixed λ = 0.1,10,0.0904428,0,1.4859241645841395
+Non-stationary,Adaptive λ,1,0.3583856,6,1.6142211958339128
+Non-stationary,Adaptive λ,2,0.288904,5,1.5922700402850751
+Non-stationary,Adaptive λ,3,0.3916296,4,1.6437926062499173
+Non-stationary,Adaptive λ,4,0.3724444,7,1.5781082618011473
+Non-stationary,Adaptive λ,5,0.1845132,3,1.5731141152830483
+Non-stationary,Adaptive λ,6,0.3716316,5,1.6846323840339512
+Non-stationary,Adaptive λ,7,0.3828408,8,1.6914673013826056
+Non-stationary,Adaptive λ,8,0.4591464,7,1.6248971701502646
+Non-stationary,Adaptive λ,9,0.1887324,3,1.1251174416664678
+Non-stationary,Adaptive λ,10,0.3119788,7,1.0807702729168038
+Non-stationary,Fixed λ = 0.01 + clipping,1,0.5773624,0,1.0804851750008917
+Non-stationary,Fixed λ = 0.01 + clipping,2,0.551334,0,1.0783496055499806
+Non-stationary,Fixed λ = 0.01 + clipping,3,0.5683244,0,1.076320528467962
+Non-stationary,Fixed λ = 0.01 + clipping,4,0.5733248,0,1.0762466597176779
+Non-stationary,Fixed λ = 0.01 + clipping,5,0.5249808,0,1.0687994208322682
+Non-stationary,Fixed λ = 0.01 + clipping,6,0.5730756,0,1.0751893819503797
+Non-stationary,Fixed λ = 0.01 + clipping,7,0.5811696,0,1.072243590967264
+Non-stationary,Fixed λ = 0.01 + clipping,8,0.5931648,0,1.0735082027657579
+Non-stationary,Fixed λ = 0.01 + clipping,9,0.550014,0,1.0738328152821244
+Non-stationary,Fixed λ = 0.01 + clipping,10,0.5679068,0,1.075731836798756
+Non-stationary,Fixed λ = 0.1 + clipping,1,0.444162,0,1.069690911116777
+Non-stationary,Fixed λ = 0.1 + clipping,2,0.6605868,0,1.0715604479172423
+Non-stationary,Fixed λ = 0.1 + clipping,3,0.5636248,0,1.0704587222154562
+Non-stationary,Fixed λ = 0.1 + clipping,4,0.4564148,0,1.0782121375009106
+Non-stationary,Fixed λ = 0.1 + clipping,5,0.533738,0,1.0768277812496914
+Non-stationary,Fixed λ = 0.1 + clipping,6,0.576092,0,1.074256198616543
+Non-stationary,Fixed λ = 0.1 + clipping,7,0.4558408,0,1.0679455548505454
+Non-stationary,Fixed λ = 0.1 + clipping,8,0.6018848,0,1.075592877783735
+Non-stationary,Fixed λ = 0.1 + clipping,9,0.5879704,0,1.0712886645827286
+Non-stationary,Fixed λ = 0.1 + clipping,10,0.4445956,0,1.075117968750419
+Non-stationary,Adaptive λ + clipping,1,0.674572,4,1.0920597312506288
+Non-stationary,Adaptive λ + clipping,2,0.6463608,4,1.0915474034671206
+Non-stationary,Adaptive λ + clipping,3,0.6778556,4,1.0833171694345463
+Non-stationary,Adaptive λ + clipping,4,0.6068324,4,1.0908359139012949
+Non-stationary,Adaptive λ + clipping,5,0.6475036,4,1.0886133610988813
+Non-stationary,Adaptive λ + clipping,6,0.6336524,5,1.0866328111151233
+Non-stationary,Adaptive λ + clipping,7,0.6475936,4,1.088986053467185
+Non-stationary,Adaptive λ + clipping,8,0.6633976,4,1.085992779165584
+Non-stationary,Adaptive λ + clipping,9,0.6713172,4,1.084383022216692
+Non-stationary,Adaptive λ + clipping,10,0.6362864,4,1.0847876472165807
+Stationary,Fixed λ = 0.01,1,0.5816396,0,1.0621501027839257
+Stationary,Fixed λ = 0.01,2,0.6106364,0,1.0637350069339542
+Stationary,Fixed λ = 0.01,3,0.6031508,0,1.0593402215337846
+Stationary,Fixed λ = 0.01,4,0.6232452,0,1.066174644433583
+Stationary,Fixed λ = 0.01,5,0.5846372,0,1.063189081933039
+Stationary,Fixed λ = 0.01,6,0.6162396,0,1.0647632555492843
+Stationary,Fixed λ = 0.01,7,0.5999444,0,1.065103668050142
+Stationary,Fixed λ = 0.01,8,0.596258,0,1.066896819433896
+Stationary,Fixed λ = 0.01,9,0.5982024,0,1.0677457388839684
+Stationary,Fixed λ = 0.01,10,0.6107116,0,1.0661869895838512
+Stationary,Fixed λ = 0.1,1,0.3636768,0,1.0636468187498394
+Stationary,Fixed λ = 0.1,2,0.4858636,0,1.0647502500001187
+Stationary,Fixed λ = 0.1,3,0.4853756,0,1.0627024805677745
+Stationary,Fixed λ = 0.1,4,0.0309772,0,1.062031752783029
+Stationary,Fixed λ = 0.1,5,0.4860292,0,1.0622983687499072
+Stationary,Fixed λ = 0.1,6,0.485114,0,1.063566698617069
+Stationary,Fixed λ = 0.1,7,0.3636564,0,1.0649580263823737
+Stationary,Fixed λ = 0.1,8,0.4858452,0,1.0677976513824736
+Stationary,Fixed λ = 0.1,9,0.485726,0,1.063498769448294
+Stationary,Fixed λ = 0.1,10,0.3635496,0,1.0674371437499455
+Stationary,Adaptive λ,1,0.3881644,3,1.087392940282977
+Stationary,Adaptive λ,2,0.5101456,2,1.0844659479160328
+Stationary,Adaptive λ,3,0.3970004,1,1.0820680034831942
+Stationary,Adaptive λ,4,0.5050128,3,1.0812990402822227
+Stationary,Adaptive λ,5,0.48403,1,1.166987086799539
+Stationary,Adaptive λ,6,0.448926,2,1.1718170902672378
+Stationary,Adaptive λ,7,0.3822908,2,1.1589242687487664
+Stationary,Adaptive λ,8,0.5100076,3,1.157913556250666
+Stationary,Adaptive λ,9,0.4879828,1,1.1558036500005984
+Stationary,Adaptive λ,10,0.3847968,3,1.1570029069339702
+Stationary,Fixed λ = 0.01 + clipping,1,0.6982364,0,1.1410077131838383
+Stationary,Fixed λ = 0.01 + clipping,2,0.697752,0,1.1416183666675352
+Stationary,Fixed λ = 0.01 + clipping,3,0.6964624,0,1.1429933388833888
+Stationary,Fixed λ = 0.01 + clipping,4,0.6969324,0,1.138186307651146
+Stationary,Fixed λ = 0.01 + clipping,5,0.7009944,0,1.138725246533674
+Stationary,Fixed λ = 0.01 + clipping,6,0.7002844,0,1.134722389583476
+Stationary,Fixed λ = 0.01 + clipping,7,0.6967308,0,1.1413625729173267
+Stationary,Fixed λ = 0.01 + clipping,8,0.6953772,0,1.140743582631694
+Stationary,Fixed λ = 0.01 + clipping,9,0.7013184,0,1.1384578298486303
+Stationary,Fixed λ = 0.01 + clipping,10,0.699536,0,1.1389469277656947
+Stationary,Fixed λ = 0.1 + clipping,1,0.727796,0,1.1413555645830153
+Stationary,Fixed λ = 0.1 + clipping,2,0.73167,0,1.1498557882014817
+Stationary,Fixed λ = 0.1 + clipping,3,0.7290272,0,1.1533026138999654
+Stationary,Fixed λ = 0.1 + clipping,4,0.7334468,0,1.1470863652667806
+Stationary,Fixed λ = 0.1 + clipping,5,0.734458,0,1.14984852153187
+Stationary,Fixed λ = 0.1 + clipping,6,0.7274844,0,1.14606715971604
+Stationary,Fixed λ = 0.1 + clipping,7,0.7291048,0,1.1463543784668824
+Stationary,Fixed λ = 0.1 + clipping,8,0.7264112,0,1.1467105326320355
+Stationary,Fixed λ = 0.1 + clipping,9,0.7356844,0,1.1468040666659363
+Stationary,Fixed λ = 0.1 + clipping,10,0.7330112,0,1.1479168062505778
+Stationary,Adaptive λ + clipping,1,0.6982364,0,1.1666076368147817
+Stationary,Adaptive λ + clipping,2,0.697752,0,1.1574918666660474
+Stationary,Adaptive λ + clipping,3,0.6964624,0,1.1607863229175563
+Stationary,Adaptive λ + clipping,4,0.6969324,0,1.1548191104161865
+Stationary,Adaptive λ + clipping,5,0.7009944,0,1.152099340967834
+Stationary,Adaptive λ + clipping,6,0.7094184,1,1.1544564159664636
+Stationary,Adaptive λ + clipping,7,0.6967308,0,1.1572419944490926
+Stationary,Adaptive λ + clipping,8,0.6953772,0,1.1593927951316194
+Stationary,Adaptive λ + clipping,9,0.7013184,0,1.1648247701348737
+Stationary,Adaptive λ + clipping,10,0.699536,0,1.1549252048503453
