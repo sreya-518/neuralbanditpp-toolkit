@@ -1,0 +1,24 @@
+# Python 3.13 (standard build). Pinned from the environment the results were produced in.
+
+# --- used directly by the code ---
+numpy==2.5.4              # all agents and analysis
+matplotlib==3.11.2        # figures
+pandas==3.1.1             # prepare_data.py only
+scikit-learn==1.9.1       # prepare_data.py only (shuffle)
+ucimlrepo==0.0.7          # prepare_data.py only (downloads Cover Type)
+
+# --- dependencies of the above ---
+certifi==2026.10.23
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+joblib==1.6.0
+kiwisolver==1.5.1
+narwhals==2.28.0
+packaging==26.3
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+scipy==1.18.1
+threadpoolctl==3.8.0
+tzdata==2026.6
