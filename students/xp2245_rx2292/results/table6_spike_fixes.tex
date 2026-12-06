@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Three ways of removing exploration-round gradient spikes.}
+\label{tab:table6_spike_fixes}
+\begin{tabular}{lrrr}
+\toprule
+method & how it handles exploration-round spikes & last-100k accuracy, stationary & last-100k accuracy, drift \\
+\midrule
+SGD (baseline) & takes the full 1/P-weighted step & 64.0\% $\pm$ 1.5\% & 57.4\% $\pm$ 0.8\% \\
+SGD, greedy-only update & no update on exploration rounds & 80.7\% $\pm$ 0.4\% & 75.6\% $\pm$ 0.7\% \\
+SGD + gradient clipping & step size capped (norm ≤ 1) & 80.8\% $\pm$ 0.6\% & 74.6\% $\pm$ 0.2\% \\
+Adam & step normalized by running gradient magnitude & 78.8\% $\pm$ 0.1\% & 72.0\% $\pm$ 2.0\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

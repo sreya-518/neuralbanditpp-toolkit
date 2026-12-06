@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering
+\caption{Gradient and step sizes on exploration vs normal rounds.}
+\label{tab:table6b_step_sizes}
+\begin{tabular}{lrrrrr}
+\toprule
+optimizer & exploration rounds & gradient norm, exploration / normal & weight step, exploration / normal & share of all weight movement from exploration rounds & saturated networks (last 50k rounds) \\
+\midrule
+SGD & 0.41\% & 368$\times$ & 317$\times$ & 57\% & 67\% \\
+SGD + clipping & 0.43\% & 609$\times$ & 2$\times$ & 1\% & 0\% \\
+Adam & 0.42\% & 765$\times$ & 5$\times$ & 2\% & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

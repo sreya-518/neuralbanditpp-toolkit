@@ -1,0 +1,10 @@
+method,Δ last-100k accuracy (points),Δ cumulative regret (%),seeds improved (accuracy),seeds improved (regret)
+"SGD, greedy-only update",+18.1 ± 0.9,-42.6 ± 3.2,3/3,3/3
+SGD + gradient clipping,+17.2 ± 0.8,-43.7 ± 4.3,3/3,3/3
+SGD + warm restarts,+0.4 ± 0.2,+0.8 ± 3.1,3/3,1/3
+SGD + drift-triggered restarts,+0.6 ± 0.4,-3.2 ± 4.7,3/3,2/3
+Adam,+14.6 ± 2.7,-36.1 ± 4.9,3/3,3/3
+AdamW,+12.5 ± 0.6,-32.4 ± 0.2,3/3,3/3
+AdamW + warm restarts,+10.7 ± 2.4,-32.4 ± 1.3,3/3,3/3
+"AdamW + warm restarts (500k, aligned with drifts)†",+13.6 ± 1.0,-34.3 ± 1.3,3/3,3/3
+AdamW + drift-triggered restarts,+12.4 ± 0.8,-36.0 ± 1.7,3/3,3/3

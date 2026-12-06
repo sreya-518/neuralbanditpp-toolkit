@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Optimization variants of NeuralBandit2, drift (1.5M rounds, rotation every 500k).}
+\label{tab:table3_optimization_drift}
+\begin{tabular}{lrrrrrrr}
+\toprule
+method & last-100k accuracy & overall accuracy & cumulative regret & rounds to 60\% & recovery rounds & drifts not recovered & seeds \\
+\midrule
+SGD (baseline) & 57.4\% $\pm$ 0.8\% & 53.8\% $\pm$ 0.0\% & 587,501 $\pm$ 134 & 235,967 $\pm$ 17,101 & 224,448 $\pm$ 36,005 & 1 & 3 \\
+SGD, greedy-only update & 75.6\% $\pm$ 0.7\% & 70.5\% $\pm$ 1.2\% & 337,504 $\pm$ 18,503 & 10,000 $\pm$ 0 & 147,520 $\pm$ 66,228 & 1 & 3 \\
+SGD + gradient clipping & 74.6\% $\pm$ 0.2\% & 71.0\% $\pm$ 1.7\% & 330,728 $\pm$ 25,304 & 10,352 $\pm$ 353 & 246,954 $\pm$ 12,135 & 0 & 3 \\
+SGD + warm restarts & 57.8\% $\pm$ 0.6\% & 53.5\% $\pm$ 1.2\% & 592,320 $\pm$ 18,094 & 260,326 $\pm$ 73,224 & 248,633 $\pm$ 51,596 & 0 & 3 \\
+SGD + drift-triggered restarts & 58.0\% $\pm$ 0.6\% & 55.1\% $\pm$ 1.8\% & 568,675 $\pm$ 27,739 & 267,092 $\pm$ 123,144 (2/3 seeds) & 229,325 $\pm$ 121,897 & 1 & 3 \\
+Adam & 72.0\% $\pm$ 2.0\% & 68.0\% $\pm$ 1.9\% & 375,588 $\pm$ 28,508 & 10,363 $\pm$ 513 & 284,904 $\pm$ 56,982 & 1 & 3 \\
+AdamW & 69.9\% $\pm$ 0.3\% & 66.5\% $\pm$ 0.1\% & 396,969 $\pm$ 1,213 & 10,830 $\pm$ 1,173 & 199,768 $\pm$ 26,269 & 0 & 3 \\
+AdamW + warm restarts & 68.1\% $\pm$ 1.7\% & 66.5\% $\pm$ 0.5\% & 397,269 $\pm$ 7,675 & 10,735 $\pm$ 985 & 127,206 $\pm$ 48,245 & 1 & 3 \\
+AdamW + warm restarts (500k, aligned with drifts)$^\dagger$ & 71.0\% $\pm$ 0.5\% & 67.3\% $\pm$ 0.5\% & 386,200 $\pm$ 7,333 & 10,831 $\pm$ 1,173 & 131,576 $\pm$ 12,223 & 0 & 3 \\
+AdamW + drift-triggered restarts & 69.8\% $\pm$ 0.7\% & 67.9\% $\pm$ 0.7\% & 376,133 $\pm$ 9,924 & 10,735 $\pm$ 985 & 110,882 $\pm$ 44,364 & 0 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table*}

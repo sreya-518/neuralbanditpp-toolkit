@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Reproduction on stationary data (2.5M rounds, mean $\pm$ std over 3 seeds).}
+\label{tab:table1a_reproduction_stationary}
+\begin{tabular}{lrrrrrr}
+\toprule
+method & paper (last 100k) & last-100k accuracy & overall accuracy & cumulative regret & rounds to 60\% & seeds \\
+\midrule
+NeuralBandit1 (best: h=5, $\lambda$=0.01) & — & 67.8\% $\pm$ 0.2\% & 64.7\% $\pm$ 0.0\% & 706,480 $\pm$ 953 & 154,992 $\pm$ 43,163 & 3 \\
+NeuralBandit2 & 76\% & 64.0\% $\pm$ 1.5\% & 62.1\% $\pm$ 0.4\% & 772,832 $\pm$ 9,563 & 235,967 $\pm$ 17,101 & 3 \\
+NeuralBandit3 & 73\% & 62.9\% $\pm$ 2.2\% & 59.9\% $\pm$ 2.6\% & 826,951 $\pm$ 65,158 & 790,001 $\pm$ 580,257 & 3 \\
+Banditron & 57\% & 60.0\% $\pm$ 0.8\% & 57.6\% $\pm$ 0.4\% & 885,693 $\pm$ 9,001 & 299,975 $\pm$ 56,576 & 3 \\
+LinUCB & 72\% & 72.0\% $\pm$ 0.1\% & 72.0\% $\pm$ 0.0\% & 526,077 $\pm$ 607 & 10,000 $\pm$ 0 & 3 \\
+CTS & 73\% & 72.0\% $\pm$ 0.1\% & 71.9\% $\pm$ 0.0\% & 526,473 $\pm$ 460 & 10,000 $\pm$ 0 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table*}

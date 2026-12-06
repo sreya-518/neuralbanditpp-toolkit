@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Training time per run.}
+\label{tab:table5_cost}
+\begin{tabular}{lrrrr}
+\toprule
+setting & method & minutes per run & $\times$ SGD baseline time & machine \\
+\midrule
+stationary & SGD (baseline) & 25.3 & 1.00 & Colab CPU \\
+stationary & SGD, greedy-only update & 11.6 & — (different machine) & other \\
+stationary & SGD + gradient clipping & 28.1 & — (different machine) & other \\
+stationary & SGD + warm restarts & 24.3 & — (different machine) & other \\
+stationary & Adam & 47.6 & 1.88 & Colab CPU \\
+stationary & AdamW & 47.6 & 1.88 & Colab CPU \\
+stationary & AdamW + warm restarts & 47.6 & 1.88 & Colab CPU \\
+drift & SGD (baseline) & 14.6 & — (different machine) & other \\
+drift & SGD, greedy-only update & 6.7 & — (different machine) & other \\
+drift & SGD + gradient clipping & 8.3 & — (different machine) & other \\
+drift & SGD + warm restarts & 14.9 & — (different machine) & other \\
+drift & SGD + drift-triggered restarts & 15.0 & — (different machine) & other \\
+drift & Adam & 16.6 & — (different machine) & other \\
+drift & AdamW & 28.6 & — (different machine) & other \\
+drift & AdamW + warm restarts & 29.0 & — (different machine) & other \\
+drift & AdamW + warm restarts (500k, aligned with drifts)$^\dagger$ & 18.0 & — (different machine) & other \\
+drift & AdamW + drift-triggered restarts & 12.3 & — (different machine) & other \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Optimization variants of NeuralBandit2, stationary (2.5M rounds).}
+\label{tab:table2_optimization_stationary}
+\begin{tabular}{lrrrrr}
+\toprule
+method & last-100k accuracy & overall accuracy & cumulative regret & rounds to 60\% & seeds \\
+\midrule
+SGD (baseline) & 64.0\% $\pm$ 1.5\% & 62.1\% $\pm$ 0.4\% & 772,832 $\pm$ 9,563 & 235,967 $\pm$ 17,101 & 3 \\
+SGD, greedy-only update & 80.7\% $\pm$ 0.4\% & 78.4\% $\pm$ 0.2\% & 366,064 $\pm$ 3,844 & 10,000 $\pm$ 0 & 3 \\
+SGD + gradient clipping & 80.8\% $\pm$ 0.6\% & 78.3\% $\pm$ 0.3\% & 366,522 $\pm$ 8,406 & 10,445 $\pm$ 377 & 3 \\
+SGD + warm restarts & 63.2\% $\pm$ 0.8\% & 61.0\% $\pm$ 0.7\% & 799,520 $\pm$ 17,976 & 260,326 $\pm$ 73,224 & 3 \\
+Adam & 78.8\% $\pm$ 0.1\% & 76.4\% $\pm$ 0.1\% & 416,075 $\pm$ 2,338 & 10,363 $\pm$ 513 & 3 \\
+AdamW & 70.4\% $\pm$ 0.2\% & 69.7\% $\pm$ 0.2\% & 583,460 $\pm$ 4,290 & 10,830 $\pm$ 1,173 & 3 \\
+AdamW + warm restarts & 70.0\% $\pm$ 0.4\% & 69.8\% $\pm$ 0.3\% & 578,992 $\pm$ 7,888 & 10,735 $\pm$ 985 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table*}

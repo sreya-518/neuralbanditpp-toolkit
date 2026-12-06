@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Paired change vs the SGD baseline, stationary.}
+\label{tab:table4a_paired_stationary}
+\begin{tabular}{lrrrr}
+\toprule
+method & $\Delta$ last-100k accuracy (points) & $\Delta$ cumulative regret (\%) & seeds improved (accuracy) & seeds improved (regret) \\
+\midrule
+SGD, greedy-only update & +16.7 $\pm$ 1.6 & -52.6 $\pm$ 0.7 & 3/3 & 3/3 \\
+SGD + gradient clipping & +16.8 $\pm$ 2.1 & -52.6 $\pm$ 1.7 & 3/3 & 3/3 \\
+SGD + warm restarts & -0.8 $\pm$ 2.2 & +3.5 $\pm$ 3.1 & 1/3 & 1/3 \\
+Adam & +14.8 $\pm$ 1.6 & -46.2 $\pm$ 0.6 & 3/3 & 3/3 \\
+AdamW & +6.4 $\pm$ 1.3 & -24.5 $\pm$ 0.5 & 3/3 & 3/3 \\
+AdamW + warm restarts & +6.0 $\pm$ 1.7 & -25.1 $\pm$ 0.6 & 3/3 & 3/3 \\
+\bottomrule
+\end{tabular}
+\end{table*}

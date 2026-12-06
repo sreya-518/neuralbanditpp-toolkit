@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\caption{Per-drift accuracy dip and recovery.}
+\label{tab:table7_per_drift}
+\begin{tabular}{lrrr}
+\toprule
+method & drift & dip (points) & recovery rounds \\
+\midrule
+SGD (baseline) & 1 & 41.5 $\pm$ 3.0 & 309,860 $\pm$ 17,184 (2/3 seeds) \\
+SGD (baseline) & 2 & 36.7 $\pm$ 4.5 & 178,085 $\pm$ 71,102 \\
+SGD, greedy-only update & 1 & 41.9 $\pm$ 1.6 & 183,938 $\pm$ 13,160 (2/3 seeds) \\
+SGD, greedy-only update & 2 & 39.9 $\pm$ 2.6 & 153,950 $\pm$ 70,916 \\
+SGD + gradient clipping & 1 & 41.8 $\pm$ 0.9 & 203,814 $\pm$ 67,098 \\
+SGD + gradient clipping & 2 & 43.6 $\pm$ 0.8 & 290,094 $\pm$ 48,660 \\
+SGD + warm restarts & 1 & 43.4 $\pm$ 3.7 & 280,586 $\pm$ 106,723 \\
+SGD + warm restarts & 2 & 37.7 $\pm$ 4.8 & 216,680 $\pm$ 13,399 \\
+SGD + drift-triggered restarts & 1 & 37.5 $\pm$ 3.5 & 279,622 $\pm$ 48,292 (2/3 seeds) \\
+SGD + drift-triggered restarts & 2 & 31.3 $\pm$ 2.6 & 251,233 $\pm$ 168,631 \\
+Adam & 1 & 38.0 $\pm$ 7.3 & 313,770 $\pm$ 91,052 \\
+Adam & 2 & 45.2 $\pm$ 3.7 & 263,764 $\pm$ 24,820 (2/3 seeds) \\
+AdamW & 1 & 36.0 $\pm$ 1.9 & 121,853 $\pm$ 18,085 \\
+AdamW & 2 & 35.6 $\pm$ 1.1 & 277,684 $\pm$ 53,690 \\
+AdamW + warm restarts & 1 & 37.5 $\pm$ 3.9 & 85,608 $\pm$ 11,095 (2/3 seeds) \\
+AdamW + warm restarts & 2 & 32.7 $\pm$ 5.7 & 170,653 $\pm$ 88,243 \\
+AdamW + warm restarts (500k, aligned with drifts)$^\dagger$ & 1 & 37.4 $\pm$ 0.5 & 103,396 $\pm$ 14,427 \\
+AdamW + warm restarts (500k, aligned with drifts)$^\dagger$ & 2 & 37.1 $\pm$ 1.0 & 159,757 $\pm$ 18,654 \\
+AdamW + drift-triggered restarts & 1 & 32.5 $\pm$ 5.4 & 153,114 $\pm$ 75,074 \\
+AdamW + drift-triggered restarts & 2 & 36.4 $\pm$ 2.8 & 68,651 $\pm$ 16,196 \\
+\bottomrule
+\end{tabular}
+\end{table*}

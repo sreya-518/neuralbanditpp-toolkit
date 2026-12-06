@@ -1,0 +1,4 @@
+optimizer,exploration rounds,"gradient norm, exploration / normal","weight step, exploration / normal",share of all weight movement from exploration rounds,saturated networks (last 50k rounds)
+SGD,0.41%,368×,317×,57%,67%
+SGD + clipping,0.43%,609×,2×,1%,0%
+Adam,0.42%,765×,5×,2%,0%

@@ -1,0 +1,5 @@
+method,how it handles exploration-round spikes,"last-100k accuracy, stationary","last-100k accuracy, drift"
+SGD (baseline),takes the full 1/P-weighted step,64.0% ± 1.5%,57.4% ± 0.8%
+"SGD, greedy-only update",no update on exploration rounds,80.7% ± 0.4%,75.6% ± 0.7%
+SGD + gradient clipping,step size capped (norm ≤ 1),80.8% ± 0.6%,74.6% ± 0.2%
+Adam,step normalized by running gradient magnitude,78.8% ± 0.1%,72.0% ± 2.0%
