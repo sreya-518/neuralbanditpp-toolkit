@@ -1,0 +1,12 @@
+{
+  "development_seeds": [
+    10,
+    11,
+    12
+  ],
+  "selection_metric": "mean_first_100k_after_change",
+  "share_alpha_by_neural_update": {
+    "ipw": 1e-05,
+    "sgd": 1e-06
+  }
+}

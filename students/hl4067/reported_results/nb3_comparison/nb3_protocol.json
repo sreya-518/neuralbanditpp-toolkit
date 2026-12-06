@@ -1,0 +1,270 @@
+{
+  "action_exploration": 0.005,
+  "action_rng": "default_rng(SeedSequence([seed, 0x4E4233]))",
+  "analysis_status": "Specified after inspecting earlier results",
+  "base_source_sha256": "ce4429d7454878ecef6c6d59117ce5d2b7bd7fd5f5e76e8179587b28e66bfb8c",
+  "baseline_caches": [
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed100_6804851cc484.npz",
+      "sha256": "f0964c386b1e11de0c9b7702527c0ff6ca91dd4cce88638d32dc0d3b18ee72df"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed101_25fdccdd778c.npz",
+      "sha256": "8c661906694efc52eb6b4e282d2b6ab6fd78897c978ef2680b7fe7c335d183ef"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed102_2caa100447f6.npz",
+      "sha256": "11ae0a5fd2b18a19e634028acf5c4d97ce8b6da752b6f2fe1d497059c683a7a3"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed103_607eca401a0b.npz",
+      "sha256": "5916b84a57f324285a27bb79ca47dadcb0b32aedc08f10782df59e354750a742"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed104_8490bbf57fb9.npz",
+      "sha256": "08dc96753b38a7567e7090b521f529dd227b873f485621efeb4da027ee92fd25"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed105_811fce4b8028.npz",
+      "sha256": "7c44a76cf26bc991103600c51e854c3221b38dd959218b48b917d1c00420012d"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed106_79e31d9572d0.npz",
+      "sha256": "9e143d53c8a2aac26f8378cc56c2510c93c8f25adcdb1564bb09002cab13cc84"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed107_186384989613.npz",
+      "sha256": "d79085918f8f93aec745abd59ff80ea6ff1020b47c1967031d81cdcf14bd0429"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed108_cace2dde61af.npz",
+      "sha256": "1cbf40a6b8d008d062241611f58b49f2a1749a1df606dca43ce194f88852285a"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_abrupt_T1000000_seed109_a47c2b335c97.npz",
+      "sha256": "423d10893a56833d7ea2a5ba928381733ebfe63ef7ff382fab4b85fd6c46a6a9"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed100_16eabd476896.npz",
+      "sha256": "70c025007fb8d19b1752b54cdfb71a444a4d0e1827ddabd33a536879ee8f5787"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed101_5323418f0f61.npz",
+      "sha256": "2db19ca613f16cc98394e1fcdf87088fea6cd8443a9de960478d04d1554f0aca"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed102_5f46193f2570.npz",
+      "sha256": "f845fdac03a7b8d0a333782441b6e07a23b44e4b27d8646da9c3b598a1b5b568"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed103_afb351a1354e.npz",
+      "sha256": "e219c9b27f731764c882de3748d5d0840164d7722ced05fdd4507b1ae40680e0"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed104_23b229c2fa05.npz",
+      "sha256": "2531598d22317f54b68896a60eae40fb5472d90c0442bc9f65673ede4c8ab5c1"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed105_7adaaefc43ca.npz",
+      "sha256": "9b9ace71e6274b2c06d1f2708153a3f3783f276b686c9c40556f180316c91f50"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed106_836700070ccf.npz",
+      "sha256": "88b2310bf602263144aaa7d180f52a0d69755af074779554dffc9e737d962ed0"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed107_74b4aac46356.npz",
+      "sha256": "1bce3406819f821b95ea67e5a5c73955463f74970577f8220d198b9e5b0e6aac"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed108_1d8b339b6a77.npz",
+      "sha256": "a91e83d3cb3630bececf299e8b90800d71bd8c9d4780fc03540ff99eba8ecfc6"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_abrupt_T1000000_seed109_68322a084d34.npz",
+      "sha256": "4dfbf1d70162eaabaeb3ca3232c4192a08e65ba302321e3966a00eb6b4c3b520"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed100_cdb611231711.npz",
+      "sha256": "73943edbe4f089c4ee818ea4c93113cde431b35e9f4048514d35224ee8490adf"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed101_c745d3394795.npz",
+      "sha256": "274f4130680db07534c7d441e11a06f536475f1c4f1affbcd16600e00de22f66"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed102_4d42362f9759.npz",
+      "sha256": "0f98ba01bc93aef8b3d99fa510b1668ae7eb7cde6978fa69c4532993800f843f"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed103_90c2f0f82bc7.npz",
+      "sha256": "19681898a477000a34125836b9b8a85a6815a822a851cef66af940255db621fd"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed104_a3d35d46a6dd.npz",
+      "sha256": "010da18420795188faaeb94e11a4b9b289c19726a2fc664ae28e4004d28183fd"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed105_0f87df77092f.npz",
+      "sha256": "8d2b592b6fedbada92d9207ca4c336e0818d5dc8fadcfc8557a6c7c41427223c"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed106_0d05424737fe.npz",
+      "sha256": "86131df6b251bf8ed9ff3e0315f442544b9e7e98d23f22d400c903fb73c36f30"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed107_3e023305fe95.npz",
+      "sha256": "b7950628cf45d3144c5c94c3420a55cb3ee8a0006b7654e91da78aac52559ca4"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed108_79c5e34846f9.npz",
+      "sha256": "489d8c71c1008354d22fcb05e2a5c04c8154564f7bf06dc52234b119222f8e59"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_discounted_stationary_T1000000_seed109_666844846154.npz",
+      "sha256": "dbe12ec565d08a05dd18afbfd56aa2893f231caee5c0ccd7447e968243cb7d3a"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed100_625a4490d4a2.npz",
+      "sha256": "b85ada39156198c84c947881e99d82d6f776c697434d767a3ea012a91f8005ed"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed101_3ee278910509.npz",
+      "sha256": "eff4585344ef1aeed970ceabef4d1e99d934400321e9ab8f9feeb8b1700587e0"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed102_26e6622c2149.npz",
+      "sha256": "0ec2ca3caadecfcc0073cd1fc934a374230fb55d6830619b44cd774c5cb38c0c"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed103_5da73739e2b6.npz",
+      "sha256": "d5229c97247e5a70cec71119afa6a6676378251b61d49081369b3d3426d05eec"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed104_e18b36ca5c08.npz",
+      "sha256": "3cc5dfc1f50f8a36c9f2a5f6b22269d6c07a9ec135200c70f3fa9c2dc4ae0458"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed105_0ea36a609076.npz",
+      "sha256": "944b054d7e85976cc82cfca23feeb34474f6fc4833815b9dbc425947d6e4205c"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed106_577d4ae178e2.npz",
+      "sha256": "70bf805505440dd987d7eeff4fb2afa6de5d1e8bd4f5b28b0394115663904190"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed107_171ccdc840ce.npz",
+      "sha256": "5286d5d0101599125d5bbe187654ffede08af9288d76028b3810bad32db0d687"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed108_7fe7615557de.npz",
+      "sha256": "440d68c44351875fb206b68c3c6bae46b818b964096f82995bee4807bd0dba3b"
+    },
+    {
+      "path": "selector_evaluation/runs/nb2_ipw_original_stationary_T1000000_seed109_b643d460dadc.npz",
+      "sha256": "8b7775d7b7f2857ab0948c9c1ce4f79b8ab215bea15e86aa86f8dc65ed599e08"
+    }
+  ],
+  "baseline_summary_sha256": "ab5999125e563b6c4e12c6087cc8d47fda4cb315c7fae8e7a6c355c20ee7fd48",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261201,
+  "change_after_round": 500000,
+  "data_sha256": "730c50d91da4e8273c66eb51caf22a513448baf8443a98679909d9e02b36e7e6",
+  "dataset_sha256": "946f5b787cf689edec2a44f6f8b7e5d07329722e10a9bc813ae05088b00d05d1",
+  "evaluation_protocol_sha256": "587113a33917529302438533c0297e61553f014da6d52ab941b8799d4275fe2e",
+  "interval_method": "Paired seed-level percentile bootstrap; unadjusted",
+  "metric_window": 100000,
+  "model_exploration": 0.1,
+  "model_specs": [
+    [
+      1,
+      0.01
+    ],
+    [
+      1,
+      0.1
+    ],
+    [
+      1,
+      1.0
+    ],
+    [
+      5,
+      0.01
+    ],
+    [
+      5,
+      0.1
+    ],
+    [
+      5,
+      1.0
+    ],
+    [
+      25,
+      0.01
+    ],
+    [
+      25,
+      0.1
+    ],
+    [
+      25,
+      1.0
+    ],
+    [
+      50,
+      0.01
+    ],
+    [
+      50,
+      0.1
+    ],
+    [
+      50,
+      1.0
+    ],
+    [
+      100,
+      0.01
+    ],
+    [
+      100,
+      0.1
+    ],
+    [
+      100,
+      1.0
+    ]
+  ],
+  "n_rounds": 1000000,
+  "nb3_credit": "All K EXP3 rows receive shared observed reward, each credits its own sampled model",
+  "nb3_source_sha256": "68df598ed88d42d84bac3b202ab41edca5bd04d21713216fa6c924ef16e48aeb",
+  "neural_propensity": "Action probability conditional on complete sampled-model vector",
+  "neural_update": "ipw",
+  "new_run_count": 20,
+  "numpy_version": "2.0.2",
+  "parameter_selection": "None; original NB3 exploration parameters; existing NB2 H retained",
+  "primary_supplementary_metric": "Abrupt post-change reward",
+  "python_version": "3.9.6",
+  "reused_nb2_count": 40,
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "selected_parameters_sha256": "dc94c8e7634824112e39f6a3304e968aad310f1a78930baafbf2e227a0607298",
+  "settings": [
+    "abrupt",
+    "stationary"
+  ],
+  "stage": "supplementary_nb3_comparison",
+  "thresholds_sha256": "da4f370d6e050d573230c1d72567adbde96ba0ff6ca4232bd8c4ed56a507d5c4"
+}

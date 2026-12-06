@@ -1,0 +1,96 @@
+{
+  "abrupt_change_after_round": 500000,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261130,
+  "data_sha256": "730c50d91da4e8273c66eb51caf22a513448baf8443a98679909d9e02b36e7e6",
+  "evaluation_scope": "New seeds on the same dataset, not held-out sample generalization",
+  "evaluation_source_sha256": "bb0ad59ce07ac935797f09c19440055d5e78d5295d4b0f526e55da940a552ede",
+  "experiment_source_sha256": "ce4429d7454878ecef6c6d59117ce5d2b7bd7fd5f5e76e8179587b28e66bfb8c",
+  "interval_method": "95% paired percentile bootstrap over seeds; unadjusted",
+  "low_level_run_type_note": "Legacy development_comparison field; membership governed by this protocol",
+  "n_rounds": 1000000,
+  "numpy_version": "2.0.2",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "post_change_window_rounds": 100000,
+  "primary_comparison": "abrupt / ipw / discounted minus original / post-change reward",
+  "protocol_version": "1.0.0",
+  "python_version": "3.9.6",
+  "secondary_analyses": "Reset comparisons, SGD sensitivity, overall and stationary reward",
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "selected_conditions": [
+    {
+      "configuration": "original",
+      "development_overall_mean": 0.5279633333333333,
+      "development_post_change_mean": 0.29818000000000006,
+      "neural_update": "ipw",
+      "parameters": {},
+      "selector": "original"
+    },
+    {
+      "configuration": "half_life_10000",
+      "development_overall_mean": 0.543034,
+      "development_post_change_mean": 0.4485666666666666,
+      "neural_update": "ipw",
+      "parameters": {
+        "discount_half_life": 10000
+      },
+      "selector": "discounted"
+    },
+    {
+      "configuration": "reset_period_150000",
+      "development_overall_mean": 0.5414523333333333,
+      "development_post_change_mean": 0.41716333333333333,
+      "neural_update": "ipw",
+      "parameters": {
+        "reset_period": 150000
+      },
+      "selector": "reset"
+    },
+    {
+      "configuration": "original",
+      "development_overall_mean": 0.7284943333333334,
+      "development_post_change_mean": 0.5916333333333333,
+      "neural_update": "sgd",
+      "parameters": {},
+      "selector": "original"
+    },
+    {
+      "configuration": "half_life_50000",
+      "development_overall_mean": 0.7323243333333332,
+      "development_post_change_mean": 0.6252333333333334,
+      "neural_update": "sgd",
+      "parameters": {
+        "discount_half_life": 50000
+      },
+      "selector": "discounted"
+    },
+    {
+      "configuration": "reset_period_30000",
+      "development_overall_mean": 0.721133,
+      "development_post_change_mean": 0.6504833333333333,
+      "neural_update": "sgd",
+      "parameters": {
+        "reset_period": 30000
+      },
+      "selector": "reset"
+    }
+  ],
+  "selected_parameters_sha256": "dc94c8e7634824112e39f6a3304e968aad310f1a78930baafbf2e227a0607298",
+  "selection_rule": "Read frozen development choices; no evaluation-based tuning",
+  "settings": [
+    "abrupt",
+    "stationary"
+  ],
+  "stage": "frozen_parameter_evaluation"
+}

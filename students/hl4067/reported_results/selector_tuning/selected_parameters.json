@@ -1,0 +1,114 @@
+{
+  "protocol": {
+    "benchmark": "Covertype with caller-supplied quantile preprocessing",
+    "change_interval": 500000,
+    "data_sha256": "730c50d91da4e8273c66eb51caf22a513448baf8443a98679909d9e02b36e7e6",
+    "development_seeds": [
+      10,
+      11,
+      12
+    ],
+    "discount_half_lives": [
+      10000,
+      50000,
+      200000
+    ],
+    "evaluation_scope": "New seeds on the same dataset, not held-out samples",
+    "experiment_source_sha256": "ce4429d7454878ecef6c6d59117ce5d2b7bd7fd5f5e76e8179587b28e66bfb8c",
+    "n_rounds": 1000000,
+    "neural_updates": [
+      "ipw",
+      "sgd"
+    ],
+    "numpy_version": "2.0.2",
+    "primary_selection_metric": "mean_first_100k_after_change",
+    "protocol_version": "1.0.0",
+    "purpose": "Development tuning after exploratory pilots",
+    "python_version": "3.9.6",
+    "reserved_evaluation_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "reset_periods": [
+      30000,
+      150000,
+      600000
+    ],
+    "reset_schedule": "Fixed periods from round zero; no change-point signal",
+    "seed_10_status": "Previously inspected exploratory runs may be reused",
+    "selection_rule": "Maximize the unrounded mean over all development seeds",
+    "selection_scope": "Choose separately for each neural update rule",
+    "stationary_performance": "Not optimized here; must be evaluated separately",
+    "tie_breakers": [
+      "Higher overall reward",
+      "Configuration name ascending"
+    ]
+  },
+  "selected_conditions": [
+    {
+      "configuration": "original",
+      "development_overall_mean": 0.5279633333333333,
+      "development_post_change_mean": 0.29818000000000006,
+      "neural_update": "ipw",
+      "parameters": {},
+      "selector": "original"
+    },
+    {
+      "configuration": "half_life_10000",
+      "development_overall_mean": 0.543034,
+      "development_post_change_mean": 0.4485666666666666,
+      "neural_update": "ipw",
+      "parameters": {
+        "discount_half_life": 10000
+      },
+      "selector": "discounted"
+    },
+    {
+      "configuration": "reset_period_150000",
+      "development_overall_mean": 0.5414523333333333,
+      "development_post_change_mean": 0.41716333333333333,
+      "neural_update": "ipw",
+      "parameters": {
+        "reset_period": 150000
+      },
+      "selector": "reset"
+    },
+    {
+      "configuration": "original",
+      "development_overall_mean": 0.7284943333333334,
+      "development_post_change_mean": 0.5916333333333333,
+      "neural_update": "sgd",
+      "parameters": {},
+      "selector": "original"
+    },
+    {
+      "configuration": "half_life_50000",
+      "development_overall_mean": 0.7323243333333332,
+      "development_post_change_mean": 0.6252333333333334,
+      "neural_update": "sgd",
+      "parameters": {
+        "discount_half_life": 50000
+      },
+      "selector": "discounted"
+    },
+    {
+      "configuration": "reset_period_30000",
+      "development_overall_mean": 0.721133,
+      "development_post_change_mean": 0.6504833333333333,
+      "neural_update": "sgd",
+      "parameters": {
+        "reset_period": 30000
+      },
+      "selector": "reset"
+    }
+  ],
+  "status": "Fixed for future evaluation; scores below are development only"
+}

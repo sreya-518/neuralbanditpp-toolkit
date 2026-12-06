@@ -1,0 +1,11 @@
+setting,metric,comparison,n_seeds,mean_difference,ci_95_low,ci_95_high,analysis,bootstrap_seed,bootstrap_resamples
+abrupt,mean_reward,NB3 minus NB2-original,10,-0.0281926,-0.0491003,-0.01355140249999999,Supplementary; unadjusted,20261201,10000
+abrupt,mean_reward,NB2-discounted minus NB3,10,0.024086599999999993,0.01137887999999998,0.043231204999999995,Supplementary; unadjusted,20261201,10000
+abrupt,final_window_reward,NB3 minus NB2-original,10,-0.020694999999999998,-0.04010414999999999,-0.004850475000000024,Supplementary; unadjusted,20261201,10000
+abrupt,final_window_reward,NB2-discounted minus NB3,10,0.026009000000000004,0.004230250000000018,0.05381972500000001,Supplementary; unadjusted,20261201,10000
+abrupt,post_change_reward,NB3 minus NB2-original,10,0.012639000000000001,-0.01900352500000001,0.043449275,Supplementary; unadjusted,20261201,10000
+abrupt,post_change_reward,NB2-discounted minus NB3,10,-0.0025880000000000013,-0.023813299999999992,0.019016049999999993,Supplementary; unadjusted,20261201,10000
+stationary,mean_reward,NB3 minus NB2-original,10,-0.03838710000000001,-0.05912284750000001,-0.021371300000000003,Supplementary; unadjusted,20261201,10000
+stationary,mean_reward,NB2-discounted minus NB3,10,0.03125620000000001,0.01569660000000002,0.0507014325,Supplementary; unadjusted,20261201,10000
+stationary,final_window_reward,NB3 minus NB2-original,10,-0.036288999999999995,-0.06099247499999999,-0.017821900000000005,Supplementary; unadjusted,20261201,10000
+stationary,final_window_reward,NB2-discounted minus NB3,10,0.034252000000000005,0.013077600000000012,0.06422217499999999,Supplementary; unadjusted,20261201,10000

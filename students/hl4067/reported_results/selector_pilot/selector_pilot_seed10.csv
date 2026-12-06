@@ -1,0 +1,7 @@
+neural_update,selector,setting,seed,n_rounds,total_reward,mean_reward,final_window_size,final_window_reward,mean_first_100k_after_change,elapsed_seconds,result_path
+ipw,original,abrupt,10,1000000,534787,0.534787,100000,0.6084,0.24658,180.6362977079998,results/selector_pilot/nb2_ipw_original_abrupt_T1000000_seed10_35ffc8b4066d.npz
+ipw,discounted,abrupt,10,1000000,530332,0.530332,100000,0.57397,0.41425,183.48012016699977,results/selector_pilot/nb2_ipw_discounted_abrupt_T1000000_seed10_c779ca3a9778.npz
+ipw,reset,abrupt,10,1000000,558943,0.558943,100000,0.58805,0.43339,185.727868209,results/selector_pilot/nb2_ipw_reset_abrupt_T1000000_seed10_647c9dc2aa35.npz
+sgd,original,abrupt,10,1000000,725731,0.725731,100000,0.76247,0.54196,190.91239362499982,results/selector_pilot/nb2_sgd_original_abrupt_T1000000_seed10_5330d189401d.npz
+sgd,discounted,abrupt,10,1000000,724267,0.724267,100000,0.76028,0.5671,189.1217061670004,results/selector_pilot/nb2_sgd_discounted_abrupt_T1000000_seed10_b494cbef7092.npz
+sgd,reset,abrupt,10,1000000,729053,0.729053,100000,0.75847,0.62017,188.4596910829996,results/selector_pilot/nb2_sgd_reset_abrupt_T1000000_seed10_39f4fe64cd52.npz

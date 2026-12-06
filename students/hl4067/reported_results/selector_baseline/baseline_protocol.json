@@ -1,0 +1,100 @@
+{
+  "alpha_grid_rationale": "One decade below and above 1/T for T=1,000,000",
+  "base_source_sha256": "ce4429d7454878ecef6c6d59117ce5d2b7bd7fd5f5e76e8179587b28e66bfb8c",
+  "baseline_source_sha256": "d249b8e478b7cf3fb5395e041bbe881783319c0e9d939a3775e5b75025cc6eff",
+  "change_interval": 500000,
+  "core_primary_result": "Preserved; these comparisons do not replace the primary test",
+  "core_protocol_sha256": "587113a33917529302438533c0297e61553f014da6d52ab941b8799d4275fe2e",
+  "core_summary_sha256": "ab5999125e563b6c4e12c6087cc8d47fda4cb315c7fae8e7a6c355c20ee7fd48",
+  "data_sha256": "730c50d91da4e8273c66eb51caf22a513448baf8443a98679909d9e02b36e7e6",
+  "development_seeds": [
+    10,
+    11,
+    12
+  ],
+  "evaluation_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "existing_alternative_parameters": [
+    {
+      "configuration": "original",
+      "development_overall_mean": 0.5279633333333333,
+      "development_post_change_mean": 0.29818000000000006,
+      "neural_update": "ipw",
+      "parameters": {},
+      "selector": "original"
+    },
+    {
+      "configuration": "half_life_10000",
+      "development_overall_mean": 0.543034,
+      "development_post_change_mean": 0.4485666666666666,
+      "neural_update": "ipw",
+      "parameters": {
+        "discount_half_life": 10000
+      },
+      "selector": "discounted"
+    },
+    {
+      "configuration": "reset_period_150000",
+      "development_overall_mean": 0.5414523333333333,
+      "development_post_change_mean": 0.41716333333333333,
+      "neural_update": "ipw",
+      "parameters": {
+        "reset_period": 150000
+      },
+      "selector": "reset"
+    },
+    {
+      "configuration": "original",
+      "development_overall_mean": 0.7284943333333334,
+      "development_post_change_mean": 0.5916333333333333,
+      "neural_update": "sgd",
+      "parameters": {},
+      "selector": "original"
+    },
+    {
+      "configuration": "half_life_50000",
+      "development_overall_mean": 0.7323243333333332,
+      "development_post_change_mean": 0.6252333333333334,
+      "neural_update": "sgd",
+      "parameters": {
+        "discount_half_life": 50000
+      },
+      "selector": "discounted"
+    },
+    {
+      "configuration": "reset_period_30000",
+      "development_overall_mean": 0.721133,
+      "development_post_change_mean": 0.6504833333333333,
+      "neural_update": "sgd",
+      "parameters": {
+        "reset_period": 30000
+      },
+      "selector": "reset"
+    }
+  ],
+  "model_exploration": 0.1,
+  "n_rounds": 1000000,
+  "numpy_version": "2.0.2",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "python_version": "3.9.6",
+  "selection_metric": "mean_first_100k_after_change",
+  "selection_rule": "Maximize development seed mean, then overall mean, then smaller alpha",
+  "selection_scope": "Separate alpha for IPW and SGD; no evaluation-based selection",
+  "share_alpha_grid": [
+    1e-07,
+    1e-06,
+    1e-05
+  ],
+  "source": "Auer et al. (2002), Figure 6; DOI 10.1137/S0097539701398375",
+  "stage": "Supplementary EXP3.S baseline added after inspecting core evaluation"
+}
