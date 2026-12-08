@@ -1,0 +1,1 @@
+{"config": "NBPP_final", "setting": "stat", "seed": 3, "heldout": 0.9168179823240364, "tail": 0.94841, "cum_reward": 2056304, "adaptation_steps": NaN, "seconds": 118.99710249900818, "us_per_step": 51.73787065174269, "params": 641705, "encoding": "multires"}

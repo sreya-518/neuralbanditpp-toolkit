@@ -1,0 +1,1 @@
+{"config": "NB1_paper", "setting": "drift", "seed": 6, "heldout": 0.7415901482750015, "tail": 0.73424, "cum_reward": 1620178, "adaptation_steps": 36315.0, "seconds": 7.830686569213867, "us_per_step": 3.404646334440812, "params": 16625, "encoding": "paper"}

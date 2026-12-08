@@ -1,0 +1,1 @@
+{"config": "L1_+encoding", "setting": "drift", "seed": 1, "heldout": 0.7628202369990448, "tail": 0.75359, "cum_reward": 1666159, "adaptation_steps": 28261.0, "seconds": 89.93141889572144, "us_per_step": 39.10061691118323, "params": 556500, "encoding": "multires"}

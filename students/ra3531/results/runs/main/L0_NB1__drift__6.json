@@ -1,0 +1,1 @@
+{"config": "L0_NB1", "setting": "drift", "seed": 6, "heldout": 0.7289829006135814, "tail": 0.71567, "cum_reward": 1611514, "adaptation_steps": 25586.5, "seconds": 26.384459733963013, "us_per_step": 11.471504232157832, "params": 66500, "encoding": "paper"}

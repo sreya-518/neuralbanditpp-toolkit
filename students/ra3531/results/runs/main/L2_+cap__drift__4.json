@@ -1,0 +1,1 @@
+{"config": "L2_+cap", "setting": "drift", "seed": 4, "heldout": 0.6969527464867517, "tail": 0.69294, "cum_reward": 1615262, "adaptation_steps": 62748.75, "seconds": 95.31650376319885, "us_per_step": 41.441958157912545, "params": 556500, "encoding": "multires"}

@@ -1,0 +1,1 @@
+{"config": "NB3", "setting": "stat", "seed": 0, "heldout": 0.7118576973055774, "tail": 0.70713, "cum_reward": 1586554, "adaptation_steps": NaN, "seconds": 47.288684368133545, "us_per_step": 20.56029755136241, "params": 361095, "encoding": "paper"}

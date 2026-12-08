@@ -1,0 +1,32 @@
+# Python / Jupyter / macOS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# large data that the code downloads by itself
+data/covtype.data
+data/*.gz
+data/covtype.npy
+data/ev_battery/
+data/routellm/
+data/routerbench/
+
+# numba compile caches
+experiments/.numba_cache_*/
+
+# LLM tool working files (rebuilt by experiments/prepare_llm_data.py; batch ids are private)
+llm_tool/batch_ids_*.json
+llm_tool/knowledge_base.csv
+llm_tool/stream_rows.csv
+llm_tool/llm_results_*.csv
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk

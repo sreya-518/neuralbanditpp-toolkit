@@ -1,0 +1,1 @@
+{"config": "NB1_paper", "setting": "stat", "seed": 9, "heldout": 0.7853583814531466, "tail": 0.78047, "cum_reward": 1738863, "adaptation_steps": NaN, "seconds": 7.969357252120972, "us_per_step": 3.4649379357047705, "params": 16625, "encoding": "paper"}

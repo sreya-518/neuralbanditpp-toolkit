@@ -1,0 +1,1 @@
+{"config": "own_only", "seed": 1, "scenario": "nochange", "rag": "rag2", "cost": 0.05, "replay": 4, "cum_net": 36763.0, "first_5k": 3276.0, "first_half": 17769.0, "second_half": 18994.0, "acc_last_10k": 0.7668, "llm_use_first_half": 0.0, "llm_use_after_change": 0.0, "triggers": 0, "seconds": 1.9827349185943604}

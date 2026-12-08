@@ -1,0 +1,1 @@
+{"scenario": "stat", "config": "shared_thompson", "seed": 1, "cum_net": 866081.5, "tail_acc": 0.89779, "post_0_5k": null, "post_5_20k": null, "post_20_50k": null, "strong_tool_use": 0.604736, "strong_tool_use_after_rename": null, "triggers": 0, "seconds": 27.48215365409851}

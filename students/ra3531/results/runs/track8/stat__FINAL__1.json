@@ -1,0 +1,1 @@
+{"scenario": "stat", "config": "FINAL", "seed": 1, "cum_net": 876704.875, "tail_acc": 0.90829, "post_0_5k": null, "post_5_20k": null, "post_20_50k": null, "strong_tool_use": 0.596457, "strong_tool_use_after_rename": null, "triggers": 0, "seconds": 26.648494005203247}

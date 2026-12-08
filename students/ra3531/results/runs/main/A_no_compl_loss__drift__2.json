@@ -1,0 +1,1 @@
+{"config": "A_no_compl_loss", "setting": "drift", "seed": 2, "heldout": 0.4869839849229366, "tail": 0.46541, "cum_reward": 1067297, "adaptation_steps": 2046.75, "seconds": 121.17366647720337, "us_per_step": 52.68420281617538, "params": 641705, "encoding": "multires"}

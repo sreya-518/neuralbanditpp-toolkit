@@ -1,0 +1,1 @@
+{"config": "L1_+encoding", "setting": "stat", "seed": 3, "heldout": 0.8370265827904615, "tail": 0.84181, "cum_reward": 1811989, "adaptation_steps": NaN, "seconds": 93.31838274002075, "us_per_step": 40.57320988696554, "params": 556500, "encoding": "multires"}

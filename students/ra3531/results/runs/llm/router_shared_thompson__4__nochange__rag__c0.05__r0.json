@@ -1,0 +1,1 @@
+{"config": "router_shared_thompson", "seed": 4, "scenario": "nochange", "rag": "rag", "cost": 0.05, "replay": 0, "cum_net": 36780.7265625, "first_5k": 3613.39990234375, "first_half": 18295.92578125, "second_half": 18484.798828125, "acc_last_10k": 0.7694, "llm_use_first_half": 0.31796, "llm_use_after_change": 0.5281739130434783, "triggers": 0, "seconds": 0.9099242687225342}

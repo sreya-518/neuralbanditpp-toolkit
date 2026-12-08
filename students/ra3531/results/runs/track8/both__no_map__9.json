@@ -1,0 +1,1 @@
+{"scenario": "both", "config": "no_map", "seed": 9, "cum_net": 812546.375, "tail_acc": 0.89829, "post_0_5k": 0.6038385033607483, "post_5_20k": 0.7429630756378174, "post_20_50k": 0.7802779078483582, "strong_tool_use": 0.344073, "strong_tool_use_after_rename": 0.00554, "triggers": 0, "seconds": 13.077659845352173}

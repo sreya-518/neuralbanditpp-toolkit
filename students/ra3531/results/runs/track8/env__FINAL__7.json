@@ -1,0 +1,1 @@
+{"scenario": "env", "config": "FINAL", "seed": 7, "cum_net": 859180.3125, "tail_acc": 0.90606, "post_0_5k": 0.5477087497711182, "post_5_20k": 0.7408379912376404, "post_20_50k": 0.8560442328453064, "strong_tool_use": 0.674274, "strong_tool_use_after_rename": null, "triggers": 8, "seconds": 13.04448938369751}

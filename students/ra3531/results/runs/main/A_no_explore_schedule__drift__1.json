@@ -1,0 +1,1 @@
+{"config": "A_no_explore_schedule", "setting": "drift", "seed": 1, "heldout": 0.9129282376530726, "tail": 0.944, "cum_reward": 2046592, "adaptation_steps": 5830.75, "seconds": 116.58179306983948, "us_per_step": 50.68773611732151, "params": 641705, "encoding": "multires"}

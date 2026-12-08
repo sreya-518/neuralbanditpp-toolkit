@@ -1,0 +1,1 @@
+{"config": "A_no_explore_schedule", "setting": "stat", "seed": 2, "heldout": 0.9169814892902937, "tail": 0.94751, "cum_reward": 2056385, "adaptation_steps": NaN, "seconds": 121.89659357070923, "us_per_step": 52.99851894378662, "params": 641705, "encoding": "multires"}

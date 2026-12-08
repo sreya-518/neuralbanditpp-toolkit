@@ -1,0 +1,1 @@
+{"config": "L4_+shared_trunk_no_map", "setting": "stat", "seed": 4, "heldout": 0.9175150383380808, "tail": 0.95559, "cum_reward": 2076318, "adaptation_steps": NaN, "seconds": 116.65106534957886, "us_per_step": 50.717854499816895, "params": 641705, "encoding": "multires"}

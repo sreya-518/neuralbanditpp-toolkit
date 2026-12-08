@@ -1,0 +1,1 @@
+{"config": "L3_+latent_map", "setting": "drift", "seed": 3, "heldout": 0.7792483842930045, "tail": 0.75731, "cum_reward": 1712186, "adaptation_steps": 16376.25, "seconds": 92.40160918235779, "us_per_step": 40.17461268798165, "params": 556500, "encoding": "multires"}

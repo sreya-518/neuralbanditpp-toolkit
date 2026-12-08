@@ -1,0 +1,1 @@
+{"config": "NBPP_final", "setting": "drift", "seed": 1, "heldout": 0.9114136468077416, "tail": 0.94076, "cum_reward": 2033999, "adaptation_steps": 4667.75, "seconds": 118.00167083740234, "us_per_step": 51.30507427713145, "params": 641705, "encoding": "multires"}
