@@ -1,0 +1,38 @@
+{
+  "methods": [
+    "DA-MetaNB",
+    "DA-MetaNB-NoRestart",
+    "DA-MetaNB-NoExploration",
+    "DA-MetaNB-NoDiscount",
+    "Meta-NB3-Adaptive",
+    "DA-RandomNB",
+    "DA-PretrainedNB"
+  ],
+  "modes": [
+    "abrupt",
+    "gradual",
+    "recurring"
+  ],
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "steps": 50000,
+  "drift_every": 10000,
+  "transition_steps": 2000,
+  "detector_config": {
+    "warmup": 1000,
+    "min_instances": 500,
+    "delta": 0.01,
+    "threshold": 25.0,
+    "cooldown": 1000,
+    "restart_strength": 0.25,
+    "exp3_retention": 0.5,
+    "epsilon_start": 0.1,
+    "epsilon_min": 0.005,
+    "epsilon_decay": 500
+  }
+}

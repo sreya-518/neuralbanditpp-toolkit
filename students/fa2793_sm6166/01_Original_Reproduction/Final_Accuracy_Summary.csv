@@ -1,0 +1,7 @@
+Algorithm,Environment,Iterations,Overall Accuracy (%),Final 100k Accuracy (%),Reference Regret,Oracle Regret
+NeuralBandit1,Non-stationary,2500000,61.710359999999994,42.101,782241.0,957241.0
+NeuralBandit1,Stationary,2500000,75.61244,78.143,434689.0,609689.0
+NeuralBandit2,Stationary,2500000,78.76184,81.427,355954.0,530954.0
+NeuralBandit2,Non-stationary,2500000,69.38767999999999,69.849,590308.0,765308.0
+NB3_GlobalReward,Non-stationary,2500000,71.1238,73.284,546905.0,721905.0
+NB3_GlobalReward,Stationary,2500000,77.51608,80.071,387098.0,562098.0

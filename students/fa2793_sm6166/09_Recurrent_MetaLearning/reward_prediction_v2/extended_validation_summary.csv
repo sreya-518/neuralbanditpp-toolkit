@@ -1,0 +1,9 @@
+environment,mean,std,min,max
+cyclic_abrupt,74.48,0.37,74.05,74.73
+cyclic_gradual,69.01,0.28,68.71,69.26
+cyclic_recurring,80.77,0.45,80.41,81.27
+partial_swap,64.98,13.36,52.74,79.23
+random_abrupt,47.86,9.66,38.8,58.03
+random_gradual,48.17,7.95,41.39,56.92
+random_recurring,59.58,5.31,54.96,65.38
+stationary,84.63,0.38,84.37,85.07

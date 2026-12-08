@@ -1,0 +1,26 @@
+{
+ "Banditron": {
+  "gamma": 0.05
+ },
+ "LinUCB": {
+  "alpha": 1.0
+ },
+ "D-LinUCB": {
+  "alpha": 0.3,
+  "discount": 0.99
+ },
+ "CTS": {
+  "v": 0.05
+ },
+ "PreNB-Head": {
+  "lr": 0.01
+ },
+ "PreNB-Full": {
+  "lr": 0.03
+ },
+ "RegimeLibrary": {
+  "eps0": 0.03,
+  "hazard": 1e-05,
+  "sharpen": 8.0
+ }
+}

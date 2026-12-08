@@ -1,0 +1,26 @@
+{
+  "project_title": "Regime-Aware Neural Contextual Bandits for Non-Stationary Environments",
+  "original_paper": "A Neural Networks Committee for the Contextual Bandit Problem (2014)",
+  "proposed_model": "RegimeAware-NB",
+  "total_final_methods": 12,
+  "total_final_experiments": 240,
+  "mean_test_accuracy_pct": 83.99710029363632,
+  "minimum_test_accuracy_pct": 80.37599921226501,
+  "maximum_test_accuracy_pct": 85.52200198173523,
+  "runs_above_75_percent": 20,
+  "accuracy_by_environment_pct": {
+    "abrupt": 85.12080073356628,
+    "gradual": 80.58480024337769,
+    "recurring": 85.11919975280762,
+    "stationary": 85.1636004447937
+  },
+  "limitations": [
+    "The proposed model exploits the known cyclic reward mapping structure.",
+    "Generalization to arbitrary concept drift has not been established.",
+    "The final architecture uses structured regime inference rather than pure Reptile meta-learning.",
+    "The test partition was previously examined during Version 1 evaluation.",
+    "Offline training budgets and structural assumptions differ across some baselines.",
+    "Statistical intervals are conditional on the fixed dataset split and trained initializations.",
+    "Gradual-drift regret is measured against a clairvoyant realized-label oracle."
+  ]
+}

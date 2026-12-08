@@ -1,0 +1,12 @@
+{
+  "warmup": 1000,
+  "min_instances": 500,
+  "delta": 0.01,
+  "threshold": 25.0,
+  "cooldown": 1000,
+  "restart_strength": 0.25,
+  "exp3_retention": 0.5,
+  "epsilon_start": 0.1,
+  "epsilon_min": 0.005,
+  "epsilon_decay": 500
+}

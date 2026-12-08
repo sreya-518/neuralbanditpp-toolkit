@@ -1,0 +1,11 @@
+{
+  "method": "RegimeAware-NeuralBandit",
+  "mode": "stationary",
+  "seed": 0,
+  "steps": 50000,
+  "accuracy": 0.835640013217926,
+  "final_5000_accuracy": 0.8363999724388123,
+  "oracle_regret": 8218.0,
+  "regime_identification_accuracy": 0.98246,
+  "runtime_seconds": 6.1818788051605225
+}

@@ -1,0 +1,11 @@
+{
+  "method": "DeepBandit",
+  "mode": "abrupt",
+  "seed": 0,
+  "steps": 50000,
+  "accuracy": 0.5034400224685669,
+  "final_5000_accuracy": 0.651199996471405,
+  "oracle_regret": 24828.0,
+  "training_updates": 12469,
+  "runtime_seconds": 112.15849781036377
+}

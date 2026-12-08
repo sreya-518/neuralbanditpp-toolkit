@@ -1,0 +1,13 @@
+Environment,Method,First 100 Accuracy (%),First 500 Accuracy (%),First 1000 Accuracy (%),First 5000 Accuracy (%),Overall Accuracy (%)
+stationary,Random Initialization,11.0,34.8,42.2,57.620003,71.474
+stationary,Reptile,33.0,40.6,48.5,60.54,72.148
+stationary,Pretrained,32.0,34.0,33.5,34.5,39.484
+abrupt,Random Initialization,11.0,34.8,42.2,57.620003,65.436
+abrupt,Reptile,33.0,40.6,48.5,60.54,62.552
+abrupt,Pretrained,32.0,34.0,33.5,34.5,19.242
+gradual,Random Initialization,11.0,34.8,42.2,57.620003,59.432
+gradual,Reptile,33.0,40.6,48.5,60.54,51.687996
+gradual,Pretrained,32.0,34.0,33.5,34.5,18.998
+recurring,Random Initialization,11.0,34.8,42.2,57.620003,65.520004
+recurring,Reptile,33.0,40.6,48.5,60.54,64.406
+recurring,Pretrained,32.0,34.0,33.5,34.5,38.932

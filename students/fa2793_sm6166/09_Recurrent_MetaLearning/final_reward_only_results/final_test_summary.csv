@@ -1,0 +1,17 @@
+environment,model,mean,std,min,max
+cyclic_abrupt,Curriculum Meta-Learning,73.64,0.16,73.42,73.8
+cyclic_abrupt,Robust Meta-Learning,77.75,0.1,77.67,77.91
+cyclic_gradual,Curriculum Meta-Learning,67.82,0.06,67.75,67.88
+cyclic_gradual,Robust Meta-Learning,71.27,0.33,70.91,71.62
+cyclic_recurring,Curriculum Meta-Learning,81.82,0.1,81.72,81.98
+cyclic_recurring,Robust Meta-Learning,84.1,0.08,83.97,84.19
+partial_swap,Curriculum Meta-Learning,70.96,7.97,62.05,80.62
+partial_swap,Robust Meta-Learning,65.36,8.72,59.69,80.78
+random_abrupt,Curriculum Meta-Learning,55.23,2.59,52.77,59.04
+random_abrupt,Robust Meta-Learning,55.26,2.13,53.69,59.01
+random_gradual,Curriculum Meta-Learning,53.24,3.06,49.94,57.45
+random_gradual,Robust Meta-Learning,53.15,3.2,49.45,58.04
+random_recurring,Curriculum Meta-Learning,61.96,5.5,54.41,69.9
+random_recurring,Robust Meta-Learning,62.0,5.88,53.19,69.62
+stationary,Curriculum Meta-Learning,84.56,0.07,84.46,84.66
+stationary,Robust Meta-Learning,84.8,0.12,84.63,84.97

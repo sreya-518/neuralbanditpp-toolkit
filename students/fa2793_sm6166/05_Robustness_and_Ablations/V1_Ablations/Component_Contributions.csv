@@ -1,0 +1,19 @@
+mode,variant,component,mean_regret_saved,accuracy_gain_pp,ci95_lower,ci95_upper,wins,ties,losses
+abrupt,DA-MetaNB-NoRestart,Neural parameter restart,449.6,0.8992,-40.327006427361425,939.5270064273615,5,0,0
+abrupt,DA-MetaNB-NoExploration,Adaptive exploration,238.8,0.4776,-139.47513283330431,617.0751328333043,4,0,1
+abrupt,DA-MetaNB-NoDiscount,EXP3 discounting,191.8,0.3836,-373.99387227136793,757.5938722713679,3,0,2
+abrupt,Meta-NB3-Adaptive,Drift-triggered adaptation,671.4,1.3428,77.54402826485193,1265.255971735148,5,0,0
+abrupt,DA-RandomNB,Meta initialization vs random,251.4,0.5028,-51.86813886080202,554.6681388608021,4,0,1
+abrupt,DA-PretrainedNB,Meta vs conventional pretraining,-159.6,-0.3192,-423.2476952096413,104.04769520964126,2,0,3
+gradual,DA-MetaNB-NoRestart,Neural parameter restart,188.8,0.3776,-39.77816790745106,417.3781679074511,4,0,1
+gradual,DA-MetaNB-NoExploration,Adaptive exploration,118.4,0.2368,-295.3495721053407,532.1495721053407,4,0,1
+gradual,DA-MetaNB-NoDiscount,EXP3 discounting,-118.0,-0.236,-344.72696208167673,108.72696208167673,2,0,3
+gradual,Meta-NB3-Adaptive,Drift-triggered adaptation,29.2,0.0584,-187.00896646235398,245.40896646235396,2,0,3
+gradual,DA-RandomNB,Meta initialization vs random,283.0,0.566,-159.94524965196808,725.9452496519681,5,0,0
+gradual,DA-PretrainedNB,Meta vs conventional pretraining,-105.6,-0.2112,-253.69569642525263,42.495696425252646,1,0,4
+recurring,DA-MetaNB-NoRestart,Neural parameter restart,-143.4,-0.2868,-381.29387879631633,94.4938787963163,1,0,4
+recurring,DA-MetaNB-NoExploration,Adaptive exploration,208.4,0.4168,-110.19341621592233,526.9934162159224,4,0,1
+recurring,DA-MetaNB-NoDiscount,EXP3 discounting,-31.8,-0.0636,-446.19910452904213,382.5991045290421,2,0,3
+recurring,Meta-NB3-Adaptive,Drift-triggered adaptation,-130.6,-0.2612,-425.47311019706206,164.2731101970621,2,0,3
+recurring,DA-RandomNB,Meta initialization vs random,209.8,0.4196,30.84438204798306,388.75561795201696,5,0,0
+recurring,DA-PretrainedNB,Meta vs conventional pretraining,212.4,0.4248,75.863248244674,348.936751755326,5,0,0

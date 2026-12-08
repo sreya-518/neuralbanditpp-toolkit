@@ -1,0 +1,58 @@
+{
+  "training": {
+    "network_config": {
+      "input_dim": 94,
+      "n_actions": 7,
+      "hidden_1": 256,
+      "hidden_2": 128,
+      "hidden_3": 64,
+      "learning_rate": 0.001,
+      "weight_decay": 1e-05,
+      "batch_size": 128,
+      "replay_capacity": 5000,
+      "min_replay_size": 128,
+      "train_every": 4,
+      "gradient_steps": 1,
+      "epsilon_start": 0.2,
+      "epsilon_min": 0.01,
+      "epsilon_decay": 3000,
+      "gradient_clip": 5.0
+    },
+    "meta_config": {
+      "episodes": 1500,
+      "inner_steps": 500,
+      "batch_size": 128,
+      "inner_epochs": 3,
+      "inner_lr": 0.001,
+      "meta_lr": 0.1,
+      "weight_decay": 1e-05,
+      "transfer_strength": 1.0,
+      "seed": 42
+    },
+    "training_regimes": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "dataset": "training",
+    "logging_policy": "uniform"
+  },
+  "drift_config": {
+    "warmup": 1500,
+    "detector_delta": 0.01,
+    "detector_threshold": 25.0,
+    "min_instances": 500,
+    "cooldown": 1500,
+    "post_drift_epsilon": 0.25,
+    "post_drift_decay": 1000,
+    "clear_replay": true,
+    "reset_optimizer": true
+  },
+  "steps": 50000,
+  "drift_every": 10000,
+  "transition_steps": 2000,
+  "seed": 0,
+  "transfer_strength": 1.0,
+  "dataset": "validation"
+}

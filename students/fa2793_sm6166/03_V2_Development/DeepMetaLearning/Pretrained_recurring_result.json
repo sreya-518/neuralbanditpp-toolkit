@@ -1,0 +1,31 @@
+{
+  "method": "Pretrained",
+  "mode": "recurring",
+  "seed": 0,
+  "transfer_strength": 1.0,
+  "steps": 50000,
+  "accuracy": 0.3893199861049652,
+  "first_1000_accuracy": 0.33500000834465027,
+  "first_5000_accuracy": 0.3449999988079071,
+  "final_5000_accuracy": 0.4909999966621399,
+  "oracle_regret": 30534.0,
+  "alarms": [
+    6642,
+    10084,
+    31131,
+    36371
+  ],
+  "true_drifts": [
+    10000,
+    20000,
+    30000,
+    40000
+  ],
+  "runtime_seconds": 125.51408386230469,
+  "detected_drifts": 2,
+  "false_alarms": 2,
+  "missed_drifts": 2,
+  "detection_precision": 0.5,
+  "detection_recall": 0.5,
+  "mean_detection_delay": 607.5
+}
