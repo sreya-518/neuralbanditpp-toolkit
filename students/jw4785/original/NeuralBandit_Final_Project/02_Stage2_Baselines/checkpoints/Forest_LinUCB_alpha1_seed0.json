@@ -1,0 +1,10 @@
+{
+  "family": "LinUCB",
+  "parameters": {
+    "alpha": 1.0
+  },
+  "n_features": 94,
+  "n_actions": 7,
+  "seed": 0,
+  "scope": "50k stationary pilot"
+}

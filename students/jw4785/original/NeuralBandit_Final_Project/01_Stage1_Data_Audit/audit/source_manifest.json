@@ -1,0 +1,9 @@
+{
+  "dataset": "withmartian/routerbench",
+  "revision": "784021482c3f320c6619ed4b3bb3b41a21424fcb",
+  "file": "routerbench_0shot.pkl",
+  "url": "https://huggingface.co/datasets/withmartian/routerbench/resolve/784021482c3f320c6619ed4b3bb3b41a21424fcb/routerbench_0shot.pkl",
+  "bytes": 99567659,
+  "sha256": "ba4f77f19517610a707c374e99322d7750c30fc4ae7ff5527888595a1e65d36d",
+  "downloaded_at_utc": "2026-10-06T00:47:06Z"
+}

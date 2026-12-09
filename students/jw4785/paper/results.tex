@@ -1,0 +1,114 @@
+\section{Forest results}\label{sec:forest}
+\begin{table*}[t]
+\caption{Forest Cover Type, 1.5 million rounds, mean $\pm$ SD over 10 seeds. Accuracy is over the last 100,000 rounds. Regret is against the source's 93\% reference. \emph{After shift}: mean accuracy over the 100,000 rounds after each label rotation. \emph{Recovery}: rounds until a 5,000-round window is within two points of its pre-shift level (capped at 500,000). The lower block is the comparison of interest.}\label{tab:forest}
+\centering\begin{tabular}{lccccc}\toprule
+& \multicolumn{2}{c}{Stationary} & \multicolumn{3}{c}{Cyclic label shifts}\\\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Method & Accuracy (\%) & Regret ($10^3$) & Accuracy (\%) & After shift (\%) & Recovery ($10^3$ rounds)\\\midrule
+Banditron & $58.27\pm1.46$ & $545\pm10$ & $56.40\pm2.19$ & $43.59\pm2.07$ & $109\pm42$\\
+LinUCB & $72.15\pm0.14$ & $317\pm1$ & $63.81\pm8.39$ & $13.58\pm2.11$ & $429\pm55$\\
+NB1, literal update & $44.35\pm16.71$ & $809\pm269$ & $22.82\pm24.01$ & $20.47\pm14.71$ & $339\pm186$\\
+NB2, literal update & $62.97\pm1.03$ & $493\pm19$ & $57.11\pm1.58$ & $40.72\pm3.27$ & $215\pm100$\\
+NB3, literal update & $61.49\pm1.68$ & $513\pm20$ & $54.12\pm3.54$ & $38.32\pm4.39$ & $306\pm91$\\\midrule
+NB2, unweighted update & $79.85\pm0.49$ & $237\pm3$ & $75.63\pm1.13$ & $52.39\pm6.19$ & $251\pm50$\\
+NB3, unweighted update & $79.70\pm0.28$ & $246\pm3$ & $75.70\pm0.49$ & $64.92\pm1.73$ & $219\pm27$\\
+Tracking committee (ours) & $\mathbf{81.20\pm0.18}$ & $\mathbf{218\pm2}$ & $\mathbf{77.76\pm0.12}$ & $\mathbf{69.52\pm0.97}$ & $\mathbf{165\pm26}$\\\bottomrule
+\end{tabular}\end{table*}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{forest_streams.pdf}
+\caption{Forest Cover Type, mean over 10 seeds. (a) Cumulative regret against the 93\% reference on the stationary stream. (b) Online accuracy in 25,000-round windows; dotted lines mark label rotations. (c) The first rotation in 5,000-round windows.}
+\Description{Three panels. The tracking committee has the lowest regret curve, the highest accuracy throughout the cyclic stream, and the shallowest drop and fastest return after the first label rotation. Literal NeuralBandit committees stay near 55 to 63 percent. LinUCB drops to about 13 percent after each rotation and recovers slowly.}
+\label{fig:forest}
+\end{figure*}
+Table~\ref{tab:forest} and Figure~\ref{fig:forest} give the main comparison. Differences below are seed-paired means with 95\% $t$ intervals over the 10 seeds.
+
+\paragraph{Stationary stream.} The tracking committee ends 1.35 points above stabilised NB2 ($[1.00,1.70]$) and 1.49 above NB3 ($[1.28,1.70]$), and its cumulative regret over 1.5 million rounds is 8\% lower than NB2's. It also beats the best of the 15 committee members run on its own, $(H,\eta)=(100,1)$ at $80.93\%$ on seeds 0--4, although that member was identified after the fact. The committee therefore does more than find the best configuration: early in the stream, members with small learning rates and widths predict better and receive weight before the large members catch up.
+
+\paragraph{Cyclic shifts.} After a rotation every member's predictions are wrong, so all methods drop. Over the next 100,000 rounds the tracking committee averages 17.1 points more than NB2 ($[12.5,21.8]$) and 4.6 more than NB3 ($[3.1,6.1]$), and returns to its pre-shift level 86,000 rounds earlier than NB2 ($[51{,}000,121{,}000]$) and 54,000 earlier than NB3 ($[33{,}000,76{,}000]$). Its between-seed spread after shifts is also the smallest. Final accuracy in the last 100,000 rounds is about two points above both. LinUCB illustrates the failure the source describes for linear learners: its accumulated ridge statistics keep it confident in the old mapping for hundreds of thousands of rounds.
+
+\paragraph{Does the source's NB2/NB3 claim reproduce?} The source argues that NB3 is more robust to drift than NB2 because a single bad network penalises a whole NB2 model. With the stabilised update this holds: NB3 averages 12.5 points more than NB2 after shifts ($[7.8,17.3]$) with the same final accuracy. With the literal update the difference is not distinguishable from zero. The source's qualitative claims about the two committees thus reproduce once the update is stable, while its absolute accuracies do not reproduce from the printed update.
+
+\subsection{Ablations}\label{sec:ablate}
+\begin{table*}[t]
+\caption{Ablations on Forest, seeds 0--4, mean $\pm$ SD. Columns as in Table~\ref{tab:forest}; recovery in thousands of rounds. All rows use the unweighted update unless noted.}\label{tab:ablate}
+\centering\begin{tabular}{lcccc}\toprule
+& Stationary & \multicolumn{3}{c}{Cyclic label shifts}\\\cmidrule(lr){2-2}\cmidrule(lr){3-5}
+Variant & Accuracy (\%) & Accuracy (\%) & After shift (\%) & Recovery ($10^3$)\\\midrule
+Tracking committee & $81.23\pm.17$ & $77.78\pm.17$ & $69.2\pm1.4$ & $158\pm14$\\
+\quad without fixed share ($\alpha=0$) & $80.49\pm.18$ & $71.49\pm8.73$ & $53.5\pm12.0$ & $282\pm56$\\
+\quad act on leader & $81.05\pm.08$ & $77.45\pm.21$ & $68.8\pm0.8$ & $177\pm22$\\
+\quad sample member from $w_a$ & $80.63\pm.16$ & $77.05\pm.17$ & $70.2\pm0.2$ & $161\pm21$\\
+\quad one weight vector for all actions & $81.28\pm.12$ & $77.16\pm1.40$ & $66.9\pm3.6$ & $180\pm59$\\
+\quad leader, $p_t$ clipped at 0.05 & $54.30\pm10.84$ & $42.52\pm14.16$ & $35.5\pm10.1$ & --\\\midrule
+NB2 (EXP3) & $79.69\pm.33$ & $75.93\pm1.14$ & $50.9\pm7.3$ & $229\pm55$\\
+NB3 (EXP3 per action) & $79.85\pm.26$ & $75.65\pm.56$ & $65.3\pm1.4$ & $228\pm27$\\
+NB2 + fixed share & $74.61\pm.15$ & $70.53\pm.69$ & $62.1\pm0.4$ & $197\pm39$\\
+NB3 + fixed share & $74.37\pm.15$ & $71.10\pm.26$ & $62.3\pm0.1$ & $213\pm26$\\\midrule
+Best single member, in hindsight & $80.93$ & $75.21$ & $58.9$ & --\\\bottomrule
+\end{tabular}\end{table*}
+Table~\ref{tab:ablate} separates the components.
+
+\paragraph{Full-information weighting explains the stationary gain.} Without fixed share the tracking committee still ends 0.6 to 0.8 points above NB2 and NB3 on the stationary stream. Under drift it fails badly: after half a million rounds of exponential weighting, the old leader's weight is so dominant that a member which becomes accurate cannot overtake it, and in two of five seeds its accuracy over the following phase stays 15 to 30 points below the other seeds.
+
+\paragraph{Fixed share explains the drift gain, but only with full information.} Adding the same mixing to EXP3 improves NB2's post-shift accuracy (62.1\% against 50.9\%) but costs five points in the stationary regime. EXP3 credits are rare and importance-weighted, so a mixing rate small enough not to matter for the forecaster pulls EXP3's distribution towards uniform and keeps it sampling poor members. The two components work only in combination: loss-based weights converge fast enough that mixing does not erase them.
+
+\paragraph{How the committee acts matters less.} Acting on the weighted mean, the leader or a sampled member changes final accuracy by at most 0.7 points. The leader variant has the source's per-round cost and keeps most of the gain. Per-action weights recover more reliably than a single weight vector, consistent with the source's argument for NB3.
+
+\paragraph{Clipping is not a substitute for removing the weight.} Clipping $p_t$ at 0.05 still multiplies exploratory steps by 20. For members with $\eta=1$ that is enough to saturate, and because the tracking committee favours those members, it collapses. EXP3 committees spread their draws more and degrade less, as noted in Section~\ref{sec:gaps}.
+
+\section{Application: routing questions among language models}\label{sec:routing}
+\subsection{Setting}
+A router receives a question, chooses one of several language models, and pays for that model's answer. We use RouterBench's cached outputs and cost estimates~\cite{routerbench} on GSM8K training questions~\cite{gsm8k} for four models with very different prices: Mistral 7B Chat, WizardLM 13B, Claude Instant v1 and Claude v2. An earlier stage of this project kept the 4,028 questions on which all four cached answers contain a parseable final number, scored each answer by whether that number equals the reference, and encoded each question in 71 features (a 64-dimensional SVD of TF--IDF word and bigram counts plus six structural statistics and an intercept), fitted on a training subset. The reward for choosing model $a$ on question $q$ is the bounded utility
+\begin{equation}
+u_\lambda = \frac{y_{q,a}+\lambda\,(1-\min(c_{q,a}/C,1))}{1+\lambda},
+\end{equation}
+with $y$ the numeric match, $c$ the cached cost and $C=\$0.0138$ the largest training cost. The router observes $u_\lambda$ for its chosen model only.
+
+We replay the questions in a fixed shuffle for 120,000 rounds (about 30 passes) under three conditions. \emph{Stationary}: $\lambda=0.25$. \emph{Rotation}: as in Forest, the outcomes are reassigned among the four actions every 40,000 rounds, a synthetic stress test. \emph{Price}: $\lambda=1$, and Claude v2 costs one tenth of its historical price between rounds 40,000 and 80,000, so that the best fixed model changes from Claude Instant to Claude v2 and back. All committee settings are carried over from Forest without tuning; exploration is $\gamma=0.05$, fixed in advance. Beyond the contextual learners we include the four fixed models, uniform choice, discounted UCB~\cite{ducb} and $\epsilon$-greedy on discounted means (discount 0.999), which ignore the question. Ten seeds per method; differences are paired.
+
+\begin{table*}[t]
+\caption{Routing, mean online utility ($\times100$) over 120,000 rounds, 10 seeds ($\pm$ SD for learners). Match and cost per 1,000 questions are for the stationary condition. \emph{Cut}: the price-cut phase alone.}\label{tab:routing}
+\centering\begin{tabular}{lcccccc}\toprule
+& \multicolumn{3}{c}{Stationary, $\lambda=0.25$} & Rotation, $\lambda=0.25$ & \multicolumn{2}{c}{Price change, $\lambda=1$}\\\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
+Method & Utility & Match (\%) & USD per 1,000 & Utility & Utility & Cut phase\\\midrule
+Claude Instant & 84.63 & 81.8 & 0.58 & 68.70 & 88.80 & 88.80\\
+Claude v2 & 83.72 & 90.7 & 6.06 & 78.89 & 79.91 & 93.13\\
+Uniform & 72.51 & 68.8 & 1.73 & 72.40 & 79.77 & 83.09\\
+Discounted UCB & 80.02 & 80.0 & 2.71 & 80.01 & 83.92 & 87.60\\
+Disc.\ $\epsilon$-greedy & $83.68\pm.15$ & 84.0 & 2.41 & $83.65\pm.11$ & $\mathbf{89.58\pm.04}$ & 92.41\\
+LinUCB & $\mathbf{84.96\pm.18}$ & 86.5 & 2.90 & $77.30\pm.43$ & $87.33\pm.17$ & 91.38\\\midrule
+NB2, literal & $82.78\pm.43$ & 82.5 & 2.24 & $82.50\pm.17$ & $88.18\pm.17$ & 90.97\\
+NB3, literal & $82.60\pm.39$ & 81.8 & 1.95 & $81.72\pm.48$ & $87.39\pm.21$ & 89.72\\
+NB2 & $84.08\pm.11$ & 83.5 & 1.85 & $83.77\pm.10$ & $89.30\pm.05$ & 92.10\\
+NB3 & $84.04\pm.09$ & 83.9 & 2.10 & $83.62\pm.08$ & $89.21\pm.08$ & 92.09\\
+Tracking committee (ours) & $84.22\pm.26$ & 85.5 & 2.90 & $\mathbf{83.93\pm.11}$ & $89.47\pm.06$ & 92.01\\\bottomrule
+\end{tabular}\end{table*}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{routing_price.pdf}
+\caption{Routing with a temporary price cut for Claude v2 (rounds 40,000--80,000), mean over 10 seeds in 4,000-round windows. The dotted step is the best fixed model in each phase.}
+\Description{All learners except LinUCB move to the discounted model within a few thousand rounds and move back after the price returns. LinUCB adapts slowly and dips sharply after the second change. The context-free discounted epsilon-greedy curve lies on top of the neural committees.}
+\label{fig:routing}
+\end{figure}
+\subsection{Results}
+Table~\ref{tab:routing} and Figure~\ref{fig:routing} show the outcome.
+
+\paragraph{The tracking committee is the best NeuralBandit variant, by a small margin.} Relative to NB2 it gains 0.16 utility points under rotation ($[0.06,0.25]$) and 0.17 under the price change ($[0.10,0.23]$); relative to NB3, 0.31 and 0.26. On the stationary stream the differences are not distinguishable from zero. The literal update again costs 1.1 to 1.9 points. Within the tracking committee, removing fixed share, acting on the leader or sharing one weight vector changes utility by at most 0.1 point in any condition, which is expected: unlike Forest, no shift here changes which network configuration predicts best.
+
+\paragraph{Context helps little.} Stationary LinUCB has the highest utility, 0.74 points above the tracking committee, and is the only learner above always choosing Claude Instant. Under the price change the context-free discounted $\epsilon$-greedy is 0.11 points above the tracking committee ($[0.05,0.16]$), and under rotation it is only 0.28 below. The committees' advantage over LinUCB in the changing conditions (2.1 and 6.6 points) comes from forgetting, not from the question text: LinUCB's confidence in the old reward model makes it slow to follow the price, as on Forest.
+
+\subsection{What the question features can tell}\label{sec:signal}
+Two checks on the earlier project stages explain the small role of context. First, an offline study trained routers on 2,417 questions, froze them, and scored them on 813 held-out questions. Biasing exploration towards cheaper models raised numeric match from 85.3\% to 87.5\% at $\lambda=0.25$ while raising cost from \$2.47 to \$3.67 per 1,000 questions; the utility difference was $0.00007$ (95\% interval $[-0.0059,0.0062]$), and a question-independent mixture of the two Claude models chosen on validation data reached 87.4\% at the same cost.
+
+Second, we fitted fully supervised classifiers, which see whether \emph{both} Claude models answered correctly on every training question, and sent the validation questions with the highest predicted advantage of Claude v2 to Claude v2. At a 25\%, 50\% or 75\% share of v2, logistic regression and gradient boosting gained between 0.0 and 1.6 points of numeric match over a random assignment with the same share, whose own standard deviation is 0.6 to 0.7 points. A perfect ranking would gain 6 to 11 points. The features therefore carry little information about which model will be right, and no bandit learner can do better with less feedback. The routing results test forgetting and model selection under changing prices more than contextual generalisation.
+
+\section{Limitations and future work}
+\paragraph{Reproduction.} We do not know how the source implemented its update; the unweighted and literal variants bracket the published accuracies from above and below. Our streams have 1.5 million rounds, whereas the source does not state its run length in the text and its Figure~1 spans roughly 2.25 million rounds. We omitted contextual Thompson sampling. The stream replays a fixed set of 348,607 rows, so accuracy measures learning and adaptation on a repeated stream rather than generalisation to new locations.
+
+\paragraph{Method.} The tracking guarantee concerns prediction loss on played actions, not decision regret, and $\beta$ and $\alpha$ were tuned on a single seed. Averaging all members makes prediction $M$ times more expensive; the leader variant avoids that. Label rotation is an extreme form of drift in which every member fails at once. Gradual drift, or drift affecting some actions only, may favour different mixing rates, and an adaptive $\alpha$ is a natural extension. Exploration remains $\epsilon$-greedy; the committee's disagreement could drive exploration in the manner of ensemble Thompson sampling~\cite{showdown}.
+
+\paragraph{Routing.} Outcomes are one cached answer per model and question, scored by a numeric matcher on a format-filtered 54\% of questions, with historical cost estimates. The rotation condition is synthetic and the price change is hypothetical. The questions are replayed about 30 times. The most useful next step is richer question representations, for example embeddings from a language model or a small model's own answer, together with live costs on questions not seen in training.
+
+\section{Reproducibility}
+All learners are implemented in one C++17 program that reads a common stream format, so that methods share data handling, random streams and the feedback interface; its self-test checks gradients, the EXP3 and forecaster updates, LinUCB's ridge solution and the Banditron update, and it reproduces the earlier project's Forest numbers exactly. Each experiment is defined by a protocol file listing methods, seeds and conditions. A runner compiles the engine, builds the streams from the prepared data and writes one window log per run; an analysis script computes every table entry and paired interval from those logs, and a figure script draws the figures. All 380 Forest and 480 routing logs, the tuning record, the earlier stages and the cached outcomes are in the repository, so every number in this paper can be regenerated without rerunning the experiments.
+
+\section{Conclusion}
+Implemented as printed, NeuralBandit's importance-weighted update saturates its networks at the paper's exploration rate, and its committees reach 61--63\% instead of the published 73--76\% on Forest Cover Type. Removing the importance weight lifts them to about 80\%, and the source's claim that per-action selection is more robust to drift then reproduces. Replacing EXP3 with loss-based weights and fixed share, which uses predictions every member already makes, adds 1.4 points in the stationary stream, 17 points over NB2 and 5 over NB3 in the 100,000 rounds after a shift, and faster recovery. Neither component alone achieves both. In language-model routing with changing prices the same committee is the best NeuralBandit variant but no better than a context-free learner, because our question features carry little routable signal.

@@ -1,0 +1,17 @@
+{
+  "family": "LinUCB",
+  "parameters": {
+    "alpha": 1.0
+  },
+  "penalty": 1.0,
+  "seed": 0,
+  "n_features": 71,
+  "n_actions": 4,
+  "models": [
+    "mistralai/mistral-7b-chat",
+    "WizardLM/WizardLM-13B-V1.2",
+    "claude-instant-v1",
+    "claude-v2"
+  ],
+  "note": "seed 0 example checkpoint; hyperparameters selected on mean validation utility, not on test"
+}

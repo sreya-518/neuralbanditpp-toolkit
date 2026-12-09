@@ -1,0 +1,521 @@
+{
+  "project": "NeuralBandit_Final_Project",
+  "snapshot_date": "2026-10-06",
+  "files": [
+    {
+      "path": "00_Abstract_Current_191_words.txt",
+      "bytes": 1493,
+      "sha256": "8500a95d388e7f819367cde7ffaca816ef36f4430cadfbaf9f564caa7af4b586"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/NeuralBandit_Stage1_Report.html",
+      "bytes": 95565,
+      "sha256": "558264ce8f590cd28348866f8358bcfb54c037a81805ab04ac995dbf6034f29c"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/README.md",
+      "bytes": 6786,
+      "sha256": "3e217dd7ea677f63cb8a81afe0f652baf3fb1a434d7831e2f9910c2f09d8b711"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/abstract_updated.txt",
+      "bytes": 1506,
+      "sha256": "af02b9cb0d0eba7877f71aff6847b892617ca10eb44bfa1a090bc693c8e76c0a"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/audit/conservative_spotcheck.json",
+      "bytes": 8944,
+      "sha256": "c608dd276c2c34da3a2bd61864473b61658e90964b99f4682cdc9277bb66baab"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/audit/fact.yaml",
+      "bytes": 1157,
+      "sha256": "295a3f3c3ad02511b5dd5378be4bdbb187822111df292f49a25d0f27b076d0f6"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/audit/grade-school-math.yaml",
+      "bytes": 371,
+      "sha256": "0e445f7bdd07defff0774faef61eadee7bbb67d062aa5e9030cdb6401f3c4667"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/audit/prompt_audit.json",
+      "bytes": 6956,
+      "sha256": "2f3bf779b7e480c34191440a2c4168a9cc31f79f496174e96feb282335243c65"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/audit/response_spotcheck_findings.json",
+      "bytes": 2267,
+      "sha256": "1d2a3e24004ecd5e10c385c4e290afaf8d0d5db4834ae0e102d1c847d906513f"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/audit/source_manifest.json",
+      "bytes": 422,
+      "sha256": "bd020f4e9b3f64738f2131d771b789058e17f28b31246eb8a3b079bbb8edd15c"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/audit/source_martian_evals_convertor.py",
+      "bytes": 7139,
+      "sha256": "3322e22c38398814cd18ddfe6f330bd05a97800a666cdbbd8b6ce98134030c09"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/data/evaluator_feedback.jsonl.gz",
+      "bytes": 2561854,
+      "sha256": "80b4b669d5e58b0111e23e898fa5e03b19628b5bfd15f39f63daccf64beddd88"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/data/learner_contexts.jsonl",
+      "bytes": 1635812,
+      "sha256": "9bc88507159a07d1988a91125111eaa3fba9429a3ca1f0196a8227c5397a8629"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/data/question_splits.csv",
+      "bytes": 775671,
+      "sha256": "cb1c5da604092b8619f5f8337cacd80d126d1b5df3bcfedf8d3551d964fbe67f"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/experiment_config.json",
+      "bytes": 926,
+      "sha256": "6a90f2a63f78d071165ee4da186fb86d54cb76cd30aa590bf24b2b00aa6ad68c"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/package_manifest.json",
+      "bytes": 4067,
+      "sha256": "0070226dbb30a2220cd3356988c60da38f93a1730f002004604f98f8896478e1"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/requirements.txt",
+      "bytes": 46,
+      "sha256": "4a3b8f655b2cbaa5e7a06fea1584c7553e94ef3ff58161798cb4c120fd627c3a"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/results/cost_accuracy_train.png",
+      "bytes": 64672,
+      "sha256": "736dd678f4766273b1ec3245694a0e7198cd9690e87ba029cbd1fb3876b67544"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/results/model_parse_coverage.csv",
+      "bytes": 609,
+      "sha256": "eeb01a92b283170db91eae78d57e06baaa918ebcdb7c36f712e60b9b588576b1"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/results/scorer_reason_counts.csv",
+      "bytes": 3622,
+      "sha256": "74e3d3c86bf95e34d20310a0bb62e855a796b051647e28306df12492595dddb5"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/results/summary.json",
+      "bytes": 1946,
+      "sha256": "39802540a0b20a435ef746bd503d3021ed0fb715b49ec3f6ecd54b3ace91fc18"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/results/train_model_comparison.csv",
+      "bytes": 428,
+      "sha256": "0704ff5ed68c1fcf4ebba450f585f75468f9b1be190db31de73cb141fe3a6813"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/results/train_pairwise_rescue_counts.csv",
+      "bytes": 249,
+      "sha256": "6467691878789cb8ca880bf19ac7396ecd81d38b011cdeb5f64fda94c5171560"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/results/train_utility_headroom.csv",
+      "bytes": 648,
+      "sha256": "0d5f4ac4f6f743f14dc2d7cf859c31046af0dc0c2eb7d87c07073cb28f565e11"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/scripts/data_sources.py",
+      "bytes": 925,
+      "sha256": "76bfc1726618b9e5d47203ee4c9510369d7262c64961dd03c8214c954a42d636"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/scripts/prepare_stage1.py",
+      "bytes": 12663,
+      "sha256": "40d981e228cc2f9f38938bfef55a1ca3ea393167d04b79f4443c197e79e4ffa0"
+    },
+    {
+      "path": "01_Stage1_Data_Audit/scripts/scoring.py",
+      "bytes": 2384,
+      "sha256": "41fb8e381a2ab58ab18756698eacda4c144c99d2473a90387c62238d10b8ea90"
+    },
+    {
+      "path": "02_Stage2_Baselines/NeuralBandit_Stage2_Report.html",
+      "bytes": 345393,
+      "sha256": "c9d083bca0412da97a047b9a8dc2b292582823f8f0013c4d053d93c37cf2dd23"
+    },
+    {
+      "path": "02_Stage2_Baselines/README.md",
+      "bytes": 7503,
+      "sha256": "b782ac616f46c0a94358fb9be6cd06fb2b78faf5f527b614d4c4e2600363437b"
+    },
+    {
+      "path": "02_Stage2_Baselines/algorithm_notes.md",
+      "bytes": 2181,
+      "sha256": "5ac3e6cf4b56e90c7b0326da324bc4d923072f8a0ee65173685831003c71c20c"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/Forest_LinUCB_alpha1_seed0.json",
+      "bytes": 150,
+      "sha256": "40170d97eb82b83e61a71f6c6372514180ccbcad089ea8d9e2aa0f5130990371"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/Forest_LinUCB_alpha1_seed0.npz",
+      "bytes": 347929,
+      "sha256": "ed252ea512476a0d902856bfd59bd4e45e35f3d2dce7dd8401fa90aa064abf4a"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/Forest_NB1_eps0.005_seed0.json",
+      "bytes": 211,
+      "sha256": "99db804bd93a97388a0281380fe4f0f82595b7a86a6cc12a9e87345bbbcc9d5d"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/Forest_NB1_eps0.005_seed0.npz",
+      "bytes": 129392,
+      "sha256": "cdeb5bd88073af54bed52c1f2bcba7157373458b051efc2630a62632296b533b"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/Forest_NB1_eps0.1_seed0.json",
+      "bytes": 209,
+      "sha256": "3c3b160ca1b1dfa699f5354f7190048425ee169bf61ec646d8f40146852b09e5"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/Forest_NB1_eps0.1_seed0.npz",
+      "bytes": 129440,
+      "sha256": "1d6797cde16ecd284fbbb9f51ce01805f2eadccd77eaa2d1e87b2a467dcc0a87"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/LinUCB_lambda0p0_seed0.json",
+      "bytes": 365,
+      "sha256": "0ee70570bd30be9fe8f1cb2b031c554afdf310f5fd989dc790c29efcbce2404b"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/LinUCB_lambda0p0_seed0.npz",
+      "bytes": 108314,
+      "sha256": "d156e48234f773181fd5c71748632254b540f9f65c4bbf6963fc96563d193ac5"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/LinUCB_lambda0p1_seed0.json",
+      "bytes": 365,
+      "sha256": "c5cd3d1389b62a8095bece91d691f6312e4accf1edfae4c09b7ded22143817bc"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/LinUCB_lambda0p1_seed0.npz",
+      "bytes": 108345,
+      "sha256": "fa0721dd9411060e8b9d76afedddd0d48adaad11f48ecc9d8c93c9dcf9d80460"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/LinUCB_lambda0p25_seed0.json",
+      "bytes": 366,
+      "sha256": "43151a18d99d598a1df7c3f5ef2829ddb53f51f07ee0da280d240bda5e088912"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/LinUCB_lambda0p25_seed0.npz",
+      "bytes": 108312,
+      "sha256": "51fe564da8991ed13ebc84df6eae98f823a87db0977b101c1199f0e7019d171c"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/LinUCB_lambda1p0_seed0.json",
+      "bytes": 365,
+      "sha256": "afc3a6a1b35b715eb3ae43c3feeb6c9d4fc39cf7fe469b7d890fcd7941998713"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/LinUCB_lambda1p0_seed0.npz",
+      "bytes": 108356,
+      "sha256": "a474a840889b22833cd6052e720a39a51b09ce62bf6c0e0e2f136d3d2eeb7cdc"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/NeuralBandit1_lambda0p0_seed0.json",
+      "bytes": 424,
+      "sha256": "1626aaf62fdc49faa1aa6a17193a4e36a3fd7588a0d6daaee067820acba01b20"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/NeuralBandit1_lambda0p0_seed0.npz",
+      "bytes": 57326,
+      "sha256": "7e1c7ace4c7c1fcad2e7aca7e34e5c6495b4a911bb5b0f1b0b5382d7336035e3"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/NeuralBandit1_lambda0p1_seed0.json",
+      "bytes": 425,
+      "sha256": "d11e4a981ab35acac393b65994f628417cb4fd2ad46c99a2d2a55298dee21cbd"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/NeuralBandit1_lambda0p1_seed0.npz",
+      "bytes": 57303,
+      "sha256": "d343e47f15da6620f3de9f8507440c15c95f8cc04e0f01c381a15a5489f234e1"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/NeuralBandit1_lambda0p25_seed0.json",
+      "bytes": 425,
+      "sha256": "0eb1ff884ff2c15eb2580236606b5bbb83905489cf49ea001a6112b132b24a60"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/NeuralBandit1_lambda0p25_seed0.npz",
+      "bytes": 57321,
+      "sha256": "094bd696508f04debb9ca5a1e988b9be4afddea11c91a9c15e89c2ab845ddad2"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/NeuralBandit1_lambda1p0_seed0.json",
+      "bytes": 424,
+      "sha256": "9917013d7fff9dedac0bf2c99ee48051157b793dd09aafdee4675aa7294ce5c8"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/NeuralBandit1_lambda1p0_seed0.npz",
+      "bytes": 57321,
+      "sha256": "8679c19b5ed51aeeef0c3e68478ee0e90ecbb315280611ce84350efa02f92eeb"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/feature_config.json",
+      "bytes": 61712,
+      "sha256": "ca5986948b026844f67274020466820e6a67a46deb23f73b43250d32a853f29a"
+    },
+    {
+      "path": "02_Stage2_Baselines/checkpoints/feature_parameters.npz",
+      "bytes": 1475059,
+      "sha256": "0f7620333e25c22146378a92ed52743cdd8c2ce89dd72f45723d73a1c20e8492"
+    },
+    {
+      "path": "02_Stage2_Baselines/data/forest_prepared.npz",
+      "bytes": 6927181,
+      "sha256": "a1b8ac2bd2d71fcada5034c9e27ffe34dc268d116fb990dd5f15c373d9241b9e"
+    },
+    {
+      "path": "02_Stage2_Baselines/data/forest_provenance.json",
+      "bytes": 7910,
+      "sha256": "690035480f92dea9fe2a40a53144edc80903ad64ec827949fc4b4ec3fba0b8d5"
+    },
+    {
+      "path": "02_Stage2_Baselines/data/router_config.json",
+      "bytes": 1029,
+      "sha256": "18483a7bcf52edea2df24c0732a1b0f4f483b2e50dc5e8ffd3130d017c5b4c4f"
+    },
+    {
+      "path": "02_Stage2_Baselines/data/router_contexts.jsonl",
+      "bytes": 1308786,
+      "sha256": "65e03a3fe77bf3c75c18d3d61186e2061adf09aeede69a074a34cdaa5bd1e72b"
+    },
+    {
+      "path": "02_Stage2_Baselines/data/router_features.npz",
+      "bytes": 1653440,
+      "sha256": "aa92ee835da6d858680b145c8c89a9dc6d9d774f5e99040154237115ea970ccd"
+    },
+    {
+      "path": "02_Stage2_Baselines/data/router_feedback.jsonl.gz",
+      "bytes": 86121,
+      "sha256": "016b58e954754ccdb93b23e219105d71b0ece4d64f2ba1caff50a18601ff8e0f"
+    },
+    {
+      "path": "02_Stage2_Baselines/data/router_preparation.json",
+      "bytes": 496,
+      "sha256": "19ac44344aed2a222759c384dc55788bd3378398828864de3bcfc2fd5b9df1fa"
+    },
+    {
+      "path": "02_Stage2_Baselines/docs/forest_protocol.md",
+      "bytes": 5595,
+      "sha256": "f643d9e457f4b623ca690925095c8da09793092c0d82e45f0df5ffe8c1739c86"
+    },
+    {
+      "path": "02_Stage2_Baselines/docs/review_findings.md",
+      "bytes": 3404,
+      "sha256": "cd8e762d69ff4d8b0c44f5183eaf09fb3136a98f509c910281ec2ce6d6be1a0d"
+    },
+    {
+      "path": "02_Stage2_Baselines/experiment_plan.json",
+      "bytes": 1098,
+      "sha256": "6cb1ac6ff9b657658c195c0d318c41165fe8c9b979277d9bcabf0e178ec857b3"
+    },
+    {
+      "path": "02_Stage2_Baselines/neuralbandit/__init__.py",
+      "bytes": 78,
+      "sha256": "1fb5fa350db29f8b8e4d69bceee71b8e2c6b13e2f2c73f75dc54be1d04762769"
+    },
+    {
+      "path": "02_Stage2_Baselines/neuralbandit/agents.py",
+      "bytes": 9202,
+      "sha256": "0537f5ec361e670d8c6455e641db39b4afd817695f749dadabf2ccc703b62244"
+    },
+    {
+      "path": "02_Stage2_Baselines/neuralbandit/checkpoints.py",
+      "bytes": 943,
+      "sha256": "e0372b76d0118a6cc113a86690b270aadc003dbb3dcdffc6fe20c3f66e0a8a36"
+    },
+    {
+      "path": "02_Stage2_Baselines/neuralbandit/data.py",
+      "bytes": 2954,
+      "sha256": "e557dda79d3491c3cf74438251a7ce5a3905e4151f37a322625c44b6a243da22"
+    },
+    {
+      "path": "02_Stage2_Baselines/neuralbandit/environment.py",
+      "bytes": 3925,
+      "sha256": "edb5227507f57d54c28c2d588529c5777868c6d47f326d79b32eaf06c291233e"
+    },
+    {
+      "path": "02_Stage2_Baselines/neuralbandit/experiment.py",
+      "bytes": 3702,
+      "sha256": "7766a6eda570824668199cf746cdae87caf78d421f8f7954fa22298074eb2c2e"
+    },
+    {
+      "path": "02_Stage2_Baselines/neuralbandit/features.py",
+      "bytes": 3391,
+      "sha256": "ac11e8d845c9be85549040892685729f3dac7ffc162736f0e1a12cc545e72867"
+    },
+    {
+      "path": "02_Stage2_Baselines/package_manifest.json",
+      "bytes": 12412,
+      "sha256": "0ca0fa92d01a1909be0af1af06040ca320edc3b9ee5841dedefd62b24393f26e"
+    },
+    {
+      "path": "02_Stage2_Baselines/requirements.txt",
+      "bytes": 66,
+      "sha256": "e41761634c8ff5c8e256ab6df77ee9e5b3114019d74f6638a8ea40515af9b6b4"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/LinUCB_lambda0p0_seed0_training_log.jsonl.gz",
+      "bytes": 24441,
+      "sha256": "afdc1bf99a48b8586d566cfd7f081573a4aabd05380a5fa3d946a181e2b91af8"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/LinUCB_lambda0p1_seed0_training_log.jsonl.gz",
+      "bytes": 46249,
+      "sha256": "bc83663acebfcca7a04ea67dfa4c1debe61eb7b1288f56974f5c9414fcbe3d5a"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/LinUCB_lambda0p25_seed0_training_log.jsonl.gz",
+      "bytes": 41990,
+      "sha256": "3e1211f9e3928b7753534976f7b36688f0fe746eecc8b94619a8d88b6eaf2eee"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/LinUCB_lambda1p0_seed0_training_log.jsonl.gz",
+      "bytes": 43083,
+      "sha256": "5451f0968ff694afb3fa986e05c5cb9d2829b3d95eca25462c57b2303fd0e312"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/NeuralBandit1_lambda0p0_seed0_training_log.jsonl.gz",
+      "bytes": 23887,
+      "sha256": "fb2edb20746199432d2c781448e020fd992fc3a786053e76803984a4d7f561b5"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/NeuralBandit1_lambda0p1_seed0_training_log.jsonl.gz",
+      "bytes": 44826,
+      "sha256": "12202102b983cad1fd866b3da7bfb2c36b1d1053ba1e4380b999084b50d78c33"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/NeuralBandit1_lambda0p25_seed0_training_log.jsonl.gz",
+      "bytes": 40374,
+      "sha256": "fb7babd5279756d00d33374b26036415e8678fbed4a0d744a5362aca5df72c11"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/NeuralBandit1_lambda1p0_seed0_training_log.jsonl.gz",
+      "bytes": 39669,
+      "sha256": "912b64f88eac119a99f9c5555fa51218b06596d47e7068173d5644c259557e1f"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/forest_all_runs.csv",
+      "bytes": 626,
+      "sha256": "22ba37eb58d199eb93291d4f1506f830ac74da77f548925de0bcda3d4af61789"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/forest_learning.png",
+      "bytes": 126053,
+      "sha256": "acf94440cc702a3f3d2419f300c0a465a80adfc15fae932daeaccc8711bdd0c5"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/forest_summary.json",
+      "bytes": 1837,
+      "sha256": "b4da89c0947755df56a0a60e781309ea07e1b40779500cc89f9f984b192a032f"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/forest_training_curves.csv",
+      "bytes": 26292,
+      "sha256": "c440135bc81a7ff158d1448faf666c5ee4eb35067352b10ba7b97e5b17df5c70"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/mixture_diagnostic.json",
+      "bytes": 1031,
+      "sha256": "116c7d780ab802cab805cff7732394352d342fd6351d067cb857984762eadf0a"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/router_all_runs.csv",
+      "bytes": 31280,
+      "sha256": "020149cc4ea0d9b632416f9be40e818776a78784f19961568d74efda8b380a08"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/router_summary.json",
+      "bytes": 36586,
+      "sha256": "c7460b6ccd54673d26b47fbb2c0d799c63447c943faa924ae7cbabcba638decb"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/router_training_curves.csv",
+      "bytes": 102178,
+      "sha256": "1d222066144b6e33d3432cdc27d3e50f65fd7d5eee3ec5ac4f3169c856e24e69"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/router_validation.png",
+      "bytes": 123639,
+      "sha256": "6ac9486abc65b6a1718de95a83ddbc89726c5a2295c8eb78fc46af4b165180e6"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/test_log.txt",
+      "bytes": 1654,
+      "sha256": "54ba0e5c612aa876735d0bb53a9efd5860c0b6e24d912f7701d2d1e228eca700"
+    },
+    {
+      "path": "02_Stage2_Baselines/results/verification.json",
+      "bytes": 465,
+      "sha256": "276d66c233b33402ae8a05dbcc6cee5a073fb0f3b6d3578678d057a61b0013b5"
+    },
+    {
+      "path": "02_Stage2_Baselines/scripts/demo.py",
+      "bytes": 2360,
+      "sha256": "2738e47995381ea54c68c5464e08faa81d166e62570667d43d9a70f95f7a61c0"
+    },
+    {
+      "path": "02_Stage2_Baselines/scripts/make_report.py",
+      "bytes": 17167,
+      "sha256": "2babaa1ed63621526966111799d7bcc1f41b7d7f165de02101647983ba5746c3"
+    },
+    {
+      "path": "02_Stage2_Baselines/scripts/prepare_forest.py",
+      "bytes": 10761,
+      "sha256": "0b9f32c497e5a3bc26077c81dd0e1bd4bffe15a8384a1e24646c90f29bc385c0"
+    },
+    {
+      "path": "02_Stage2_Baselines/scripts/prepare_router.py",
+      "bytes": 2956,
+      "sha256": "cb228c6e7cacc71d037ea1f5a0dbca7e33e6a7f1ff79b562ffe60ffbcfe1d53a"
+    },
+    {
+      "path": "02_Stage2_Baselines/scripts/run_forest.py",
+      "bytes": 4414,
+      "sha256": "ac57b30cf6b021d777341e54c2f6205a4a3a473e8adfbcefce3b48aaf88534ad"
+    },
+    {
+      "path": "02_Stage2_Baselines/scripts/run_router.py",
+      "bytes": 6708,
+      "sha256": "d738c2005077109fb0c668501504780d4c62433b23c57564ef4e65e1d7079135"
+    },
+    {
+      "path": "02_Stage2_Baselines/scripts/verify_run.py",
+      "bytes": 2168,
+      "sha256": "b902366d3041f33582cced2322eda1bed68c80e623d6a9126894648461543823"
+    },
+    {
+      "path": "02_Stage2_Baselines/tests/test_agents.py",
+      "bytes": 6116,
+      "sha256": "227268a1ce92a03031306bca5ca8c0dd9267805ae4a72f764ef3a361db0a54a2"
+    },
+    {
+      "path": "02_Stage2_Baselines/tests/test_environment.py",
+      "bytes": 10295,
+      "sha256": "6f321a2870b8a8e96ce73a9c11e26db6d5b4581eba6cfefc8ccc1152a273d76c"
+    },
+    {
+      "path": "README_START_HERE.txt",
+      "bytes": 2768,
+      "sha256": "8dbdf477c3444ff31163d266c4334c2568e92e4383a86bd6360f23f8354718f6"
+    },
+    {
+      "path": "START_HERE.html",
+      "bytes": 2234,
+      "sha256": "4bcc919e539779cf9596483a6b7d8154f7907d93ca862b8159839231c1c2884c"
+    }
+  ]
+}

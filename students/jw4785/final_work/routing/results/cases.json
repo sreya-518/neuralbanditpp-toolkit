@@ -1,0 +1,35 @@
+[
+  {
+    "case": "Selected arm alone matches",
+    "qualifying_cases": 10,
+    "sample_id": "grade-school-math.dev.1840",
+    "question": "Ray has 95 cents in nickels. If Ray gives 25 cents to Peter, and twice as many cents to Randi as he gave to Peter, how many nickels does Ray have left?",
+    "selected_model": "claude-instant-v1",
+    "selected_match": 1,
+    "v2_match": 0,
+    "selected_cost_usd": 0.0006655999999999999,
+    "v2_cost_usd": 0.005696
+  },
+  {
+    "case": "V2 alone matches",
+    "qualifying_cases": 40,
+    "sample_id": "grade-school-math.dev.1406",
+    "question": "Bill is trying to count the toddlers at his daycare, but they keep running around. He double-counts 8 toddlers and misses 3 who are hiding. If Bill thinks he counted 26 toddlers, how many are there really?",
+    "selected_model": "claude-instant-v1",
+    "selected_match": 0,
+    "v2_match": 1,
+    "selected_cost_usd": 0.00046639999999999995,
+    "v2_cost_usd": 0.00488
+  },
+  {
+    "case": "Both match",
+    "qualifying_cases": 311,
+    "sample_id": "grade-school-math.dev.0",
+    "question": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+    "selected_model": "claude-instant-v1",
+    "selected_match": 1,
+    "v2_match": 1,
+    "selected_cost_usd": 0.0005048,
+    "v2_cost_usd": 0.005096
+  }
+]

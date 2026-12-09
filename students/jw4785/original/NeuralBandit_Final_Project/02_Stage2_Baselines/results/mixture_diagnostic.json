@@ -1,0 +1,26 @@
+[
+  {
+    "penalty": 0.0,
+    "mixture_v2_weight_at_same_mean_cost": 0.8934351885613084,
+    "nb1_minus_interpolated_mixture_percentage_points": 0.055749291906204146,
+    "scope": "posthoc validation cost-matched interpolation diagnostic, not significance test"
+  },
+  {
+    "penalty": 0.1,
+    "mixture_v2_weight_at_same_mean_cost": 0.7272149071879593,
+    "nb1_minus_interpolated_mixture_percentage_points": -0.19534301962415013,
+    "scope": "posthoc validation cost-matched interpolation diagnostic, not significance test"
+  },
+  {
+    "penalty": 0.25,
+    "mixture_v2_weight_at_same_mean_cost": 0.3475105913810465,
+    "nb1_minus_interpolated_mixture_percentage_points": 0.1700026209740746,
+    "scope": "posthoc validation cost-matched interpolation diagnostic, not significance test"
+  },
+  {
+    "penalty": 1.0,
+    "mixture_v2_weight_at_same_mean_cost": null,
+    "nb1_minus_interpolated_mixture_percentage_points": null,
+    "scope": "posthoc validation cost-matched interpolation diagnostic, not significance test"
+  }
+]

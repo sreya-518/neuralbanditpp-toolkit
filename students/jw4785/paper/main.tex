@@ -1,0 +1,108 @@
+\documentclass[sigconf,nonacm,pbalance]{acmart}
+% Overleaf and full TeX Live installations provide Libertine; the fallback only serves minimal local builds.
+\IfFileExists{libertine.sty}{}{\usepackage{lmodern}}
+\settopmatter{printacmref=false,printfolios=true}
+\acmConference[Deep Learning for Data Science]{Deep Learning for Data Science}{Fall 2026}{Columbia University}
+\setcopyright{none}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\newcommand{\ours}{\textsc{Tracking}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{Tracking Committees for Neural Contextual Bandits}
+\subtitle{Reproducing and extending NeuralBandit, with an application to language-model routing}
+\author{Jiayi Wu}
+\affiliation{\institution{Columbia University}\city{New York}\state{New York}\country{USA}}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\keywords{contextual bandits, neural networks, model selection, non-stationarity, expert tracking, LLM routing}
+\maketitle
+
+\section{Introduction}
+A contextual bandit learner sees a context, picks one of $K$ actions and observes the reward of that action only. NeuralBandit~\cite{neuralbandit} fits one small multilayer perceptron per action and explores with a constant probability, so that it can keep learning when rewards change. Because the right hidden width and learning rate are unknown in advance, the paper trains a \emph{committee} of networks with different settings side by side and lets the adversarial bandit algorithm EXP3~\cite{exp3} choose which member acts, either once per round (NeuralBandit2) or once per action (NeuralBandit3).
+
+This paper reproduces that study on the Forest Cover Type stream and then asks where the method loses performance. We find two places. First, the update rule as printed divides each gradient step by the probability of the played action. At the paper's exploration rate an exploratory action has probability $0.005/7$, so its step is about 1400 times the nominal learning rate, and our literal implementation saturates. Second, the committee selector is given bandit feedback: only the sampled member is credited, with an importance weight, although every member is trained on every round and its prediction for the played action could be scored directly. After a change in the rewards the selector needs a long time to move away from the member it had settled on.
+
+Our extension, the \emph{tracking committee}, changes these two parts and nothing else. Members are trained with unweighted steps. Their weights come from an exponentially weighted forecaster with fixed share~\cite{fixedshare} run on each member's squared prediction error for the played action, and the committee acts on the weighted mean prediction. The contributions are:
+\begin{itemize}
+\item A reproduction with the paper's 15-member grid, exploration rates and drift protocol over 10 seeds. LinUCB and Banditron land within about one point of the published accuracies. The committees do not: 63\% and 61\% with the literal update against the published 76\% and 73\%, and 80\% once the importance weight is removed (Section~\ref{sec:repro}).
+\item A diagnosis of both gaps with targeted interventions (Section~\ref{sec:gaps}) and a committee mechanism that addresses them (Section~\ref{sec:method}).
+\item An evaluation against the stabilised originals. The tracking committee reaches 81.2\% against 79.9\% on the stationary stream, and in the 100,000 rounds after a label shift it averages 69.5\% against 52.4\% for NB2 and 64.9\% for NB3 (Section~\ref{sec:forest}). Ablations attribute the stationary gain to full-information weighting and the drift gain to its combination with fixed share.
+\item An application to routing questions among four language models with cached outcomes and a mid-stream price change (Section~\ref{sec:routing}), including a negative result: with our question features, no contextual learner clearly beats a context-free one.
+\end{itemize}
+
+\section{Background and related work}
+\paragraph{NeuralBandit.} Member $m$ holds, for each action $a$, a network $f_{m,a}$ with one sigmoid hidden layer of width $H_m$ and a sigmoid output, trained by online gradient descent on squared error with learning rate $\eta_m$. With exploration rate $\gamma$ the greedy action $g_t$ is played with probability $1-\gamma+\gamma/K$ and every other action with probability $\gamma/K$. Writing $p_t$ for the probability of the played action $a_t$, the printed update is
+\begin{equation}
+\theta_{m,a_t}\leftarrow\theta_{m,a_t}-\frac{\eta_m}{p_t}\,\nabla_\theta\,\tfrac12\bigl(f_{m,a_t}(x_t)-r_t\bigr)^2 .
+\label{eq:literal}
+\end{equation}
+NeuralBandit1 (NB1) is a single member. NB2 draws one member per round from an EXP3 distribution and uses its $K$ scores; NB3 keeps one EXP3 distribution per action. In both, every member updates its network for $a_t$, and the sampled member $m$ receives the EXP3 credit $w_m\leftarrow w_m\exp\{\gamma_{\mathrm{model}}\,r_t/(M P_t(m))\}$.
+
+\paragraph{Baselines from the source.} Banditron~\cite{banditron} is a multiclass perceptron with bandit feedback. Disjoint LinUCB~\cite{linucb} fits a ridge regression per action with an upper-confidence bonus. The source also reports contextual Thompson sampling, which we did not implement.
+
+\paragraph{Selecting among learners.} EXP3 treats members as arms of an adversarial bandit~\cite{exp3}. Corral~\cite{corral} analyses the harder problem of running a master over bandit algorithms that each need their own feedback. NeuralBandit's setting is easier in one respect that the source does not exploit: all members are trained on the same played action, so each member's \emph{prediction} can be evaluated every round. That turns member weighting into prediction with expert advice, where exponential weights enjoy logarithmic regret in the number of experts and fixed share tracks a changing best expert~\cite{fixedshare,plg}.
+
+\paragraph{Neural bandits and ensembles.} Later neural bandits concentrate on exploration through posterior approximations~\cite{showdown} or confidence bounds~\cite{neuralucb}; deep ensembles average independently trained networks for calibrated prediction~\cite{deepensembles}. Our committee differs from a plain ensemble in that members are deliberately heterogeneous in capacity and step size and their weights adapt online. A large empirical comparison found that greedy regression-based learners explore implicitly and are hard to beat~\cite{bakeoff}, which matches the recovery behaviour we observe.
+
+\paragraph{Non-stationary bandits and routing.} Discounted UCB~\cite{ducb} handles abrupt changes without context and serves as a control in our application. Routing queries among language models to trade accuracy for cost has been studied with cascades~\cite{frugalgpt} and learned routers~\cite{routellm}; RouterBench~\cite{routerbench} provides cached outputs and costs that allow bandit-feedback simulation.
+
+\section{Reproducing the Forest experiment}\label{sec:repro}
+\subsection{Protocol}
+UCI Covertype has 581,012 rows, 54 predictors and seven cover types~\cite{forest}. As in the source, each of the ten continuous fields becomes five equal-frequency indicator variables and the 44 binary fields are kept, giving 94 binary inputs. The stream replays a fixed shuffle of 348,607 rows in a loop\footnote{An earlier stage of this project reserved the remaining rows for validation and test; they are unused here because evaluation is prequential. Cut points were fitted on these rows only.}, starting at a seed-dependent position; reward is one when the action equals the label. Under \emph{cyclic} drift the labels are rotated by one class every 500,000 rounds, as in the source. Every run lasts 1.5 million rounds, so the cyclic stream contains two shifts. We use the source's settings throughout: $\gamma=0.005$, $\gamma_{\mathrm{model}}=0.1$, and the committee of all 15 combinations of $H\in\{1,5,25,50,100\}$ and $\eta\in\{0.01,0.1,1\}$. LinUCB uses a unit ridge and bonus multiplier one.
+
+Accuracy is prequential: each prediction is scored before the learner updates, and exploration rounds count. We report accuracy over the final 100,000 rounds (the source's summary statistic), cumulative regret against the source's 93\% offline reference, and for the cyclic stream the mean accuracy over the 100,000 rounds after each shift and the number of rounds until a 5,000-round window returns to within two points of the pre-shift level. All statistics are means over 10 seeds with sample standard deviations; methods share stream positions within a seed. The source averages 10 runs and does not state its run length in the text (its Figure~1 extends to roughly 2.25 million rounds, so its final-window accuracies are measured later in the stream than ours). It does not evaluate NB1 on its own, using NB1 networks only as committee members, and it reports no accuracy numbers under drift, so those comparisons are qualitative.
+
+\subsection{What reproduces and what does not}
+\begin{table}[t]
+\caption{Accuracy (\%) on the last 100,000 rounds of the stationary stream. ``Literal'' applies Eq.~\eqref{eq:literal}; ``unweighted'' drops the factor $1/p_t$. Mean $\pm$ SD over 10 seeds.}\label{tab:repro}
+\centering\small\begin{tabular}{lccc}\toprule
+Method & Source & Literal & Unweighted\\\midrule
+Banditron & 57 & $58.3\pm1.5$ & --\\
+LinUCB & 72 & $72.2\pm0.1$ & --\\
+NB2 (global selector) & 76 & $63.0\pm1.0$ & $79.9\pm0.5$\\
+NB3 (per-action selectors) & 73 & $61.5\pm1.7$ & $79.7\pm0.3$\\\bottomrule
+\end{tabular}\end{table}
+Table~\ref{tab:repro} compares our runs with the published numbers. The two linear baselines agree with the source to about a point, which supports the data pipeline and the feedback protocol. The committees implemented literally fall 12 to 13 points short. The ordering NB2 $>$ NB3 on stationary data is reproduced, with a seed-paired difference of 1.5 points, although its 95\% interval $[-0.04,3.00]$ just includes zero.
+
+\section{Two gaps in the original method}\label{sec:gaps}
+\subsection{The importance-weighted step is unstable}
+With $\gamma=0.005$ and $K=7$, an exploratory action has $p_t=\gamma/K\approx7.1\times10^{-4}$, so Eq.~\eqref{eq:literal} multiplies its step by 1400. A member with $\eta=0.01$ takes steps of size 14 on those rounds and a member with $\eta=1$ steps of size 1400. A sigmoid unit driven that far has a derivative near zero and barely moves again. Exploratory rounds are exactly the ones on which reward is usually zero, so the played action's output is pushed towards zero and stays there.
+
+The effect is visible in a single member. NB1 with $(H,\eta)=(25,0.01)$, a configuration we chose because the source does not evaluate NB1 alone, and the literal update finishes at $44.4\pm16.7\%$; in 8 of 10 seeds it ends below 50\%, and in 7 it plays one action on more than 83\% of rounds after the first 100,000. The same member trained without the factor $1/p_t$ reaches $71.4\pm0.4\%$ on seeds 0--4. Clipping $p_t$ from below at 0.05, a common remedy, only partly helps: on the tuning seed NB2 reached 64.5\% with the literal update, 75.9\% with clipping and 80.2\% without the weight, and Section~\ref{sec:ablate} shows a clipped committee that collapses.
+
+Removing the weight is defensible on its own terms. The target $r_t$ is an unbiased observation of $\mathbb{E}[r\mid x_t,a_t]$ whatever probability led to $a_t$, so each per-action regression remains consistent for a well-specified model. The factor $1/p_t$ only rebalances how much each round counts, and here it does so with a variance the networks cannot absorb. We therefore treat the unweighted committees as the \emph{stabilised originals} and use them as the main comparators below. They exceed the published accuracies by 4 to 7 points; we cannot tell whether the source's implementation weighted its steps, clipped them, or differed in other respects.
+
+\subsection{The selector learns from bandit feedback}
+EXP3 credits one sampled member per round and divides the credit by its sampling probability. Two consequences follow. In stationary conditions the selector keeps spending $\gamma_{\mathrm{model}}=10\%$ of its draws on uniformly chosen members, most of which are poor. Under drift, log-weights that accumulated over 500,000 rounds must be overturned by credits that reach a non-leading member only on the $\gamma_{\mathrm{model}}/M\approx0.7\%$ of rounds when it is sampled. The source notes that its committees need 75,000 to 350,000 rounds to stabilise after each shift. Our stabilised NB2 and NB3 take 251,000 and 219,000 rounds on average by the criterion above.
+
+Yet the information needed for faster selection is already computed. Every member updates its network for the played action on every round, which requires its prediction $f_{m,a_t}(x_t)$. Comparing that prediction with $r_t$ scores all $M$ members at once, with no importance weight.
+
+\section{The tracking committee}\label{sec:method}
+The tracking committee keeps the source's networks, grid and $\epsilon$-greedy action rule, and replaces the update and the selector.
+
+\paragraph{Unweighted member updates.} Every member takes the plain gradient step, Eq.~\eqref{eq:literal} with $p_t$ set to one, on its network for $a_t$.
+
+\paragraph{Loss-based weights with fixed share.} Each action $a$ has a weight vector $w_a$ on the simplex over members, initially uniform. Before the update on round $t$ we record each member's loss $\ell_{t,m}=(f_{m,a_t}(x_t)-r_t)^2$ and set
+\begin{align}
+v_m &= w_{a_t,m}\exp(-\beta\,\ell_{t,m}), &
+w_{a_t,m} &\leftarrow (1-\alpha)\frac{v_m}{\sum_j v_j}+\frac{\alpha}{M}.
+\label{eq:weights}
+\end{align}
+The first step is the exponentially weighted forecaster; the mixing step is fixed share~\cite{fixedshare}, which keeps every weight above $\alpha/M$ so that a member that becomes accurate after a change can regain mass within roughly $\log(M/\alpha)/\beta$ loss units instead of having to cancel an unbounded deficit. We use $\beta=4$ and $\alpha=10^{-3}$.
+
+\paragraph{Acting on the weighted mean.} The score of action $a$ is $s_t(a)=\sum_m w_{a,m}f_{m,a}(x_t)$ and the greedy action maximises it; exploration is unchanged ($\gamma=0.005$). Averaging removes the per-round sampling noise of EXP3 and lets several good members contribute.
+
+\paragraph{What is and is not guaranteed.} For losses in $[0,1]$ the weights in Eq.~\eqref{eq:weights} inherit the standard tracking bound on cumulative \emph{prediction} loss on the rounds an action is played, relative to any sequence of members with few switches~\cite{fixedshare,plg}. That is a statement about predicting the reward of played actions. It does not bound the regret of the resulting actions, since losses are observed on a policy-dependent subset of contexts. The empirical question is whether better-tracked predictions give better decisions.
+
+\paragraph{Cost.} Training cost is unchanged, since the source already updates all $M$ members. The weighted mean needs a forward pass through all $MK$ networks instead of $K$, which made our runs about four times slower than NB2. A \emph{leader} variant that scores each action with its highest-weight member has the source's cost; Section~\ref{sec:ablate} shows it retains most of the gain.
+
+\paragraph{Tuning.} The update variant, the forecaster rate $\beta\in\{1,4,16\}$ and the share $\alpha\in\{0,\allowbreak 10^{-4},\allowbreak 10^{-3},\allowbreak 10^{-2}\}$ were compared on one held-aside seed (seed 100), using the cheaper leader variant for most settings. Results were flat for $\beta\in\{1,4\}$ and any $\alpha>0$. Seeds 0 to 9 were then run once with the chosen values. The repository includes the tuning table.
+
+\input{results}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

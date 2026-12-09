@@ -1,0 +1,81 @@
+index,sample_id,model,split,read_value,review_note
+1,grade-school-math.dev.1394,mistralai/mistral-7b-chat,train,178,Treats a count of ducks as a count of all birds when solving the equation.
+2,grade-school-math.dev.5048,mistralai/mistral-7b-chat,train,24,
+3,grade-school-math.dev.5114,mistralai/mistral-7b-chat,train,48,
+4,grade-school-math.dev.1989,mistralai/mistral-7b-chat,train,138,Invents ingredient prices.
+5,grade-school-math.dev.4621,mistralai/mistral-7b-chat,train,108,Repeats 108 at the top and bottom despite contradictory arithmetic.
+6,grade-school-math.dev.3652,mistralai/mistral-7b-chat,train,56,
+7,grade-school-math.dev.3283,mistralai/mistral-7b-chat,train,3000,Concludes the suite exceeds the entire house.
+8,grade-school-math.dev.5961,mistralai/mistral-7b-chat,train,17,Rounds its result after misreading Thursday traffic.
+9,grade-school-math.dev.5437,mistralai/mistral-7b-chat,train,13,
+10,grade-school-math.dev.1196,mistralai/mistral-7b-chat,train,170,
+11,grade-school-math.dev.6786,mistralai/mistral-7b-chat,train,20,Reports elapsed years as final age.
+12,grade-school-math.dev.4469,mistralai/mistral-7b-chat,train,630,
+13,grade-school-math.dev.4969,mistralai/mistral-7b-chat,train,324,Miscalculates the fabric subtotal.
+14,grade-school-math.dev.2219,mistralai/mistral-7b-chat,train,245,Ends with a field larger than the farm.
+15,grade-school-math.dev.2030,mistralai/mistral-7b-chat,train,7,
+16,grade-school-math.dev.6263,mistralai/mistral-7b-chat,validation,142,
+17,grade-school-math.dev.3181,mistralai/mistral-7b-chat,validation,8,Treats the moving sheep as stationary.
+18,grade-school-math.dev.2372,mistralai/mistral-7b-chat,validation,175,
+19,grade-school-math.dev.531,mistralai/mistral-7b-chat,validation,10,Opens with 6 hours but gives 10 hours as the final total.
+20,grade-school-math.dev.7415,mistralai/mistral-7b-chat,validation,35,
+21,grade-school-math.dev.6645,WizardLM/WizardLM-13B-V1.2,train,9,
+22,grade-school-math.dev.167,WizardLM/WizardLM-13B-V1.2,train,320,Multiplies a per-minute price by a duration in hours.
+23,grade-school-math.dev.3566,WizardLM/WizardLM-13B-V1.2,train,30,
+24,grade-school-math.dev.1424,WizardLM/WizardLM-13B-V1.2,train,18,
+25,grade-school-math.dev.2519,WizardLM/WizardLM-13B-V1.2,train,4,
+26,grade-school-math.dev.3552,WizardLM/WizardLM-13B-V1.2,train,8640,
+27,grade-school-math.dev.2142,WizardLM/WizardLM-13B-V1.2,train,150,
+28,grade-school-math.dev.2806,WizardLM/WizardLM-13B-V1.2,train,6,
+29,grade-school-math.dev.4921,WizardLM/WizardLM-13B-V1.2,train,8,Omits the five-dollar bill.
+30,grade-school-math.dev.2582,WizardLM/WizardLM-13B-V1.2,train,28,
+31,grade-school-math.dev.6316,WizardLM/WizardLM-13B-V1.2,train,15525,
+32,grade-school-math.dev.1872,WizardLM/WizardLM-13B-V1.2,train,220,
+33,grade-school-math.dev.3281,WizardLM/WizardLM-13B-V1.2,train,16,
+34,grade-school-math.dev.3493,WizardLM/WizardLM-13B-V1.2,train,22,
+35,grade-school-math.dev.3337,WizardLM/WizardLM-13B-V1.2,train,17,
+36,grade-school-math.dev.4281,WizardLM/WizardLM-13B-V1.2,validation,50,
+37,grade-school-math.dev.3753,WizardLM/WizardLM-13B-V1.2,validation,201,
+38,grade-school-math.dev.6131,WizardLM/WizardLM-13B-V1.2,validation,264,Asserts 264 in the closing sentence after stating the total is unknown.
+39,grade-school-math.dev.6628,WizardLM/WizardLM-13B-V1.2,validation,36,
+40,grade-school-math.dev.432,WizardLM/WizardLM-13B-V1.2,validation,12,
+41,grade-school-math.dev.4695,claude-instant-v1,train,108,
+42,grade-school-math.dev.1679,claude-instant-v1,train,100000,
+43,grade-school-math.dev.5615,claude-instant-v1,train,9,
+44,grade-school-math.dev.2647,claude-instant-v1,train,40,
+45,grade-school-math.dev.99,claude-instant-v1,train,23,
+46,grade-school-math.dev.4763,claude-instant-v1,train,102,
+47,grade-school-math.dev.5190,claude-instant-v1,train,48,
+48,grade-school-math.dev.5350,claude-instant-v1,train,33,
+49,grade-school-math.dev.1732,claude-instant-v1,train,16,
+50,grade-school-math.dev.5453,claude-instant-v1,train,260,Uses a five-day work week although the question says every day.
+51,grade-school-math.dev.2862,claude-instant-v1,train,245,
+52,grade-school-math.dev.1064,claude-instant-v1,train,1140,
+53,grade-school-math.dev.2370,claude-instant-v1,train,200,
+54,grade-school-math.dev.403,claude-instant-v1,train,35,
+55,grade-school-math.dev.5572,claude-instant-v1,train,29,Divides 22 by 3 instead of solving for a third of the total.
+56,grade-school-math.dev.1015,claude-instant-v1,validation,4,
+57,grade-school-math.dev.2527,claude-instant-v1,validation,123,
+58,grade-school-math.dev.3348,claude-instant-v1,validation,80,
+59,grade-school-math.dev.1543,claude-instant-v1,validation,10,
+60,grade-school-math.dev.1007,claude-instant-v1,validation,18,
+61,grade-school-math.dev.2038,claude-v2,train,255,
+62,grade-school-math.dev.6218,claude-v2,train,4,
+63,grade-school-math.dev.7278,claude-v2,train,1512,
+64,grade-school-math.dev.830,claude-v2,train,30,
+65,grade-school-math.dev.662,claude-v2,train,175,
+66,grade-school-math.dev.5656,claude-v2,train,1330,
+67,grade-school-math.dev.5626,claude-v2,train,50,
+68,grade-school-math.dev.1903,claude-v2,train,450,
+69,grade-school-math.dev.4550,claude-v2,train,48,
+70,grade-school-math.dev.609,claude-v2,train,38,Counts the unspent money twice.
+71,grade-school-math.dev.4192,claude-v2,train,43,
+72,grade-school-math.dev.326,claude-v2,train,37,
+73,grade-school-math.dev.1159,claude-v2,train,285,
+74,grade-school-math.dev.4638,claude-v2,train,7,
+75,grade-school-math.dev.4318,claude-v2,train,51,
+76,grade-school-math.dev.304,claude-v2,validation,36,
+77,grade-school-math.dev.2227,claude-v2,validation,19,
+78,grade-school-math.dev.247,claude-v2,validation,27,
+79,grade-school-math.dev.4571,claude-v2,validation,108,
+80,grade-school-math.dev.3924,claude-v2,validation,7,

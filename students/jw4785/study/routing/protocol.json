@@ -1,0 +1,116 @@
+{
+ "description": "Prequential LLM routing on cached GSM8K outcomes for four models. No setting was tuned on these streams: committee, update, eta and share are carried over from the Forest tuning seed; epsilon and the D-UCB discount were fixed in advance.",
+ "rounds": 120000,
+ "interval": 40000,
+ "window": 1000,
+ "tail_rounds": 10000,
+ "conditions": {
+  "stationary": {
+   "stream": "routing_base",
+   "shift": "none"
+  },
+  "rotation": {
+   "stream": "routing_base",
+   "shift": "rotate"
+  },
+  "price": {
+   "stream": "routing_price",
+   "shift": "tables"
+  }
+ },
+ "common_args": "eps=0.05 gamma=0.1",
+ "committee": {
+  "widths": [
+   1,
+   5,
+   25,
+   50,
+   100
+  ],
+  "rates": [
+   0.01,
+   0.1,
+   1
+  ]
+ },
+ "seeds": {
+  "main": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "methods": {
+  "Fixed-Mistral": {
+   "args": "algo=fixed arm=0",
+   "seeds": "main"
+  },
+  "Fixed-WizardLM": {
+   "args": "algo=fixed arm=1",
+   "seeds": "main"
+  },
+  "Fixed-Instant": {
+   "args": "algo=fixed arm=2",
+   "seeds": "main"
+  },
+  "Fixed-v2": {
+   "args": "algo=fixed arm=3",
+   "seeds": "main"
+  },
+  "Uniform": {
+   "args": "algo=uniform",
+   "seeds": "main"
+  },
+  "D-UCB": {
+   "args": "algo=ducb discount=0.999 xi=0.6",
+   "seeds": "main"
+  },
+  "D-eps-greedy": {
+   "args": "algo=dgreedy discount=0.999",
+   "seeds": "main"
+  },
+  "LinUCB": {
+   "args": "algo=linucb alpha=1",
+   "seeds": "main"
+  },
+  "NB2-literal": {
+   "args": "algo=nb2 configs=GRID",
+   "seeds": "main"
+  },
+  "NB3-literal": {
+   "args": "algo=nb3 configs=GRID",
+   "seeds": "main"
+  },
+  "NB2": {
+   "args": "algo=nb2 clip=1 configs=GRID",
+   "seeds": "main"
+  },
+  "NB3": {
+   "args": "algo=nb3 clip=1 configs=GRID",
+   "seeds": "main"
+  },
+  "Tracking": {
+   "args": "algo=ltc act=mean scope=arm clip=1 eta=4 share=0.001 configs=GRID",
+   "seeds": "main"
+  },
+  "Tracking-no-share": {
+   "args": "algo=ltc act=mean scope=arm clip=1 eta=4 share=0 configs=GRID",
+   "seeds": "main"
+  },
+  "Tracking-leader": {
+   "args": "algo=ltc act=leader scope=arm clip=1 eta=4 share=0.001 configs=GRID",
+   "seeds": "main"
+  },
+  "Tracking-global": {
+   "args": "algo=ltc act=mean scope=global clip=1 eta=4 share=0.001 configs=GRID",
+   "seeds": "main"
+  }
+ }
+}

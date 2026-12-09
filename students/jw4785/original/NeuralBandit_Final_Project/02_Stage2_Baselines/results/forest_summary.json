@@ -1,0 +1,65 @@
+{
+  "stage": 2,
+  "scope": "Stationary pilot only; not full paper replication",
+  "train_questions": 50000,
+  "validation_questions": 20000,
+  "features": 94,
+  "actions": 7,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "test_evaluated": false,
+  "epochs": 1,
+  "protocol_differences": [
+    "Train-only quantile fit with disjoint row validation",
+    "50,000 training interactions, no looping",
+    "3 seeds, not original 10 runs",
+    "No drift experiment or 93% offline-reference regret",
+    "Only NB1 and LinUCB; NB2/NB3 pending"
+  ],
+  "aggregate_configurations": [
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_eps0.005",
+      "parameters": {
+        "epsilon": 0.005,
+        "hidden_size": 25,
+        "learning_rate": 0.01
+      },
+      "validation_accuracy_mean": 0.3431666666666667,
+      "validation_accuracy_seed_sd": 0.15519279407670106,
+      "train_online_accuracy_mean": 0.34331333333333336
+    },
+    {
+      "family": "NeuralBandit1",
+      "configuration": "NB1_eps0.1",
+      "parameters": {
+        "epsilon": 0.1,
+        "hidden_size": 25,
+        "learning_rate": 0.01
+      },
+      "validation_accuracy_mean": 0.6534333333333332,
+      "validation_accuracy_seed_sd": 0.00825323169027339,
+      "train_online_accuracy_mean": 0.5325733333333333
+    },
+    {
+      "family": "LinUCB",
+      "configuration": "LinUCB_alpha1",
+      "parameters": {
+        "alpha": 1.0
+      },
+      "validation_accuracy_mean": 0.7181000000000001,
+      "validation_accuracy_seed_sd": 0.00035000000000002493,
+      "train_online_accuracy_mean": 0.6867733333333333
+    }
+  ],
+  "baselines": {
+    "training_majority_action": 1,
+    "training_majority_original_class": 2,
+    "validation_majority_accuracy": 0.4858,
+    "uniform_random_expected_accuracy": 0.14285714285714285
+  },
+  "seconds": 69.82315731048584
+}

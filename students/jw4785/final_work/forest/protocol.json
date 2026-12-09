@@ -1,0 +1,16 @@
+{
+  "rounds": 1500000,
+  "window": 25000,
+  "drift_interval": 500000,
+  "seeds": [0, 1, 2],
+  "algorithms": ["NB1", "NB2", "NB3", "Banditron"],
+  "streams": ["stationary", "cyclic"],
+  "action_epsilon": 0.005,
+  "model_gamma": 0.1,
+  "nb1": [25, 0.01],
+  "committee": [[1, 0.01], [5, 0.01], [5, 0.1], [25, 0.01]],
+  "primary_metric": "Accuracy across the final 100000 online actions",
+  "training_stream": "Loop the shuffled training partition from a seeded random starting position, preserving order at wraparound",
+  "updates": "Selected-action neural gradients use the conditional action propensity given the sampled committee choices. NB3 assigns the shared reward to each independently sampled action selector (Algorithm 3, literal final line).",
+  "separation": "Evaluation is prequential. No Forest validation or test arrays enter this study."
+}

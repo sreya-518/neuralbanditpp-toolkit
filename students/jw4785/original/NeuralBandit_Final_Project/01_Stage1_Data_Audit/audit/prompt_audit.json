@@ -1,0 +1,140 @@
+{
+  "official_gsm8k_revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "official_files": {
+    "train": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl",
+      "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "bytes": 4166206
+    },
+    "test": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+      "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "bytes": 749738
+    }
+  },
+  "original_sizes": {
+    "train": 7473,
+    "test": 1319
+  },
+  "original_duplicate_questions": {
+    "train": 0,
+    "test": 0
+  },
+  "prompt_structure": {
+    "list:2": 7450
+  },
+  "prefixes": {
+    "unique": 1,
+    "frequency": [
+      7450
+    ],
+    "question_answer_demo_counts": {
+      "5": 7450
+    },
+    "prefix_sha256": {
+      "d87de50030ee2f22208dc7ae469ff6c6974ca864d09d7a1d85bd65e57c2ef5bd": 7450
+    }
+  },
+  "source_match_counts": {
+    "exact_train": 7450,
+    "index_agrees_train": 7450
+  },
+  "warnings": [],
+  "rows": 7450,
+  "unique_target_questions": 7450,
+  "normalized_unique_target_questions": 7450,
+  "duplicate_sample_ids": 0,
+  "missing_original_train_indices": [
+    1050,
+    1191,
+    1300,
+    1586,
+    1795,
+    1902,
+    2028,
+    2269,
+    2648,
+    2844,
+    3644,
+    3899,
+    3986,
+    4670,
+    4848,
+    4937,
+    5002,
+    5522,
+    6240,
+    6676,
+    6984,
+    7253,
+    7446
+  ],
+  "target_questions_equal_to_demo_questions": 0,
+  "demonstration_questions": {
+    "unique": 5,
+    "original_train_matches": 0,
+    "original_test_matches": 0
+  },
+  "notes": [
+    "0shot filename is retained as provenance; all inspected mathematical prompts include five fixed demonstration questions with answers.",
+    "Context can be extracted as ast.literal_eval(prompt)[1].strip() after asserting two string parts; keep original full prompt and unchanged cached costs for evaluation provenance.",
+    "Original GSM8K train mapping does not imply LLM pretraining contamination is absent. Router train/validation/test should be disjoint by question.",
+    "Numeric audit only checks unambiguous single-number responses; mismatches may reflect formatting/extraction rather than mathematical reasoning errors."
+  ],
+  "cached_response_audit_note": "Superseded: original preliminary plain-numeric audit incorrectly interpreted nonbinary fractional scores as Boolean labels. Those disagreement counts have been removed. No binary correctness consistency claim is made.",
+  "evaluator_source_audit": {
+    "source_repo": "https://github.com/withmartian/martian-evals",
+    "revision": "00377e7ccb1395af1a489bd54e17699b4474f22d",
+    "config_url": "https://github.com/withmartian/martian-evals/blob/00377e7ccb1395af1a489bd54e17699b4474f22d/evals/registry/evals/grade-school-math.yaml",
+    "config": {
+      "class": "evals.elsuite.modelgraded.classify:ModelBasedClassify",
+      "eval_type": "cot_classify",
+      "modelgraded_spec": "fact"
+    },
+    "fact_url": "https://github.com/withmartian/martian-evals/blob/00377e7ccb1395af1a489bd54e17699b4474f22d/evals/registry/modelgraded/fact.yaml",
+    "choice_meanings": {
+      "A": "submitted answer is subset and fully consistent",
+      "B": "submitted answer is superset and fully consistent",
+      "C": "same details",
+      "D": "disagreement",
+      "E": "differences do not matter factually"
+    },
+    "routerbench_converter_url": "https://github.com/withmartian/routerbench/blob/main/convertors/martian_evals_convertor.py",
+    "converter_fallback_formula": "1.0 - (ord(choice) - ord(\"A\")) / 4.0",
+    "fallback_scores": {
+      "A": 1.0,
+      "B": 0.75,
+      "C": 0.5,
+      "D": 0.25,
+      "E": 0.0
+    },
+    "conclusion": "Strong source explanation for observed fractional grid. Cannot certify exact historical scoring path without original raw logs. Scores should be described as cached benchmark scores, not binary correctness or a mean of four samples. Fact relation categories are not an ordinal scale of mathematical correctness."
+  },
+  "conservative_scoring_proposal": {
+    "purpose": "Create a clearly defined offline numeric-match subset without paid inference. Not a proof-correctness or semantic-equivalence metric.",
+    "rules": [
+      "Parse response with ast.literal_eval; require exactly one string response.",
+      "Normalize Unicode minus, markdown around answer cues, and valid thousands separators; Decimal exact equality. Never select a value by comparing to gold.",
+      "Use final nonempty paragraph for evaluation. First accept one unambiguous explicit final-answer marker immediately followed by a plain numeric value, optionally currency-prefixed or simple numeric boxed. If multiple answer markers disagree, abstain.",
+      "Otherwise accept exactly one distinct numeric value in final paragraph, excluding numbers that appear only as list or step markers.",
+      "Reject final paragraphs containing unsupported fractions, mixed numbers, exponent or scientific notation, incomplete numeric expressions, conflicting conclusions, or multiple distinct numerals without strong answer marker.",
+      "Explicit unit incompatibility should be flagged: cents/dollars and duration unit families. Ambiguous implicit units should be documented rather than silently converted.",
+      "Absence of numeric tokens is abstention except truly empty answer or explicit refusal. Spelled-out numerical answers must not silently become incorrect.",
+      "Use common-question subset with all four chosen arms parseable, and lock extraction/filter rules before final test analysis. Preserve all excluded records with rejection reasons."
+    ],
+    "coverage_before_edge_filters": {
+      "mistralai/mistral-7b-chat": 3580,
+      "WizardLM/WizardLM-13B-V1.2": 6460,
+      "claude-instant-v1": 6147,
+      "claude-v2": 6485
+    },
+    "risks": [
+      "Output-format filtering is post-response benchmark curation; a deployed router cannot determine common eligibility from question alone. State this explicitly.",
+      "Common-subset filtering may disproportionately drop difficult questions and weak-model errors; conditional accuracies can be inflated and model rankings can change.",
+      "Report retained rows per split, per-model parse coverage, rejection categories, and question-length/difficulty proxies for included versus excluded rows.",
+      "Results on this filtered subset cannot be claimed as full-GSM8K accuracy.",
+      "Gold exact numerical comparison still marks equivalent units or rounded answers differently, unless a separate general unit/tolerance policy is defined."
+    ],
+    "review_status": "Initial33response assistant spotcheck found two reward errors in unrestricted last-number method; conservative replacement still needs independent spotcheck."
+  }
+}

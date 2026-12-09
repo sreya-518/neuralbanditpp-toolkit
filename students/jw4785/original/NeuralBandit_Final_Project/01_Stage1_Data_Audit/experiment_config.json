@@ -1,0 +1,30 @@
+{
+  "track": 8,
+  "models": [
+    "mistralai/mistral-7b-chat",
+    "WizardLM/WizardLM-13B-V1.2",
+    "claude-instant-v1",
+    "claude-v2"
+  ],
+  "dataset": "RouterBench GSM8K filtered common subset",
+  "source_revision": "784021482c3f320c6619ed4b3bb3b41a21424fcb",
+  "split_seed": 42,
+  "split_fraction": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "context_fields": [
+    "question"
+  ],
+  "feedback_fields": [
+    "numeric_match",
+    "historical_cost_usd"
+  ],
+  "scorer": "conservative_numeric_final_match_v1",
+  "primary_questions": 4028,
+  "cost_normalization_cap_from_training": 0.013768,
+  "bounded_reward_formula": "(numeric_match + lambda * (1 - min(cost/cap,1))) / (1 + lambda)",
+  "feedback_protocol": "each interaction reveals only the selected action feedback; do not read other action columns",
+  "test_protocol": "question-disjoint internal holdout; no tuning on test; no official GSM8K-test cached outputs available"
+}

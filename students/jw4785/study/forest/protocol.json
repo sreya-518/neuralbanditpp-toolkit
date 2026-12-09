@@ -1,0 +1,179 @@
+{
+ "description": "Forest Covertype streams: reproduction of the source committees and the tracking committee.",
+ "rounds": 1500000,
+ "interval": 500000,
+ "window": 5000,
+ "conditions": {
+  "stationary": {
+   "stream": "forest",
+   "shift": "none"
+  },
+  "cyclic": {
+   "stream": "forest",
+   "shift": "rotate"
+  }
+ },
+ "common_args": "eps=0.005 gamma=0.1",
+ "committee": {
+  "widths": [
+   1,
+   5,
+   25,
+   50,
+   100
+  ],
+  "rates": [
+   0.01,
+   0.1,
+   1
+  ]
+ },
+ "seeds": {
+  "main": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ablation": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "tuning": [
+   100
+  ]
+ },
+ "reference_accuracy": 0.93,
+ "tuning": "Clipping level, eta and share were chosen on seed 100 only (see tuning.csv); seeds 0-9 were run once afterwards with the settings below.",
+ "methods": {
+  "Banditron": {
+   "args": "algo=banditron",
+   "seeds": "main"
+  },
+  "LinUCB": {
+   "args": "algo=linucb alpha=1",
+   "seeds": "main"
+  },
+  "NB1-literal": {
+   "args": "algo=nb1 configs=25:0.01",
+   "seeds": "main"
+  },
+  "NB2-literal": {
+   "args": "algo=nb2 configs=GRID",
+   "seeds": "main"
+  },
+  "NB3-literal": {
+   "args": "algo=nb3 configs=GRID",
+   "seeds": "main"
+  },
+  "NB2": {
+   "args": "algo=nb2 clip=1 configs=GRID",
+   "seeds": "main"
+  },
+  "NB3": {
+   "args": "algo=nb3 clip=1 configs=GRID",
+   "seeds": "main"
+  },
+  "Tracking": {
+   "args": "algo=ltc act=mean scope=arm clip=1 eta=4 share=0.001 configs=GRID",
+   "seeds": "main"
+  },
+  "NB2-fixed-share": {
+   "args": "algo=nb2 clip=1 share=0.001 configs=GRID",
+   "seeds": "ablation"
+  },
+  "NB3-fixed-share": {
+   "args": "algo=nb3 clip=1 share=0.001 configs=GRID",
+   "seeds": "ablation"
+  },
+  "Tracking-no-share": {
+   "args": "algo=ltc act=mean scope=arm clip=1 eta=4 share=0 configs=GRID",
+   "seeds": "ablation"
+  },
+  "Tracking-leader": {
+   "args": "algo=ltc act=leader scope=arm clip=1 eta=4 share=0.001 configs=GRID",
+   "seeds": "ablation"
+  },
+  "Tracking-sample": {
+   "args": "algo=ltc act=sample scope=arm clip=1 eta=4 share=0.001 configs=GRID",
+   "seeds": "ablation"
+  },
+  "Tracking-global": {
+   "args": "algo=ltc act=mean scope=global clip=1 eta=4 share=0.001 configs=GRID",
+   "seeds": "ablation"
+  },
+  "Tracking-clip0.05": {
+   "args": "algo=ltc act=leader scope=arm clip=0.05 eta=4 share=0.001 configs=GRID",
+   "seeds": "ablation"
+  },
+  "member-1-0.01": {
+   "args": "algo=nb1 clip=1 configs=1:0.01",
+   "seeds": "ablation"
+  },
+  "member-1-0.1": {
+   "args": "algo=nb1 clip=1 configs=1:0.1",
+   "seeds": "ablation"
+  },
+  "member-1-1": {
+   "args": "algo=nb1 clip=1 configs=1:1",
+   "seeds": "ablation"
+  },
+  "member-5-0.01": {
+   "args": "algo=nb1 clip=1 configs=5:0.01",
+   "seeds": "ablation"
+  },
+  "member-5-0.1": {
+   "args": "algo=nb1 clip=1 configs=5:0.1",
+   "seeds": "ablation"
+  },
+  "member-5-1": {
+   "args": "algo=nb1 clip=1 configs=5:1",
+   "seeds": "ablation"
+  },
+  "member-25-0.01": {
+   "args": "algo=nb1 clip=1 configs=25:0.01",
+   "seeds": "ablation"
+  },
+  "member-25-0.1": {
+   "args": "algo=nb1 clip=1 configs=25:0.1",
+   "seeds": "ablation"
+  },
+  "member-25-1": {
+   "args": "algo=nb1 clip=1 configs=25:1",
+   "seeds": "ablation"
+  },
+  "member-50-0.01": {
+   "args": "algo=nb1 clip=1 configs=50:0.01",
+   "seeds": "ablation"
+  },
+  "member-50-0.1": {
+   "args": "algo=nb1 clip=1 configs=50:0.1",
+   "seeds": "ablation"
+  },
+  "member-50-1": {
+   "args": "algo=nb1 clip=1 configs=50:1",
+   "seeds": "ablation"
+  },
+  "member-100-0.01": {
+   "args": "algo=nb1 clip=1 configs=100:0.01",
+   "seeds": "ablation"
+  },
+  "member-100-0.1": {
+   "args": "algo=nb1 clip=1 configs=100:0.1",
+   "seeds": "ablation"
+  },
+  "member-100-1": {
+   "args": "algo=nb1 clip=1 configs=100:1",
+   "seeds": "ablation"
+  }
+ }
+}
