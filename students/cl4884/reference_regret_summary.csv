@@ -1,0 +1,11 @@
+model,setting,runs,final_regret_mean,final_regret_std
+NeuralBandit2,stationary,10,564105.1,40675.21493612541
+NeuralBandit3,stationary,10,591490.5,38564.89224742571
+LinUCB,stationary,10,288818.4,1058.4823727078942
+CTS,stationary,10,300656.8,514.2076536877987
+Banditron,stationary,10,638083.9,12893.758295737085
+NeuralBandit2,label shifts,10,781540.5,32243.22959165226
+NeuralBandit3,label shifts,10,844636.0,51651.40698309518
+LinUCB,label shifts,10,931588.0,40746.73836981038
+CTS,label shifts,10,1028238.1,21862.53723940669
+Banditron,label shifts,10,766761.0,12186.567824179758
