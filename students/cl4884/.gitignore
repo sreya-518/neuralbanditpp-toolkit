@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.venv-1/
+.DS_Store
+*.npz
+*.log
+*.pt
+pilot_results/
+final_results/
