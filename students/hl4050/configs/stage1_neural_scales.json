@@ -1,0 +1,20 @@
+{
+  "nu": {
+    "ucb": 0.1,
+    "ts": 0.01
+  },
+  "criterion": "Sum of final regret over C0, C1 and seeds 0-2; lowest scale breaks ties",
+  "source": "results/stage1_g_tune.npz",
+  "summed_regrets": {
+    "ucb": {
+      "0.01": 3573644.0,
+      "0.1": 3367042.0,
+      "1.0": 3551988.0
+    },
+    "ts": {
+      "0.01": 3397283.0,
+      "0.1": 3446428.0,
+      "1.0": 3746724.0
+    }
+  }
+}

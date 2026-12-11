@@ -1,0 +1,7 @@
+method,rho,summed_regret
+Discounted LinUCB,0.999,1834004.0
+Discounted LinUCB,0.9999,1568183.0
+Discounted LinUCB,0.99999,2109254.0
+Random-feature ridge,0.999,2126425.0
+Random-feature ridge,0.9999,1659884.0
+Random-feature ridge,0.99999,2324463.0

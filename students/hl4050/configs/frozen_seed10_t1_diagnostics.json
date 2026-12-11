@@ -1,0 +1,179 @@
+{
+  "committee_tail_hits": 76984,
+  "horizon": 2500000,
+  "leader": 7,
+  "members": [
+    {
+      "hidden": 1,
+      "lifetime_selected": 16591,
+      "log_weight": 4118.8431353874175,
+      "member": 0,
+      "probability": 0.006666666666666667,
+      "step": 0.01,
+      "tail_greedy_hits": 30536,
+      "tail_selected": 657,
+      "weight": 0.0
+    },
+    {
+      "hidden": 1,
+      "lifetime_selected": 17015,
+      "log_weight": 7701.3440319959145,
+      "member": 1,
+      "probability": 0.006666666666666667,
+      "step": 0.1,
+      "tail_greedy_hits": 56619,
+      "tail_selected": 652,
+      "weight": 0.0
+    },
+    {
+      "hidden": 1,
+      "lifetime_selected": 16877,
+      "log_weight": 10616.613709510146,
+      "member": 2,
+      "probability": 0.006666666666666667,
+      "step": 1.0,
+      "tail_greedy_hits": 66094,
+      "tail_selected": 715,
+      "weight": 0.0
+    },
+    {
+      "hidden": 5,
+      "lifetime_selected": 16622,
+      "log_weight": 7532.331628094363,
+      "member": 3,
+      "probability": 0.006666666666666667,
+      "step": 0.01,
+      "tail_greedy_hits": 49187,
+      "tail_selected": 632,
+      "weight": 0.0
+    },
+    {
+      "hidden": 5,
+      "lifetime_selected": 16640,
+      "log_weight": 9834.671436558832,
+      "member": 4,
+      "probability": 0.006666666666666667,
+      "step": 0.1,
+      "tail_greedy_hits": 67207,
+      "tail_selected": 653,
+      "weight": 0.0
+    },
+    {
+      "hidden": 5,
+      "lifetime_selected": 16865,
+      "log_weight": 11117.407797019874,
+      "member": 5,
+      "probability": 0.006666666666666667,
+      "step": 1.0,
+      "tail_greedy_hits": 69674,
+      "tail_selected": 615,
+      "weight": 0.0
+    },
+    {
+      "hidden": 25,
+      "lifetime_selected": 16715,
+      "log_weight": 7871.435768977396,
+      "member": 6,
+      "probability": 0.006666666666666667,
+      "step": 0.01,
+      "tail_greedy_hits": 49837,
+      "tail_selected": 651,
+      "weight": 0.0
+    },
+    {
+      "hidden": 25,
+      "lifetime_selected": 2261064,
+      "log_weight": 12699.613051375185,
+      "member": 7,
+      "probability": 0.9066666666666667,
+      "step": 0.1,
+      "tail_greedy_hits": 78729,
+      "tail_selected": 90826,
+      "weight": 1.0
+    },
+    {
+      "hidden": 25,
+      "lifetime_selected": 17004,
+      "log_weight": 11223.026957012762,
+      "member": 8,
+      "probability": 0.006666666666666667,
+      "step": 1.0,
+      "tail_greedy_hits": 69663,
+      "tail_selected": 679,
+      "weight": 0.0
+    },
+    {
+      "hidden": 50,
+      "lifetime_selected": 16790,
+      "log_weight": 7689.826190702002,
+      "member": 9,
+      "probability": 0.006666666666666667,
+      "step": 0.01,
+      "tail_greedy_hits": 49852,
+      "tail_selected": 659,
+      "weight": 0.0
+    },
+    {
+      "hidden": 50,
+      "lifetime_selected": 16881,
+      "log_weight": 10738.259288441894,
+      "member": 10,
+      "probability": 0.006666666666666667,
+      "step": 0.1,
+      "tail_greedy_hits": 67928,
+      "tail_selected": 638,
+      "weight": 0.0
+    },
+    {
+      "hidden": 50,
+      "lifetime_selected": 17142,
+      "log_weight": 11304.134846212195,
+      "member": 11,
+      "probability": 0.006666666666666667,
+      "step": 1.0,
+      "tail_greedy_hits": 70098,
+      "tail_selected": 614,
+      "weight": 0.0
+    },
+    {
+      "hidden": 100,
+      "lifetime_selected": 16717,
+      "log_weight": 9735.09210218914,
+      "member": 12,
+      "probability": 0.006666666666666667,
+      "step": 0.01,
+      "tail_greedy_hits": 64651,
+      "tail_selected": 654,
+      "weight": 0.0
+    },
+    {
+      "hidden": 100,
+      "lifetime_selected": 20256,
+      "log_weight": 11091.876004928261,
+      "member": 13,
+      "probability": 0.006666666666666667,
+      "step": 0.1,
+      "tail_greedy_hits": 67494,
+      "tail_selected": 707,
+      "weight": 0.0
+    },
+    {
+      "hidden": 100,
+      "lifetime_selected": 16821,
+      "log_weight": 10508.294402180061,
+      "member": 14,
+      "probability": 0.006666666666666667,
+      "step": 1.0,
+      "tail_greedy_hits": 65536,
+      "tail_selected": 648,
+      "weight": 0.0
+    }
+  ],
+  "non_greedy_plays": 0,
+  "seed": 10,
+  "setting": "stationary",
+  "start": 372492,
+  "tail_rounds": 100000,
+  "total_reward": 1857760,
+  "variant": "T1"
+}
