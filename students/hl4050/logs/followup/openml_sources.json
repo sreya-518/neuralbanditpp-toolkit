@@ -1,0 +1,34 @@
+{
+  "letter": {
+    "openml_id": 6,
+    "version": 1,
+    "rows": 20000,
+    "arms": 26,
+    "raw_features": 16,
+    "loader_features": 17,
+    "shuffle_seed": 0,
+    "metadata_url": "https://openml.org/api/v1/json/data/6",
+    "data_url": "https://openml.org/data/v1/download/6/letter.arff",
+    "resolved_url": "https://openml.org/datasets/0000/0006/dataset_6.arff",
+    "arff_sha256": "a31f2d9ad119a53e182e7371d48981982dbb2b0a5e9f0aa7b73f373857b64e2e",
+    "arff_md5": "9d8a79dccd72f429b67b88387e994db8",
+    "cache": "data/openml_letter.npz",
+    "cache_sha256": "1d521338a70512eda9fa6d93e162a2e6dce59472d370fa3dc09b334a2ab8b946"
+  },
+  "pendigits": {
+    "openml_id": 32,
+    "version": 1,
+    "rows": 10992,
+    "arms": 10,
+    "raw_features": 16,
+    "loader_features": 17,
+    "shuffle_seed": 0,
+    "metadata_url": "https://openml.org/api/v1/json/data/32",
+    "data_url": "https://openml.org/data/v1/download/32/pendigits.arff",
+    "resolved_url": "https://openml.org/datasets/0000/0032/dataset_32.arff",
+    "arff_sha256": "5be0ce5f618a248a15e953bb63bd2c6bd99c1b9cdcd59c0a6abf06ae58758bca",
+    "arff_md5": "6e472ab352f3f62cc4087dc78eda8d3d",
+    "cache": "data/openml_pendigits.npz",
+    "cache_sha256": "77734daf99477535bbe0edb08e37bc248ea681bfd9a190da053ea9449c1229dd"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "configuration": 3,
+  "variant": "V3",
+  "parameters": {
+    "P": 10000,
+    "J": 8,
+    "R": 30,
+    "B": 512,
+    "tau": 0.14182966633220323,
+    "eps": 0.02,
+    "min_reward": 0.6666666666666666,
+    "second": true,
+    "vote_while_leading": true,
+    "share_live_only": false,
+    "recall_distance": true
+  }
+}

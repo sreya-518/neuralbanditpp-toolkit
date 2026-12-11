@@ -1,0 +1,9 @@
+{
+  "tau": 0.14182966633220323,
+  "same_p95": 0.1819262296435358,
+  "different_p05": 0.11690707216292298,
+  "overlap": true,
+  "same_pairs": 10792,
+  "different_pairs": 10680,
+  "mistakes": 3209
+}

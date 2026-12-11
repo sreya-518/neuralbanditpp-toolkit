@@ -1,0 +1,24 @@
+{
+  "source": "Allesiardo, Feraud, Bouneffouf (2014), Figure 1, read from the 754x280 image embedded in arXiv:1409.8191v1. One pixel is about 10.4 thousand regret units; values are accurate to about +-10 thousand. Readings taken exactly at a drift (0.5M, 1.0M, 1.5M, 2.0M in the drift panel) are biased upwards by up to about 20 thousand because the curve is steep right after a drift. The 2.5M value is a linear extrapolation of the 2.25M and 2.45M readings. In the stationary panel the LinUCB and CTS curves are hidden under the NB3 curve (the paper says their curves tend to be the same), so the three share one reading.",
+  "reference_accuracy": 0.93,
+  "times": [500000, 1000000, 1500000, 2000000, 2250000, 2450000, 2500000],
+  "regret_thousands": {
+    "stationary": {
+      "Banditron": [197, 380, 575, 741, 842, 905, 921],
+      "LinUCB": [null, null, 338, 433, 475, 527, 540],
+      "LinTS": [null, null, 338, 433, 475, 527, 540],
+      "NB2": [116, 220, 307, 381, 421, 452, 460],
+      "NB3": [null, null, 338, 433, 475, 527, 540]
+    },
+    "drift": {
+      "Banditron": [220, 447, 644, 862, 974, 1056, 1076],
+      "LinUCB": [null, null, 900, 1173, 1346, 1462, 1491],
+      "LinTS": [null, 526, null, 1254, 1448, 1552, 1578],
+      "NB2": [139, 272, 437, 607, 696, 753, 767],
+      "NB3": [null, null, 391, 532, 606, 659, 672]
+    }
+  },
+  "accuracy_last_100k": {
+    "stationary": {"Banditron": 0.57, "LinUCB": 0.72, "LinTS": 0.73, "NB3": 0.73, "NB2": 0.76}
+  }
+}
