@@ -1,0 +1,9 @@
+{
+  "split": "one class-stratified split, seed 2026; 20% of locations held out",
+  "fit": "quintile bins fit only on training locations",
+  "runs": "seeds 13-17, 2,000,000 training decisions, same split and seed-matched training streams",
+  "test": "frozen expected accuracy; exact averaging over EXP3 and action exploration",
+  "changing_labels": "freeze after round 2,000,000; test with last training label shift (3); no test updates",
+  "limits": "Earlier exploration and model tuning used the complete dataset, including locations later assigned to test; seeds do not vary the split. Five-seed t intervals are descriptive and not independent-test-split uncertainty.",
+  "split_sha256": "d302fa57ec59b85f9e58652a3be95b8098d3d428f19af5ff18cadba2b09f20c3"
+}
