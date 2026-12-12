@@ -1,0 +1,5 @@
+,"Correct out of 1,000",Overall accuracy,Last 250 rounds
+LLM-only,820,0.82,0.812
+LinUCB-only,435,0.435,0.496
+LLM + LinUCB,687,0.687,0.676
+NeuralBandit2,257,0.257,0.244

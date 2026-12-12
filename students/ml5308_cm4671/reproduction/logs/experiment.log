@@ -1,0 +1,20 @@
+(581012, 94) [211840 283301  35754   2747   9493  17367  20510]
+Smoke test passed
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+[Parallel(n_jobs=32)]: Done   8 tasks      | elapsed:    0.3s
+[Parallel(n_jobs=32)]: Done  26 out of  80 | elapsed:    0.4s remaining:    0.8s
+[Parallel(n_jobs=32)]: Done  35 out of  80 | elapsed:    0.4s remaining:    0.5s
+[Parallel(n_jobs=32)]: Done  44 out of  80 | elapsed:    0.4s remaining:    0.3s
+[Parallel(n_jobs=32)]: Done  53 out of  80 | elapsed:    0.4s remaining:    0.2s
+[Parallel(n_jobs=32)]: Done  62 out of  80 | elapsed:    0.5s remaining:    0.1s
+[Parallel(n_jobs=32)]: Done  71 out of  80 | elapsed:    0.5s remaining:    0.1s
+[Parallel(n_jobs=32)]: Done  80 out of  80 | elapsed:    0.5s finished
+   setting  model  accuracy  tail_accuracy    reward  oracle_regret
+Stationary    NB3  0.400345       0.399837 1000861.3      1499138.7
+     Drift    NB3  0.133098       0.018144  332744.1      2167255.9
+Stationary    NB2  0.614341       0.635739 1535852.5       964147.5
+     Drift    NB2  0.527555       0.559476 1318888.3      1181111.7
+Stationary    NB1  0.424675       0.424967 1061687.3      1438312.7
+     Drift    NB1  0.138457       0.011151  346143.4      2153856.6
+Stationary Random  0.142731       0.142687  356827.4      2143172.6
+     Drift Random  0.142876       0.143318  357189.0      2142811.0

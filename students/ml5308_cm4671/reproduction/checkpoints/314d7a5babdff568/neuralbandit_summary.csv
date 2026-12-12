@@ -1,0 +1,9 @@
+setting,model,accuracy,tail_accuracy,reward,oracle_regret
+Stationary,NB3,0.42455,0.42455,4245.5,5754.5
+Drift,NB3,0.2016,0.2016,2016.0,7984.0
+Stationary,NB2,0.459125,0.459125,4591.25,5408.75
+Drift,NB2,0.224275,0.224275,2242.75,7757.25
+Stationary,NB1,0.42805,0.42805,4280.5,5719.5
+Drift,NB1,0.2162,0.2162,2162.0,7838.0
+Stationary,Random,0.142275,0.142275,1422.75,8577.25
+Drift,Random,0.14405,0.14405,1440.5,8559.5

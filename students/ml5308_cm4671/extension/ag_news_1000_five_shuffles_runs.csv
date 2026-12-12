@@ -1,0 +1,21 @@
+shuffle_seed,method,overall_accuracy,last_250_accuracy
+101,LLM-only,0.82,0.808
+101,LinUCB-only,0.445,0.516
+101,LLM + LinUCB,0.704,0.688
+101,NeuralBandit2,0.244,0.256
+102,LLM-only,0.82,0.816
+102,LinUCB-only,0.448,0.488
+102,LLM + LinUCB,0.706,0.712
+102,NeuralBandit2,0.272,0.296
+103,LLM-only,0.82,0.86
+103,LinUCB-only,0.447,0.492
+103,LLM + LinUCB,0.704,0.728
+103,NeuralBandit2,0.263,0.28
+104,LLM-only,0.82,0.88
+104,LinUCB-only,0.433,0.516
+104,LLM + LinUCB,0.698,0.768
+104,NeuralBandit2,0.257,0.308
+105,LLM-only,0.82,0.808
+105,LinUCB-only,0.434,0.468
+105,LLM + LinUCB,0.711,0.684
+105,NeuralBandit2,0.253,0.228

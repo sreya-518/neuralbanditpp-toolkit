@@ -1,0 +1,25 @@
+{
+  "T": 2500000,
+  "drift": 500000,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "models": [
+    "LinUCB",
+    "CTS",
+    "Banditron"
+  ],
+  "alpha": 1.0,
+  "cts_v": 1.0,
+  "bandit_gamma": 0.1,
+  "source": "07c129423bd8387d83703c74589de430ebc1c167e97c315216cba6249e2cf6a7"
+}
