@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Covertype, $T{=}10^6$, $\gamma{=}0.005$. Accuracy (\%) over the final 100k rounds (\emph{Last}) and over all rounds (\emph{All}); for the changing stream \emph{Post} is accuracy in the 50k rounds after the class rotation. Mean $\pm$ 95\% CI over seeds. Published rows are taken from the stationary experiment in the original paper.}
+\label{tab:cover}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Stationary} & \multicolumn{3}{c}{Rotation at 500k} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Policy & Last & All & Last & All & Post \\
+\midrule
+Published NB2~\cite{allesiardo2014} & 76 & -- & -- & -- & -- \\
+Published LinUCB~\cite{allesiardo2014} & 72 & -- & -- & -- & -- \\
+\midrule
+NB2, conditional IPS$^{n=5}$ & $61.3 \pm 1.8$ & 57.2 & $57.0 \pm 4.2$ & 53.3 & 36.1 \\
+NB2, marginal IPS$^{n=5}$ & $67.8 \pm 0.9$ & 66.0 & $64.3 \pm 2.7$ & 62.6 & 41.5 \\
+LinUCB & $72.0 \pm 0.1$ & 71.7 & $63.0 \pm 3.3$ & 54.7 & 13.3 \\
+NB2, unweighted SGD & $78.8 \pm 0.3$ & 76.0 & $76.4 \pm 0.3$ & 73.1 & 51.4 \\
+\ours{} (ours) & $79.7 \pm 0.1$ & 77.0 & $77.5 \pm 0.1$ & 75.0 & 64.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

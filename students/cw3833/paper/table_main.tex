@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Synthetic cumulative pseudo-regret ($\downarrow$), mean $\pm$ 95\% CI over 20 held-out seeds, $T{=}12{,}000$. Bold: best neural committee. Linear rows are shown separately.}
+\label{tab:main}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Stationary & Abrupt & Gradual \\
+\midrule
+Random & $3073 \pm 76$ & $3069 \pm 76$ & $2847 \pm 66$ \\
+NeuralBandit1 & $1840 \pm 64$ & $2270 \pm 80$ & $2092 \pm 62$ \\
+NB2, conditional IPS & $2740 \pm 55$ & $2926 \pm 56$ & $2720 \pm 51$ \\
+NB2, unweighted SGD & $1824 \pm 69$ & $2201 \pm 68$ & $2040 \pm 52$ \\
+Uniform UA ($\beta{=}1$) & $1817 \pm 74$ & $2242 \pm 73$ & $2060 \pm 62$ \\
+Bootstrap TS & $2141 \pm 44$ & $2503 \pm 42$ & $2310 \pm 35$ \\
+Online diag. NeuralUCB & $1765 \pm 53$ & $2256 \pm 58$ & $2099 \pm 57$ \\
+Weighted mean + disagreement & $1675 \pm 76$ & $2057 \pm 76$ & $1904 \pm 68$ \\
+Loss-weighted mean & $1605 \pm 66$ & $2026 \pm 75$ & $1872 \pm 67$ \\
+Leader, slow forgetting & $1527 \pm 95$ & $1926 \pm 94$ & $1791 \pm 98$ \\
+\textbf{\ours{} (ours)} & $\mathbf{1515 \pm 65}$ & $\mathbf{1899 \pm 91}$ & $\mathbf{1753 \pm 82}$ \\
+\midrule
+LinUCB & $942 \pm 73$ & $1765 \pm 98$ & $1533 \pm 84$ \\
+Periodic-reset LinUCB & $1133 \pm 72$ & $1426 \pm 60$ & $1219 \pm 60$ \\
+\bottomrule
+\end{tabular}
+\end{table}

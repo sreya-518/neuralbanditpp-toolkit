@@ -1,0 +1,38 @@
+{
+  "dataset": "covertype",
+  "horizon": 1000000,
+  "environments": [
+    "stationary",
+    "abrupt"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "output": "results/reproduction_literal_ips",
+  "drift_interval": 500000,
+  "params": {
+    "epsilon": 0.005,
+    "gamma_model": 0.1,
+    "ips": false,
+    "temperature": 0.05,
+    "loss_rate": 0.003,
+    "weight_floor": 0.1
+  },
+  "methods": [
+    {
+      "method": "nb2",
+      "name": "nb2_ips",
+      "ips": true
+    },
+    {
+      "method": "nb2",
+      "name": "nb2_ips_marginal",
+      "ips": true,
+      "prop_mode": 2
+    }
+  ]
+}

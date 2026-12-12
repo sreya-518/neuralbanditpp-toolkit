@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Covertype component ablation, $T{=}300$k, rotation at 150k, 5 seeds. Accuracy (\%): all rounds, and the 15k rounds after the rotation (Post). Post-rotation intervals are wide with five seeds.}
+\label{tab:ablation}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Stat.\ All & Rot.\ All & Rot.\ Post \\
+\midrule
+NB2, IPS cap 10 & $71.4 \pm 0.9$ & $68.5 \pm 0.9$ & $50.5 \pm 11.0$ \\
+NB2, unweighted SGD & $72.4 \pm 0.3$ & $68.3 \pm 1.6$ & $42.6 \pm 11.5$ \\
+Weighted mean + disagreement & $71.9 \pm 0.1$ & $69.7 \pm 0.4$ & $55.2 \pm 8.8$ \\
+Loss-weighted mean & $72.1 \pm 0.1$ & $69.2 \pm 1.6$ & $48.3 \pm 14.8$ \\
+Leader, slow forgetting & $73.8 \pm 0.1$ & $67.8 \pm 4.1$ & $42.9 \pm 10.0$ \\
+\ours{} & $73.7 \pm 0.2$ & $71.8 \pm 0.2$ & $61.3 \pm 0.8$ \\
+\bottomrule
+\end{tabular}
+\end{table}

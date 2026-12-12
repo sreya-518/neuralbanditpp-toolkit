@@ -1,0 +1,11 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/31/covertype",
+  "raw_gzip_sha256": "614360d0257557dd1792834a85a1cdebfadc3c4f30b011d56afee7ffb5b15771",
+  "shape": [
+    581012,
+    55
+  ],
+  "encoding": "10 features x 5 quantile bins + 44 binary features",
+  "quantiles": "Full-feature, label-free transductive fit; same as reproduction convention.",
+  "ties": "right bin; duplicate edges retained to preserve 94 dimensions"
+}

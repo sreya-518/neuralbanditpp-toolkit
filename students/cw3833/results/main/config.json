@@ -1,0 +1,88 @@
+{
+  "dataset": "synthetic",
+  "horizon": 12000,
+  "environments": [
+    "stationary",
+    "abrupt",
+    "gradual"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "output": "results/main",
+  "params": {
+    "epsilon": 0.05,
+    "gamma_model": 0.1,
+    "ips": false,
+    "temperature": 0.05,
+    "loss_rate": 0.003,
+    "weight_floor": 0.1
+  },
+  "methods": [
+    "nb2",
+    {
+      "method": "nb2",
+      "name": "nb2_ips",
+      "ips": true
+    },
+    {
+      "method": "nb1"
+    },
+    {
+      "method": "ua",
+      "beta": 1.0
+    },
+    "leader",
+    {
+      "method": "leader",
+      "name": "leader_nofade",
+      "loss_rate": 1e-05
+    },
+    {
+      "method": "rwua",
+      "name": "rw_mean",
+      "beta": 0
+    },
+    {
+      "method": "rwua",
+      "name": "rwua",
+      "beta": 0.25
+    },
+    {
+      "method": "bootstrap_ts"
+    },
+    {
+      "method": "diag_neuralucb",
+      "alpha": 1.0
+    },
+    {
+      "method": "linucb",
+      "alpha": 2.0
+    },
+    {
+      "method": "reset_linucb",
+      "alpha": 1.0,
+      "reset_period": 4000
+    },
+    "random"
+  ]
+}

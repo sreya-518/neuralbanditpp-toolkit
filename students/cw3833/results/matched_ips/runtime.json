@@ -1,0 +1,8 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "workers": 4,
+  "cpu_count": 9,
+  "start_utc": "2026-12-02T00:20:32Z"
+}
