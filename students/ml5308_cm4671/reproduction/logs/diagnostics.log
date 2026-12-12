@@ -1,0 +1,22 @@
+(581012, 94) [211840 283301  35754   2747   9493  17367  20510]
+Output: /home/mtlmtl6789/neuralbandit/diagnostic_checkpoints/d88f70c52175e8d0 Workers: 18
+[Parallel(n_jobs=18)]: Using backend LokyBackend with 18 concurrent workers.
+[Parallel(n_jobs=18)]: Done   3 out of  18 | elapsed:    7.4s remaining:   37.0s
+[Parallel(n_jobs=18)]: Done   5 out of  18 | elapsed:    7.5s remaining:   19.6s
+[Parallel(n_jobs=18)]: Done   7 out of  18 | elapsed:   54.9s remaining:  1.4min
+[Parallel(n_jobs=18)]: Done   9 out of  18 | elapsed:   55.4s remaining:   55.4s
+[Parallel(n_jobs=18)]: Done  11 out of  18 | elapsed:   56.6s remaining:   36.0s
+[Parallel(n_jobs=18)]: Done  13 out of  18 | elapsed:  1.1min remaining:   26.4s
+[Parallel(n_jobs=18)]: Done  15 out of  18 | elapsed:  1.2min remaining:   13.9s
+[Parallel(n_jobs=18)]: Done  18 out of  18 | elapsed:  1.2min finished
+                  accuracy  accuracy_sd  ...        reward  oracle_regret
+model setting                            ...                             
+NB1   Drift       0.123773     0.053887  ...  12377.333333   87622.666667
+      Stationary  0.406170     0.069780  ...  40617.000000   59383.000000
+NB2   Drift       0.376270     0.035935  ...  37627.000000   62373.000000
+      Stationary  0.483467     0.020532  ...  48346.666667   51653.333333
+NB3   Drift       0.183320     0.008560  ...  18332.000000   81668.000000
+      Stationary  0.472183     0.016693  ...  47218.333333   52781.666667
+
+[6 rows x 6 columns]
+Wall seconds: 71.31516675600005

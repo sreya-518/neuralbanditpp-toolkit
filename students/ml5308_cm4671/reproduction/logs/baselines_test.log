@@ -1,0 +1,18 @@
+(581012, 94) [211840 283301  35754   2747   9493  17367  20510]
+Output: /home/mtlmtl6789/neuralbandit/baseline_checkpoints/50833a1c8e331058 Workers: 6
+[Parallel(n_jobs=6)]: Using backend LokyBackend with 6 concurrent workers.
+[Parallel(n_jobs=6)]: Done   2 out of   6 | elapsed:    0.3s remaining:    0.5s
+[Parallel(n_jobs=6)]: Done   3 out of   6 | elapsed:    0.4s remaining:    0.4s
+[Parallel(n_jobs=6)]: Done   4 out of   6 | elapsed:    0.4s remaining:    0.2s
+[Parallel(n_jobs=6)]: Done   6 out of   6 | elapsed:    0.4s finished
+                      accuracy  accuracy_sd  ...  reward  oracle_regret
+model     setting                            ...                       
+Banditron Drift         0.3846          NaN  ...  3846.0         6154.0
+          Stationary    0.4633          NaN  ...  4633.0         5367.0
+CTS       Drift         0.1942          NaN  ...  1942.0         8058.0
+          Stationary    0.4740          NaN  ...  4740.0         5260.0
+LinUCB    Drift         0.3402          NaN  ...  3402.0         6598.0
+          Stationary    0.6310          NaN  ...  6310.0         3690.0
+
+[6 rows x 6 columns]
+Wall seconds: 0.7171073360000264
