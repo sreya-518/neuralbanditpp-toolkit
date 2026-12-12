@@ -1,0 +1,68 @@
+{
+  "dataset": "synthetic",
+  "horizon": 12000,
+  "environments": [
+    "stationary",
+    "abrupt",
+    "gradual"
+  ],
+  "seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004
+  ],
+  "output": "results/validation_v2",
+  "params": {
+    "epsilon": 0.05,
+    "gamma_model": 0.1,
+    "ips": false,
+    "temperature": 0.05,
+    "loss_rate": 0.01,
+    "weight_floor": 0.1
+  },
+  "methods": [
+    "nb2",
+    {
+      "method": "nb2",
+      "name": "nb2_ips",
+      "ips": true
+    },
+    {
+      "method": "nb2",
+      "name": "nb2_cap",
+      "ips": true,
+      "ips_cap": 10
+    },
+    {
+      "method": "leader",
+      "name": "leader_lr0.003",
+      "loss_rate": 0.003
+    },
+    {
+      "method": "leader",
+      "name": "leader_lr0.01",
+      "loss_rate": 0.01
+    },
+    {
+      "method": "leader",
+      "name": "leader_lr0.03",
+      "loss_rate": 0.03
+    },
+    {
+      "method": "rwua",
+      "name": "rw_mean",
+      "beta": 0
+    },
+    {
+      "method": "rwua",
+      "name": "rwua",
+      "beta": 0.25
+    },
+    {
+      "method": "linucb",
+      "alpha": 2.0
+    }
+  ]
+}

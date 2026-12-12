@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\caption{Matched conditional IPS on synthetic streams. Entries are mean cumulative pseudo-regret over 20 pairs. Gain is the percentage reduction from NB2. Wins count seeds favoring the leader. Holm correction covers the three environments.}
+\label{tab:matched}
+\begin{tabular}{lrrrrr}
+\toprule
+Stream & NB2+IPS & DL+IPS & Gain & Wins & $p_{\rm Holm}$ \\
+\midrule
+Stationary & 2740 & 2542 & 7.22\% & 17/20 & 0.0006 \\
+Abrupt & 2926 & 2801 & 4.27\% & 17/20 & 0.0074 \\
+Gradual & 2720 & 2624 & 3.53\% & 15/20 & 0.0074 \\
+\bottomrule
+\end{tabular}
+\end{table}

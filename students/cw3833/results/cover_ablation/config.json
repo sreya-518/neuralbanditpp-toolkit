@@ -1,0 +1,50 @@
+{
+  "dataset": "covertype",
+  "horizon": 300000,
+  "environments": [
+    "stationary",
+    "abrupt"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "output": "results/cover_ablation",
+  "drift_interval": 150000,
+  "params": {
+    "epsilon": 0.005,
+    "gamma_model": 0.1,
+    "ips": false,
+    "temperature": 0.05,
+    "loss_rate": 0.003,
+    "weight_floor": 0.1
+  },
+  "methods": [
+    "nb2",
+    "leader",
+    {
+      "method": "leader",
+      "name": "leader_nofade",
+      "loss_rate": 1e-05
+    },
+    {
+      "method": "rwua",
+      "name": "rw_mean",
+      "beta": 0
+    },
+    {
+      "method": "rwua",
+      "name": "rwua",
+      "beta": 0.25
+    },
+    {
+      "method": "nb2",
+      "name": "nb2_cap",
+      "ips": true,
+      "ips_cap": 10
+    }
+  ]
+}

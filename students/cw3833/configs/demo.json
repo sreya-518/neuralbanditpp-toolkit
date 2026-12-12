@@ -1,0 +1,29 @@
+{
+  "dataset": "synthetic",
+  "horizon": 3000,
+  "environments": [
+    "stationary",
+    "abrupt"
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "output": "results/demo",
+  "params": {
+    "epsilon": 0.05,
+    "gamma_model": 0.1,
+    "ips": false,
+    "temperature": 0.05,
+    "loss_rate": 0.003,
+    "weight_floor": 0.1
+  },
+  "methods": [
+    "nb2",
+    "leader",
+    {
+      "method": "linucb",
+      "alpha": 2.0
+    }
+  ]
+}

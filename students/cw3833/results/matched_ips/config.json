@@ -1,0 +1,50 @@
+{
+  "dataset": "synthetic",
+  "horizon": 12000,
+  "environments": [
+    "stationary",
+    "abrupt",
+    "gradual"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "output": "results/matched_ips",
+  "params": {
+    "epsilon": 0.05,
+    "gamma_model": 0.1,
+    "ips": true,
+    "temperature": 0.05,
+    "loss_rate": 0.003,
+    "weight_floor": 0.1
+  },
+  "methods": [
+    {
+      "method": "nb2",
+      "name": "nb2_ips"
+    },
+    {
+      "method": "leader",
+      "name": "leader_ips"
+    }
+  ]
+}

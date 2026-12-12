@@ -1,0 +1,184 @@
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{amsmath,booktabs}
+% Use scalable fonts on installations without acmart's preferred font packages.
+\makeatletter
+\if@ACM@newfonts\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\makeatother
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\settopmatter{printacmref=false,printfolios=true}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ours}{DL-Committee}
+\input{auto_results.tex}
+\title[Discounted-Loss Selection for Neural Bandit Committees]{Discounted-Loss Selection for Neural Bandit Committees: Revisiting NeuralBandit2 under Concept Drift}
+\author{Changrong Wu}
+\hypersetup{pdfauthor={Changrong Wu}}
+\setlength{\emergencystretch}{1em}
+
+\begin{document}
+\begin{abstract}
+NeuralBandit2 uses EXP3 to choose a member of a neural committee for each contextual-bandit decision. We revisit its Covertype experiment over one million rounds. Our implementation of the published inverse-propensity update reaches \RepLitStat\% accuracy over the final 100,000 stationary rounds. An unweighted stochastic-gradient variant reaches \RepNBStat\%, and LinUCB reaches \RepLinStat\%, recovering the published ordering (76\% and 72\%). We then replace EXP3 with \ours{}. After each decision, every member can score its prediction for the action taken. The member with the lowest discounted squared prediction error chooses the next action. With both selectors using unweighted training, the leader reduces cumulative Covertype errors by \RepStatRegretVsNB\% on a stationary stream and \RepAbrRegretVsNB\% under one class rotation. Accuracy over the first 50,000 rounds after rotation rises from \RepNBAbrPost\% to \RepOursAbrPost\%. A separate experiment retains inverse-propensity training for both selectors and finds a \MatchedGradGain--\MatchedStatGain\% reduction in cumulative pseudo-regret across three synthetic streams. Linear methods achieve lower regret on these short streams. The advantage of the new selector is clearest when compared with a neural committee trained under the same update rule.
+\end{abstract}
+\ccsdesc[500]{Computing methodologies~Online learning settings}
+\keywords{contextual bandits, neural networks, model selection, EXP3, concept drift, reproducibility}
+\maketitle
+
+\section{Introduction}
+Online recommenders, ad servers and other web systems repeatedly choose an action after observing a context and see feedback only for the action they took. Neural reward models are attractive here but bring a model-selection problem: the right width and learning rate are unknown in advance and may change when the environment changes. Allesiardo, F\'eraud and Bouneffouf~\cite{allesiardo2014} address this with a \emph{committee}: NeuralBandit2 (NB2) trains fifteen networks of different widths and learning rates in parallel and uses EXP3~\cite{auer2002} to decide which one chooses the action. On Covertype it reports 76\% accuracy, ahead of LinUCB at 72\%.
+
+This paper makes three contributions.
+
+\textbf{(1) A targeted reproduction of NeuralBandit2.} We implement the network update, the fifteen-member grid and the EXP3 selector described by Allesiardo et al.~\cite{allesiardo2014}. Applying conditional inverse-propensity weighting yields \RepLitStat\% stationary final-window accuracy. Unweighted training raises accuracy to \RepNBStat\%, 2.79 percentage points above the published 76\%. LinUCB reaches \RepLinStat\%. Our one-million-round experiment covers one class rotation and recovers the stationary ranking under this change in training.
+
+\textbf{(2) A feedback signal for choosing the acting member.} All members train on the same observation $(x_t,a_t,r_t)$. Each therefore has a measurable prediction error for $a_t$. EXP3 instead credits the sampled member with the observed reward. This distinction motivates a practical question. Can an error measured for every member improve the choice of which member acts next?
+
+\textbf{(3) A controlled comparison of committee selectors.} \ours{} selects a member by its discounted prediction error. We evaluate it under stationary rewards, abrupt rotations and gradual drift. We compare selectors with identical network training and separately vary forgetting, aggregation and disagreement-based exploration. A dedicated matched-IPS experiment tests whether the selector still helps when both committees retain the published weighting rule.
+
+\section{Background and Related Work}
+At round $t$ a learner observes $x_t\in\R^d$, chooses $a_t\in\{1,\dots,K\}$ and receives only $r_t(a_t)\in[0,1]$. For synthetic environments with known conditional means $\mu_t(x,a)$, dynamic pseudo-regret is $R_T=\sum_t[\max_a\mu_t(x_t,a)-\mu_t(x_t,a_t)]$. On Covertype, the evaluation uses the correct class of each observation as an oracle. Its cumulative error is $T-\sum_t r_t$, the number of incorrect actions.
+
+LinUCB~\cite{li2010} uses ridge regression with a confidence bonus. NeuralUCB~\cite{zhou2020} derives bonuses from network gradients. Deep ensembles~\cite{lakshminarayanan2017} and bootstrapped networks~\cite{osband2016} use disagreement among models as uncertainty, and Riquelme et al.~\cite{riquelme2018} show that such estimates must be tested inside sequential decisions. For drift, discounted LinUCB~\cite{russac2019} forgets old data. Our selection rule draws on prediction with expert advice: when all experts' losses are observed, Hedge~\cite{freund1997} attains regret $O(\sqrt{T\log M})$ against the best of $M$ experts, whereas EXP3 under bandit feedback has $O(\sqrt{TM\log M})$~\cite{auer2002,cesabianchi2006}; tracking a changing best expert calls for discounting or weight sharing~\cite{herbster1998}. We use these results as motivation only and do not claim a new bound.
+
+\section{Reproducing NeuralBandit}\label{sec:repro}
+\subsection{Original method}
+\textbf{NeuralBandit1 (NB1)} assigns a separate network to each action. For an input of dimension $d$ and a hidden layer of width $C$, the network has $dC+C$ weights and no biases. Its predicted reward is
+\[
+  f_a(x)=\sigma\bigl(v_a^\top\sigma(W_a x)\bigr).
+\]
+Weights start uniformly in $[-0.5,0.5]$. The network acts $\gamma$-greedily according to
+\begin{equation}
+p_t(a)=(1-\gamma)\ind\{a=\arg\max_bf_b(x_t)\}+\gamma/K,
+\end{equation}
+and backpropagates the squared error of the played action. The paper scales the update by $\ind\{a_t=a\}/p_t(a)$ so that its expectation equals the full-information gradient.
+
+\textbf{NeuralBandit2 (NB2)} runs $M=15$ NB1 instances (widths $\{1,5,25,50,100\}\times$ rates $\{0.01,0.1,1\}$). Each round EXP3 samples a member $m_t$ with probability $P(m)=(1-\gamma_{\mathrm{m}})w_m/\sum_iw_i+\gamma_{\mathrm{m}}/M$, that member chooses $a_t$, and \emph{all} members update their network for $a_t$. The sampled member receives the EXP3 update
+\[
+ w_{m_t}\gets w_{m_t}\exp\!\left(\frac{\gamma_{\mathrm m}\,r_t}{M P(m_t)}\right),
+ \qquad \gamma_{\mathrm m}=0.1.
+\]
+
+\textbf{Protocol.} Covertype~\cite{covertype} contains 581,012 observations and seven classes. Five equal-frequency bins for each of ten continuous attributes and the 44 existing binary attributes yield 94 features. We use the full feature matrix to set the bin edges, without using labels. Each seed shuffles the observations, chooses a random starting offset and replays that order in a loop. The reward is one for the correct class. We use $\gamma=0.005$ and report accuracy over the final 100,000 rounds to compare with the original stationary result. The original Figure~1 spans multiple rotations, one every 500,000 rounds, and computes regret against an offline classifier with 93\% accuracy~\cite{allesiardo2014}. Our shorter $T=10^6$ stream has one rotation at 500,000. Our Covertype regret percentages use cumulative errors relative to a perfect per-round class oracle. These choices allow comparisons among our policies. The absolute regret curves use different comparators in the two studies.
+
+\subsection{Sensitivity to inverse-propensity weighting}
+In the first implementation, the network gradient for the selected action is divided by its probability conditional on the acting EXP3 member. A non-greedy action has probability $\gamma/K=0.005/7$, so its gradient multiplier is 1,400. Such updates can move a sigmoid into a region with a small derivative. We also evaluate a second convention that divides by the marginal action probability summed over the EXP3 member distribution. Table~\ref{tab:cover} reports \RepLitStat\% and \RepMargStat\% stationary final-window accuracy for the conditional and marginal conventions, respectively. These measurements establish sensitivity to the update rule. We did not directly measure hidden-unit saturation across runs.
+
+As a development check, a width-25 network trained with all class rewards reached about 78\% accuracy in the final window after 300,000 rounds on seed 0. Bandit learners receive only the reward of the selected class. Removing the inverse-propensity multiplier from the bandit update gives NB2 \RepNBStat$\pm$\RepNBStatCI\% final-window accuracy, compared with the published 76\%. LinUCB ($\alpha=1$) reaches \RepLinStat$\pm$\RepLinStatCI\%, compared with 72\%. The unweighted variant recovers the ordering. Its all-round average of about 76\% uses a different window from the published 76\%.
+
+We use the label \emph{NB2, unweighted SGD} wherever this variant appears. The network architecture and EXP3 selector are preserved. The conditional- and marginal-IPS runs document outcomes when inverse-propensity scaling is retained. The original authors' implementation was unavailable to us, so these experiments cannot determine which numerical choices produced their reported accuracy.
+
+\input{table_cover.tex}
+\begin{figure}[t]
+ \centering\includegraphics[width=\columnwidth]{figures/reproduction_accuracy.pdf}
+ \caption{Covertype accuracy in non-overlapping blocks of 20,000 rounds. Bands are 95\% seed intervals. The left dotted line marks the original stationary NB2 final-window accuracy. The right dashed line marks the rotation.}
+ \Description{Two one-million-round streams. The stationary panel shows the published 76 percent reference. The panel with a rotation at 500,000 shows that the discounted-loss leader recovers faster than unweighted NB2.}
+ \label{fig:repro}
+\end{figure}
+
+\section{Feedback available to the selector}
+NB2 learns reward functions and chooses which of those functions determines the next action. After selecting $a_t$, it sees one reward $r_t(a_t)$. Every member $m$ has a prediction for that same action, so $(f_{m,a_t}(x_t)-r_t(a_t))^2$ is observable for all $m$. The reward that a different member would have obtained by choosing a different action remains unknown. This distinction makes prediction error a feasible surrogate for member selection. It also limits how the resulting scores can be interpreted.
+
+EXP3 weights accumulate the rewards obtained when each member acts. A model favored before a change may retain a large weight while the stream changes. Allesiardo et al.~\cite{allesiardo2014} report that their model-selection algorithms took roughly 75,000 to 350,000 rounds to stabilize after changes. Several mechanisms can contribute to that delay, including relearning the network weights. We compare selectors that share a network update to study their joint effect on decisions and recovery. We also test an exploration bonus based on disagreement among members.
+
+\section{The discounted-loss leader}
+\ours{} retains NB2's committee, action exploration rate and per-action network update. We compare it with EXP3 under two matched training rules. The main experiments use unweighted SGD for both selectors. In the additional synthetic experiment both use conditional IPS. Member selection always uses the unweighted squared error on the action played. Each member carries a discounted loss
+\begin{equation}
+L_{m,t}=(1-\rho)L_{m,t-1}+\rho\,\bigl(f_{m,a_t}(x_t)-r_t\bigr)^2,\qquad L_{m,0}=0,
+\label{eq:loss}
+\end{equation}
+computed from predictions made \emph{before} the update. The acting member is $m_t^\star=\arg\min_mL_{m,t-1}$, and the action is $\gamma$-greedy with respect to $f_{m_t^\star}$. The forgetting rate $\rho$ sets an effective memory of about $1/\rho$ observations.
+
+\begin{algorithm}[t]
+\caption{\ours{} (discounted-loss leader committee)}\label{alg:ours}
+\small\raggedright
+\textbf{Inputs.} Member networks, learning rates $\eta_m$, exploration rate $\gamma$, forgetting rate $\rho$.\\
+\textbf{Initialize.} Set every $L_m$ to zero.\\
+\textbf{For each context $x_t$}
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item Choose $m^\star=\arg\min_m L_m$. Let $\hat a$ maximize $f_{m^\star,a}(x_t)$.
+\item Play $\hat a$ with probability $1-\gamma$, otherwise sample an action uniformly. Observe $r_t$.
+\item For every member store $u_m=f_{m,a_t}(x_t)$ before updating any weights.
+\item Set $L_m\gets(1-\rho)L_m+\rho(u_m-r_t)^2$ for every member.
+\item Train each member's network for $a_t$ using its gradient of $\tfrac12(u_m-r_t)^2$. In the matched-IPS experiment divide the step by $p_t(a_t\mid m^\star)$.
+\end{enumerate}
+\end{algorithm}
+
+\textbf{What discounting changes.} An observation $k$ rounds old has weight proportional to $(1-\rho)^k$. With $\rho=0.003$, the characteristic memory is approximately 333 observations and the weight halves after about 231 rounds. This is the selector's memory. The time needed to recover accuracy also depends on how quickly members learn the new reward mapping. Section~\ref{sec:ablation} tests the contribution of the memory setting separately.
+
+\textbf{Caveats.} Losses are measured on the behavior policy's action distribution, so they are not unbiased estimates of each member's quality on all actions. A member whose preferred action is rarely played is judged mostly on others' choices. The hard argmin can switch abruptly. We test a soft alternative (a loss-weighted mean of all members) in the ablations.
+
+\textbf{Cost.} The network update already requires each member's prediction for the played action. Updating the loss scores and finding their minimum adds $O(M)$ scalar operations and stores $M$ loss values. The code evaluates all members on all actions for both selectors. A deployment can evaluate the leader on all actions first and evaluate the other members only for the action that is played.
+
+\section{Experimental Setup}
+\textbf{Covertype.} The million-round experiment uses \RepNSeeds{} seeds for unweighted NB2, \ours{} and LinUCB, and five seeds for each IPS version of NB2. A component ablation uses $T=300{,}000$, a rotation at 150,000 and five seeds. The former measures the first 50,000 rounds after rotation. The latter measures the first 15,000.
+
+\textbf{Synthetic streams.} Contexts $x_t\sim\mathrm{Unif}[-1,1]^8$ plus a constant feature; four actions with Bernoulli rewards whose means $0.1+0.8\sigma(2z)$ combine a random linear term and a sinusoidal interaction, $z_a=x^\top\theta_a/\sqrt8+1.5\sin(2.5x_1+\pi a/2)x_2$. \emph{Stationary}; \emph{abrupt}: the mean vector shifts cyclically by one action at $T/2$; \emph{gradual}: it interpolates to the shifted means over $[T/3,2T/3]$. $T=12{,}000$, $\gamma=0.05$, 20 held-out seeds (0--19). All policies of a seed see identical contexts and potential rewards.
+
+\textbf{Baselines.} We compare NB1 (width 25, rate 0.1), NB2 with unweighted or IPS updates, uniform averaging with a disagreement bonus ($\beta=1$), and a discounted-loss-weighted mean. The latter assigns weights proportional to $\exp(-L_m/\tau)$ with $\tau=0.05$ and a 10\% uniform floor. We test it with $\beta=0$ and $0.25$. Additional comparators are bootstrap Thompson sampling, a one-step diagonal-gradient NeuralUCB approximation, LinUCB ($\alpha=2$ for synthetic data and 1 for Covertype), a periodically reset LinUCB ($\alpha=1$, reset every 4,000 rounds), and random actions. The reset schedule is fixed independently of the change point.
+
+\textbf{Parameter selection and seed reuse.} We compared three rates ($0.003$, $0.01$, $0.03$) using mean cumulative pseudo-regret across environments on synthetic validation seeds 10000--10004. The selected value, 0.003, was fixed for all streams. Covertype seed 0 also informed development during a 300,000-round run. The main Covertype results include it, and Section~\ref{sec:cover-results} gives the comparison after excluding it. The matched-IPS synthetic comparison was added subsequently on the same 20 evaluation seeds, with the existing hyperparameters.
+
+\textbf{Statistics.} The seed is the unit of replication. We use 95\% Student-$t$ intervals over seeds and two-sided paired $t$ tests across policies on the same stream. Holm adjustments are computed within each suite and metric across all comparisons and environments in that family. The additional matched-IPS regret comparison has its own family of three environments. A win counts a seed with a strictly favorable difference.
+
+\section{Results}
+\subsection{Covertype}\label{sec:cover-results}
+On the stationary stream, \ours{} reaches \RepOursStat\% final-window accuracy and unweighted NB2 reaches \RepNBStat\%. The leader makes \RepStatRegretVsNB\% fewer cumulative errors ($p_{\mathrm{Holm}}$\RepStatRegretVsNBP, \RepStatRegretVsNBWins/\RepNSeeds{} seeds). Over the first 50,000 rounds after rotation, accuracy rises from \RepNBAbrPost\% for unweighted NB2 to \RepOursAbrPost\% for the leader (\RepAbrPostVsNBWins/\RepNSeeds{} seeds, $p_{\mathrm{Holm}}$\RepAbrPostVsNBP). Across the entire changing stream cumulative errors fall by \RepAbrRegretVsNB\%. Excluding development seed 0 gives \CoverExcludedNB\% and \CoverExcludedLeader\% post-rotation accuracy, respectively, with the leader ahead on \CoverExcludedWins/\CoverExcludedN{} seeds. LinUCB attains \RepLinAbrPost\% in this post-rotation window and \RepLinAbr\% in the final 100,000 rounds.
+
+\input{table_ablation.tex}
+Table~\ref{tab:ablation} separates the components on shorter runs. The standard leader reaches \AblleaderPost\% accuracy in the post-rotation window, compared with \AblleadernofadePost\% for the slow-forgetting leader ($\rho=10^{-5}$) and \AblnbtwoPost\% for unweighted NB2. The direct paired comparison between the two leaders gives $p_{\rm Holm}=\CoverSlowPHolm$ for this window. Faster forgetting improved mean accuracy on five seeds, with considerable uncertainty about its independent contribution. Adding disagreement to the weighted mean raises its post-rotation mean from \AblrwmeanPost\% to \AblrwuaPost\%. The wide intervals make the size of that effect difficult to estimate. Capping the IPS multiplier at 10 gives \AblnbtwocapPost\% in the same window.
+
+\subsection{Synthetic streams}
+\input{table_main.tex}
+\begin{figure*}[t]
+ \centering\includegraphics[width=\textwidth]{figures/main_regret.pdf}
+ \caption{Synthetic cumulative pseudo-regret, 20 paired seeds, 95\% bands. Dashed: abrupt change; gray: gradual interpolation.}
+ \Description{Three panels of cumulative regret. Our method is below NeuralBandit2 and the other neural committees in every environment; LinUCB and reset LinUCB are lower still.}
+ \label{fig:main}
+\end{figure*}
+Against unweighted NB2, \ours{} reduces pseudo-regret by \SynStatVsNB\%, \SynAbrVsNB\% and \SynGradVsNB\% in the stationary, abrupt and gradual environments, respectively. It improves on every one of the 20 paired seeds in each setting (Holm-adjusted $p<0.001$ throughout). Its means are lower than those of the tested neural committees, bootstrap Thompson sampling and diagonal NeuralUCB (Table~\ref{tab:main}, Figure~\ref{fig:main}).
+
+LinUCB and reset LinUCB have lower mean regret on all three 12,000-round streams. Each reward function includes a linear term and the reward is noisy. The longer, seven-class Covertype task favors the neural committees. Differences in horizon, reward noise and feature distributions occur together, so the cross-dataset comparison cannot identify a single reason for the reversal.
+
+\subsection{Holding IPS training fixed}
+\input{table_matched.tex}
+Does changing the selector help when the published gradient weighting is retained? Both policies in Table~\ref{tab:matched} use identical initial network weights, the same exploration rate and the same conditional-IPS convention. They see the same exogenous contexts and potential rewards for a given seed. Different actions lead to different observed rewards and subsequent training histories. The leader reduces mean regret by \MatchedStatGain\%, \MatchedAbrGain\% and \MatchedGradGain\%, respectively. The effects are smaller than the corresponding gains with unweighted SGD. This diagnostic supports a selector effect under both update rules on the tested synthetic streams. A matched-IPS comparison on Covertype remains open.
+
+\subsection{Ablations and sensitivity}\label{sec:ablation}
+\begin{figure}[t]
+ \centering\includegraphics[width=.95\columnwidth]{figures/ablation_bars.pdf}
+ \caption{Synthetic component ablation: regret averaged over the three environments within each seed, 95\% CI over 20 seeds.}
+ \Description{Horizontal bar chart. Conditional-IPS NB2 is worst; NB2, uniform UA and weighted mean with disagreement bonus are intermediate; the leader variants are best.}
+ \label{fig:ablation}
+\end{figure}
+\textbf{Disagreement bonus.} Adding the disagreement bonus to the loss-weighted mean increases mean synthetic regret in all three environments (Figure~\ref{fig:ablation}). The five-seed Covertype post-rotation ablation shows a favorable mean for the bonus. Committee spread can reflect different model capacities as well as limited observations, which may explain why it was an inconsistent exploration signal here.
+
+\textbf{Hard leader and weighted mean.} Selecting one leader reduces mean regret relative to using loss-weighted predictions by \SynStatVsMean\% on the stationary stream, \SynAbrVsMean\% under abrupt change and \SynGradVsMean\% under gradual change. Averaging gives weaker members a continuing influence on the action ranking.
+
+\textbf{Forgetting.} The standard leader improves on slow forgetting ($\rho=10^{-5}$) by \SynStatVsNoFade\%, \SynAbrVsNoFade\% and \SynGradVsNoFade\% on the short synthetic streams. The paired tests for these differences do not reach the 5\% threshold after Holm correction. Figure~\ref{fig:sens} shows similar regret between $\rho=0.001$ and $0.01$ and higher regret at the largest tested settings. The larger descriptive Covertype post-rotation difference is reported separately in Table~\ref{tab:ablation}.
+
+\textbf{Committee size.} Figure~\ref{fig:sens} varies the number of widths and learning rates available to the selectors. Their mean regrets are close in the small committees. They separate more clearly at 9 and 15 members. Changing the subset also changes which widths and rates are available. The plot therefore describes these specific nested grids.
+
+\begin{figure}[t]
+ \centering\includegraphics[width=\columnwidth]{figures/sensitivity.pdf}
+ \caption{Sensitivity on 10 synthetic seeds (environment-averaged regret). Left: forgetting rate. Right: committee size for \ours{} and NB2 (nested evenly spaced subsets of the 15-member grid).}
+ \Description{Left: regret rises as the forgetting rate increases beyond 0.01. Right: both improve with committee size up to five members; beyond that our method keeps improving while NB2 stalls.}
+ \label{fig:sens}
+\end{figure}
+
+\section{Reproducibility}
+The project provides the complete processed Covertype input, its provenance, all seven experiment configurations, per-seed action/reward/regret traces, and the scripts for the figures and tables. Running \texttt{make test} checks backpropagation against finite differences, the C update against a NumPy reference, and that unplayed actions are left untouched. Other tests exercise deterministic streams, the gradient identity for IPS and independence from counterfactual means in the tested selectors. \texttt{make all} runs all seven suites, including validation and matched IPS. \texttt{make analyze} regenerates the summaries, Holm comparisons, figures, tables and numerical macros. Existing trajectories can be used directly for analysis. The README explains how to run the simulations afresh. The notebook includes a short live experiment and reads the published result tables.
+
+\section{Limitations}
+The target paper's implementation was unavailable for direct comparison. The final-window accuracy for importance-weighted NB2 differs materially from its published value, and the unweighted variant recovers the ordering under a shorter protocol. We studied one Covertype rotation and did not reimplement NB3, Banditron or contextual Thompson sampling from the original comparison. NB3 is particularly relevant because the original study reported better robustness under repeated drift. Covertype converts static labels to deterministic rewards. The synthetic reward functions cover only a modest range of nonlinearities. Losses for model selection are observed on the current policy's actions, and there is no regret guarantee here for the induced decision policy. The NeuralUCB comparator uses an online diagonal approximation. Repeated rotations, larger validation sets and logged recommendation data would test different aspects of generalization.
+
+\section{Conclusion}
+Our one-million-round Covertype study recovers the published NB2--LinUCB ordering using an unweighted-SGD variant. Conditional IPS gives lower stationary accuracy in our implementation. The discounted-loss leader improves on EXP3 under each matched training rule we tested. Among the Covertype windows reported here, the largest accuracy gain occurs immediately after the class rotation. It persists after the development seed is excluded. The additional synthetic experiment confirms a smaller advantage with IPS retained. Future work can compare per-action leaders with NB3 under repeated rotations and test whether correcting selection losses for action coverage improves decisions on logged recommendation data.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
