@@ -1,0 +1,17 @@
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+\paragraph{Replay instead of live calls.}
+All routing results replay RouterBench's logged scores and costs. Correctness is a threshold at 0.5 on the logged score, costs are the logged per-call prices, and latency, rate limits and price changes are not modeled. A live router would face noisier outcomes and, for open-ended prompts, no automatic correctness signal at all. The router has not been deployed.
+
+\paragraph{One dataset, one model pool.}
+We use one benchmark, one pass over its 36,059 prompts and one fixed trio of models. With a different trio, especially one whose most expensive model is barely better than the middle one, the value of a budget controller may differ. The router also cannot add or drop a model during a run.
+
+\paragraph{Learned features.}
+The category-only ablation gives the same accuracy as the full features, so the routers appear to learn which model is best per task category, not which individual prompts a cheaper model can answer. This limits the accuracy reachable at any budget and likely explains much of the gap to the Oracle. Richer prompt features, or reward models trained on prompt-level difficulty, are the obvious next step.
+
+\paragraph{Cost estimates and the controller.}
+The router estimates each arm's cost from a running mean of the calls it has made, and the controller tracks the mean spend since the start. On the topic-shift stream at $q = 0.75$, spend fell behind in the first half and overshot in the second, possibly because of this cumulative target, and the price $\lambda$ oscillates in phase across seeds. A windowed spend target, or randomized initial prices, may reduce both; we have not tested either.
+
+\paragraph{Tuning and scope.}
+Tuning was asymmetric. The controller step size $\eta$ was tuned and is shared by all routers, but the NeuralBandit network settings are the paper's, untuned, while the LinUCB $\alpha$ and the Thompson sampling $v$ were tuned and landed at the edge of their grids. The linear baselines may therefore be under-tuned, so the comparison, if anything, favors the neural router. The single network in the NB1 ablation was tried at one size only. Finally, the reproduction leaves the cause of the failed claim~(e) open.

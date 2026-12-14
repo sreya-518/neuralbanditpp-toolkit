@@ -1,0 +1,11 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Contextual bandits.}
+LinUCB~\cite{li2010contextual} fits one ridge regression per arm and plays the arm with the highest upper confidence bound on its predicted reward. Linear Thompson sampling~\cite{agrawal2013thompson} instead samples the weights from a Gaussian posterior and plays the arm that is best under the sample. Both assume that the expected reward is linear in the context. The Banditron~\cite{kakade2008efficient} adapts the multiclass perceptron to bandit feedback with $\gamma$-greedy exploration and an importance-weighted update. EXP3~\cite{auer2002nonstochastic} makes no stochastic assumption at all and keeps exponential weights over the actions. NeuralBandit~\cite{allesiardo2014neural} combines these ideas: per-arm neural networks learn non-linear reward models with importance-weighted updates, and EXP3 selects among a committee of networks with different sizes and learning rates, which removes the need to tune them in advance. We keep NeuralBandit's committee and $\gamma$-greedy exploration and compare it with cost-aware versions of LinUCB and linear Thompson sampling.
+
+\paragraph{Budget control.}
+Our controller treats cost as a Lagrangian constraint: a price on cost is raised when the router overspends and lowered when it underspends (dual ascent). We target a mean cost per prompt rather than a hard total budget, use neural reward models, and give no regret guarantee.
+
+\paragraph{LLM routing.}
+RouterBench~\cite{hu2024routerbench} provides the logged outputs and costs of 11 LLMs on standard benchmarks, so that routers can be evaluated without calling the models; we replay it. We learn online from bandit feedback, observing only the called model, and the controller finds the price that meets a given budget during the run.

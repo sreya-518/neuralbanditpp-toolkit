@@ -1,0 +1,29 @@
+\begin{table*}[tp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{$q = 0.25$} & \multicolumn{3}{c}{$q = 0.5$} & \multicolumn{3}{c}{$q = 0.75$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Router & Acc.\ (\%) & Budget (\%) & Gain & Acc.\ (\%) & Budget (\%) & Gain & Acc.\ (\%) & Budget (\%) & Gain \\
+\midrule
+CA-NB2 & 72.3 {\scriptsize$\pm$0.3} & 100.6 {\scriptsize$\pm$1.9} & $+$1.5 {\scriptsize$\pm$0.3} & 77.2 {\scriptsize$\pm$0.2} & 99.5 {\scriptsize$\pm$1.0} & $+$1.7 {\scriptsize$\pm$0.2} & 81.0 {\scriptsize$\pm$0.2} & 99.6 {\scriptsize$\pm$0.4} & $+$0.8 {\scriptsize$\pm$0.2} \\
+CA-NB3 & 71.0 {\scriptsize$\pm$0.4} & 100.0 {\scriptsize$\pm$1.8} & $+$0.3 {\scriptsize$\pm$0.4} & 76.1 {\scriptsize$\pm$0.2} & 100.2 {\scriptsize$\pm$1.1} & $+$0.5 {\scriptsize$\pm$0.2} & 81.2 {\scriptsize$\pm$0.2} & 99.8 {\scriptsize$\pm$0.3} & $+$0.9 {\scriptsize$\pm$0.2} \\
+CA-LinUCB & 72.0 {\scriptsize$\pm$0.2} & 101.3 {\scriptsize$\pm$1.2} & $+$1.2 {\scriptsize$\pm$0.2} & 78.2 {\scriptsize$\pm$0.2} & 100.1 {\scriptsize$\pm$0.7} & $+$2.7 {\scriptsize$\pm$0.2} & 81.9 {\scriptsize$\pm$0.1} & 99.8 {\scriptsize$\pm$0.3} & $+$1.7 {\scriptsize$\pm$0.1} \\
+CA-LinTS & 71.9 {\scriptsize$\pm$0.1} & 100.8 {\scriptsize$\pm$1.8} & $+$1.2 {\scriptsize$\pm$0.1} & 78.1 {\scriptsize$\pm$0.2} & 99.9 {\scriptsize$\pm$0.7} & $+$2.6 {\scriptsize$\pm$0.2} & 81.8 {\scriptsize$\pm$0.1} & 100.0 {\scriptsize$\pm$0.4} & $+$1.6 {\scriptsize$\pm$0.1} \\
+\midrule
+ & \multicolumn{3}{c}{Accuracy (\%)} & \multicolumn{3}{c}{Mean normalized cost} & & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Always Mistral-7B & \multicolumn{3}{c}{30.2} & \multicolumn{3}{c}{0.014} \\
+Always GPT-3.5 & \multicolumn{3}{c}{67.2} & \multicolumn{3}{c}{0.074} \\
+Always GPT-4 & \multicolumn{3}{c}{85.0} & \multicolumn{3}{c}{1.000} \\
+NB2 & \multicolumn{3}{c}{84.4 {\scriptsize$\pm$0.1}} & \multicolumn{3}{c}{0.979 {\scriptsize$\pm$0.003}} \\
+NB3 & \multicolumn{3}{c}{83.7 {\scriptsize$\pm$0.1}} & \multicolumn{3}{c}{0.924 {\scriptsize$\pm$0.009}} \\
+Random & \multicolumn{3}{c}{60.7 {\scriptsize$\pm$0.1}} & \multicolumn{3}{c}{0.363 {\scriptsize$\pm$0.002}} \\
+Oracle & \multicolumn{3}{c}{91.7} & \multicolumn{3}{c}{0.191} \\
+\bottomrule
+\end{tabular}
+\caption{Routing on the i.i.d.\ RouterBench stream (mean $\pm$ 95\% CI over 20 seeds). For each budget fraction $q$: accuracy, spend as a percentage of the budget, and gain in accuracy points over the always-GPT-3.5/GPT-4 mix that spends the same amount. Lower block: budget-free references (cost is normalized to always-GPT-4; NB2/NB3 are the context-free learners with no budget).}
+\label{tab:routing_main}
+\end{table*}

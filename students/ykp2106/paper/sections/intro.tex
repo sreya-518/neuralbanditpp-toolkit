@@ -1,0 +1,18 @@
+\section{Introduction}
+\label{sec:intro}
+
+Large language models (LLMs) differ widely in price and quality. On the RouterBench data~\cite{hu2024routerbench} that we use, GPT-4 answers 85.0\% of the prompts correctly and GPT-3.5 67.2\%, but GPT-3.5 costs 0.074 of GPT-4's price (Table~\ref{tab:routing_main}). Many prompts do not need the expensive model: an oracle that sends each prompt to the cheapest model that answers it correctly reaches 91.7\% at 0.191 of GPT-4's cost. A \emph{router} that chooses a model for each prompt could capture part of this gap.
+
+We study the online version of the problem. Prompts arrive one at a time, the router calls one model, and it sees only that model's correctness and cost; the outcomes of the other models stay hidden. This is a contextual bandit problem, with the prompt as context and the models as arms. An operator also wants a predictable bill, so the router should hold a target mean cost per prompt.
+
+NeuralBandit~\cite{allesiardo2014neural} is a contextual bandit algorithm built from a committee of small neural networks, one per arm, with EXP3 choosing among committee members online. It was evaluated on classification-style rewards and ignores the cost of an action. Our research question is: \emph{can NeuralBandit, extended with cost-aware scoring and automatic budget control, route prompts among three LLMs with more accuracy per unit of cost than the original NeuralBandit, single-LLM policies and standard contextual bandit baselines, while staying near a target budget?}
+
+The answer is mixed. The extended router holds its budget closely and is more accurate than a mix of single-LLM policies that spends the same, and far cheaper than the original NeuralBandit, which learns to send almost every prompt to GPT-4. But the margins are small, cost-aware linear bandits do as well or better, and the router appears to learn little beyond which model is best for each task category.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item \textbf{A documented reproduction} of NeuralBandit's Forest Cover Type experiments (Section~\ref{sec:reproduction}). We list every interpretation of an unclear detail. Five of the paper's six qualitative claims hold. The sixth, that NB3 ends with lower regret than NB2 under drift, does not hold in our runs, and our NB2 is 5.1 points more accurate than the paper reports.
+  \item \textbf{A budget-aware NeuralBandit router} (Section~\ref{sec:method}). The original networks are kept unchanged; we add a cost penalty to the arm score, a dual-ascent controller that sets its price online from the observed spend, and a cost term in the EXP3 reward.
+  \item \textbf{An evaluation on RouterBench replay} (Section~\ref{sec:experiments}) with three LLMs, three budget levels, ablations and a topic-shift stream. All budget-controlled routers end between 99.5\% and 101.3\% of the budget. CA-NB2 is 0.8 to 1.7 points more accurate than a cost-matched mix of GPT-3.5 and GPT-4, but cost-aware LinUCB and linear Thompson sampling match or beat it, the prompt embedding adds 0.0 points over the task category, and a well-chosen fixed price is 0.9 points more accurate than the controller.
+  \item \textbf{Open, reproducible code}: every table and figure is regenerated from saved results by one command, and all experiments run on a CPU without calling an LLM (Section~\ref{sec:conclusion}).
+\end{itemize}

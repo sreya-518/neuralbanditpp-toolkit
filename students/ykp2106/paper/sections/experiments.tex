@@ -1,0 +1,91 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\input{tables/routing_main}
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{fig2_pareto.pdf}
+\caption{Accuracy against mean cost on the i.i.d.\ stream (mean over 20 seeds). (a) All methods. The dashed line is the mix of always-GPT-3.5 and always-GPT-4 at each spend. (b) The four budget-controlled routers at $q = 0.25$, 0.5 and 0.75 against the same line. Points above the line beat the cost-matched mix.}
+\label{fig:pareto}
+\end{figure*}
+
+\subsection{Setup}
+\label{sec:exp-setup}
+
+\paragraph{Data.}
+We replay RouterBench~\cite{hu2024routerbench}, which records, for each prompt and each of 11 LLMs, a correctness score and the cost of the call. No LLM is called in our experiments. We use the zero-shot split, mark a score of at least 0.5 as correct, drop non-English prompts and keep the 11 task categories with at least 50 prompts. This leaves 36,059 prompts.
+
+\paragraph{Choice of arms.}
+We want three models at clearly separated cost levels, with accuracy rising with cost and no model best in every category. Of the 165 possible trios, 15 pass these filters. We chose Mistral-7B-chat, GPT-3.5-turbo and GPT-4 (the \texttt{1106} versions of the GPT models). Table~\ref{tab:routing_main} gives their accuracy and cost. The Oracle, which sends each prompt to the cheapest model that answers it correctly, reaches 91.7\% at 0.191 of GPT-4's cost. In the highest-ranked trios the most expensive model is barely more accurate than the middle one (in the top trio, 69.3\% against 67.2\%), which leaves a budget controller little reason to use it.
+
+\paragraph{Streams and budgets.}
+Each run is one pass over all prompts. In the i.i.d.\ stream the order is a random shuffle. In the topic-shift stream the categories are split into two groups of similar size; the first half of the stream is 80\% group~A and the second half holds the remaining prompts, so the topic mix changes abruptly at the midpoint. Costs are reported as a fraction of GPT-4's mean cost. For a budget fraction $q$ the budget is $B = \bar c_{\mathrm{cheap}} + q\,(\bar c_{\mathrm{exp}} - \bar c_{\mathrm{cheap}})$, where $\bar c$ are the arms' mean normalized costs. We use $q \in \{0.25, 0.5, 0.75\}$, which gives $B = 0.2605$, 0.5070 and 0.7535.
+
+\paragraph{Methods.}
+We compare the budget-controlled routers of Section~\ref{sec:method} (CA-NB2, CA-NB3, CA-LinUCB, CA-LinTS) with the original NB2 and NB3, which ignore cost; always using one model; CA-NB2 with a fixed $\lambda \in \{0.25, 0.5, 1\}$ and no controller; Random; and the Oracle. All NeuralBandit variants use the paper's $\gamma = 0.005$ and $\gamma_{\mathrm{model}} = 0.1$, untuned.
+
+\paragraph{Tuning.}
+We tuned the controller step size $\eta$, the LinUCB parameter $\alpha$ and the Thompson sampling scale $v$ on held-out seeds 1000--1002, on the i.i.d.\ stream at $q = 0.5$. Among settings that spent within $100 \pm 5\%$ of the budget we kept the most accurate one. This chose $\eta = 0.01$ from $\{0.001, 0.01, 0.1\}$, shared by all budget-controlled methods, and then $\alpha = 0.05$ and $v = 0.05$ from $\{0.05, 0.1, 0.5\}$. Both $\alpha$ and $v$ landed at the edge of the grid, so smaller values might do better and the linear baselines may be slightly under-tuned.
+
+\paragraph{Metrics.}
+Accuracy is the fraction of correct answers over the whole pass, so it includes the learning phase. Spend is the mean normalized cost, also given as a percentage of $B$. Methods that spend different amounts cannot be ranked by accuracy alone. Our main measure is therefore the \emph{gain over the cost-matched mix}: a method's accuracy minus that of a random mix of always-GPT-3.5 and always-GPT-4 that spends the same amount (the dashed line in Figure~\ref{fig:pareto}). We do not rank by regret against the Oracle in the scalarized reward $y - \lambda_{\mathrm{eval}}\,c$, because with $\lambda_{\mathrm{eval}} = 1$ it favors spending less (always-GPT-3.5 has the lowest regret). We run 20 seeds (0--19) and report means with 95\% confidence intervals. Within a seed every method sees the same prompt order, so differences between methods are paired.
+
+\input{tables/ablations}
+
+\subsection{Main results}
+\label{sec:exp-main}
+
+Table~\ref{tab:routing_main} and Figure~\ref{fig:pareto} give the results on the i.i.d.\ stream.
+
+\paragraph{The budget is held.}
+All four routers end between 99.5\% and 101.3\% of the budget at every $q$. A fixed price would not do this reliably: CA-NB2 with $\lambda = 0.25$ happens to spend 0.260, close to the $q = 0.25$ budget, but $\lambda = 0.5$ already drops the spend to 0.084, close to always-GPT-3.5.
+
+\paragraph{Accuracy rises with the budget, but the gain is small.}
+Accuracy rises with the budget for every router. Every router is above the cost-matched mix at every budget, but only by $+0.3$ to $+2.7$ points, and the smallest gain (CA-NB3 at $q = 0.25$) is within its confidence interval.
+
+\paragraph{Linear routers match or beat the neural one.}
+CA-LinUCB and CA-LinTS are about 1 point more accurate than CA-NB2 at $q = 0.5$ and 0.75 and tie it at $q = 0.25$; CA-NB3 is lowest at $q \le 0.5$. On this task the network committee brings no advantage over a linear model with the same features and controller.
+
+\paragraph{All routers are far from the Oracle.}
+The Oracle reaches 91.7\% at a spend of 0.191, below the smallest budget. The best router at $q = 0.75$ reaches 81.9\% while spending about four times as much. Without a budget, NB2 and NB3 learn to send almost every prompt to GPT-4 (spend 0.979 and 0.924) and come close to always-GPT-4 (84.4\% and 83.7\% against 85.0\%). Together with the category-only ablation below, this suggests that the routers mostly learn which model is best on average per task category, and rarely which prompts a cheaper model can answer.
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{fig3_shift.pdf}
+\caption{Topic-shift stream (mean over 20 seeds with 95\% confidence bands). (a) Rolling accuracy over 1{,}000 steps at $q = 0.5$; the dotted line marks the change in topic mix. (b) Cumulative spend of CA-NB2 as a percentage of the budget to date, for each $q$.}
+\label{fig:shift}
+\end{figure*}
+
+\subsection{Ablations}
+\label{sec:exp-ablations}
+
+Table~\ref{tab:ablations} changes one part of CA-NB2 at a time, at $q = 0.5$. Every variant spends between 98.9\% and 100.2\% of the budget, so the accuracy changes can be compared directly.
+
+\paragraph{Prompt meaning adds nothing.}
+With the category one-hot alone, without the 160 embedding features, accuracy changes by 0.0 points. The embedding does not help the router beyond knowing the task category.
+
+\paragraph{Committee and exploration.}
+Replacing the NB2 committee with a single network (NB1) costs 0.6 points. That network has 25 hidden units and learning rate 0.1, the middle of the NB2 grid; we did not try other sizes. Replacing it with the per-arm committees of NB3 costs 1.1 points. More exploration hurts: $\gamma = 0.05$ costs 0.8 points against the default $\gamma = 0.005$.
+
+\paragraph{What does not matter.}
+A step size ten times smaller or larger changes accuracy by $+0.2$ and 0.0 points, within the confidence intervals; the smaller step makes the spend vary more between seeds. Rewarding EXP3 with correctness only, instead of Eq.~\eqref{eq:exp3-reward}, changes accuracy by $+0.2 \pm 0.3$ points. The EXP3 reward definition makes no measurable difference; the concern of Section~\ref{sec:method}, that a correctness-only reward favors members that pick expensive arms, did not show up in accuracy.
+
+\paragraph{The controller has a cost.}
+The lower part of Table~\ref{tab:ablations} compares the controller with a fixed $\lambda = 0.25$, which spends about the $q = 0.25$ budget. Of its two fixed-$\lambda$ rows, the one with $\lambda_{\max} = 2$ learns EXP3 at the controller's speed and is the fair comparison; the 1.5-point gap of the other row mixes in that learning-speed effect. Against that row the controller is 0.9 points less accurate (72.3\% against 73.2\%), while the fixed $\lambda$ spends slightly less. A well-chosen fixed price beats the controller. The controller's value is that it finds a price for any budget without knowing it in advance; we found $\lambda = 0.25$ only by looking at the results.
+
+\paragraph{An oscillating price.}
+We also observed that the controller's $\lambda$ oscillates with a regular period, in phase across seeds, and the swings in accuracy and spend in Figure~\ref{fig:shift} follow it. A likely but untested cause is that every seed starts from the same $\lambda_0$ and step size $\eta$, so all seeds overshoot and correct at about the same times.
+
+\subsection{Topic shift}
+\label{sec:exp-shift}
+
+\input{tables/shift}
+
+Table~\ref{tab:shift} and Figure~\ref{fig:shift} show what happens when the topic mix changes at the midpoint. Nothing was tuned for the shift.
+
+\paragraph{Accuracy.}
+At $q = 0.5$ all three routers are less accurate in the 10,000 steps after the shift than in the 10,000 steps before; for CA-NB2 and CA-LinUCB the drop is small but just outside its confidence interval, and CA-NB3 loses more. Figure~\ref{fig:shift}a shows a short dip a few thousand steps after the shift, after which accuracy returns to its earlier range. Measured against the Oracle, the loss is larger: the Oracle gains 3.2 points, so the new prompts are easier to route well, and at $q = 0.5$ the learned routers do not gain with it.
+
+\paragraph{Spend.}
+At $q = 0.5$ the spend of CA-NB2 stays on budget in each half. At $q = 0.75$ it lags: CA-NB2 underspends in the first half and overspends in the second. CA-LinUCB and CA-NB3 show the same pattern (83.9\% and 84.7\% of the budget share in the first half, 115.5\% and 116.5\% in the second), which points to the controller or to the stream rather than to the NB2 networks. One possible reason is that the first-half prompts need GPT-4 less often; the Oracle, too, spends much less in the first half (18.6\% against 32.0\% of the budget). Because the controller tracks the mean cost since the start, it may then let the routers overspend in the second half to catch up; we have not checked this against the $\lambda$ trace. Over the whole stream CA-NB2 ends at 100.2\% of the budget.

@@ -1,0 +1,28 @@
+\section{Background: NeuralBandit}
+\label{sec:background}
+
+\paragraph{Contextual bandits.}
+At each round $t = 1, \dots, T$ the learner sees a context $x_t \in \{0,1\}^d$, plays one of $K$ arms $k_t$, and observes only the reward $r_t(k_t) \in \{0,1\}$ of that arm. The rewards of the other arms stay hidden. The goal is to collect as much reward as possible, or equivalently to keep the regret against a reference policy small.
+
+\paragraph{NeuralBandit1 (NB1).}
+NeuralBandit~\cite{allesiardo2014neural} keeps one small network per arm. Network $N^k$ has one hidden layer of $C$ sigmoid units, no bias terms and a single output, and predicts the reward of arm $k$; we write $\hat p_k = N^k(x_t)$ for this prediction. The greedy arm is $\hat k_t = \arg\max_k \hat p_k$, and the arm is played with probability
+\begin{equation}
+  P_t(k) = (1-\gamma)\,\mathbb{1}[k = \hat k_t] + \gamma / K ,
+  \label{eq:gamma-mix}
+\end{equation}
+so every arm keeps at least $\gamma/K$ probability. Each network is trained by stochastic gradient descent on the quadratic error, with the step scaled by the inverse probability of the update:
+\begin{equation}
+  \Delta W^k \propto \lambda\,\frac{\mathbb{1}[\hat k_t = k]}{P_t(k)}\,
+  \nabla_{W^k} \tfrac12 \bigl(r_t(k) - N^k(x_t)\bigr)^2 ,
+  \label{eq:nb-update}
+\end{equation}
+where $\lambda \in (0,1]$ is the learning rate. Because only $r_t(k_t)$ is observed, the update in Eq.~\eqref{eq:nb-update} can only be made when the played arm is the predicted one, $k_t = \hat k_t$. The network of $\hat k_t$ is then updated with weight $1/P_t(\hat k_t)$, and no network is updated on exploration rounds. This is our reading of the paper's Eq.~(1) and Theorem~1, which use the indicator $\mathbb{1}[\hat k_t = k]$. The paper's Algorithm~1 box writes $\mathbb{1}[k_t = k]$ (the played arm) instead; Section~\ref{sec:repro-fidelity} explains why we follow the equation.
+
+\paragraph{NeuralBandit2 and 3 (NB2, NB3).}
+NB1 needs the hidden size $C$ and the learning rate $\lambda$ to be chosen in advance. NB2 and NB3 instead run a committee of $M = 15$ NB1 models, one per pair in $C \in \{1, 5, 25, 50, 100\}$ and $\lambda \in \{0.01, 0.1, 1\}$, and select among them online with EXP3~\cite{auer2002nonstochastic}. EXP3 keeps a weight $w_m$ per model, starting at 1, and draws model $m$ with probability
+\begin{equation}
+  P_{\mathrm{model}}(m) = (1-\gamma_{\mathrm{model}})\,\frac{w_m}{\sum_i w_i} + \frac{\gamma_{\mathrm{model}}}{M} .
+  \label{eq:exp3}
+\end{equation}
+After the reward $y \in \{0,1\}$ of the round is seen, only the drawn model's weight changes: $w_m \leftarrow w_m \exp\bigl(\gamma_{\mathrm{model}}\, y / (P_{\mathrm{model}}(m)\, M)\bigr)$.
+In NB2 a single EXP3 draws one model per round, and that model chooses the arm with its own $\gamma$-mixing (Eq.~\eqref{eq:gamma-mix}). In NB3 each arm has its own EXP3: arm $k$ is scored by the network of model $m_k$ drawn from arm $k$'s EXP3, and the arm is then chosen by $\arg\max$ and $\gamma$-mixing as in NB1. In both variants every model in the committee trains its network for $\hat k_t$ on the rounds where $\hat k_t$ is played, so all 15 models learn from every usable round. The paper sets $\gamma = 0.005$ and $\gamma_{\mathrm{model}} = 0.1$.
