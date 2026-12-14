@@ -1,0 +1,20 @@
+\begin{table*}[tp]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Accuracy, last 100k steps (\%)} & \multicolumn{2}{c}{Regret at $T$ ($\times 10^6$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Algorithm & Ours & Paper & $\Delta$ (pts) & Ours & Paper \\
+\midrule
+Random & 14.3 {\scriptsize$\pm$0.1} & -- & -- & 1.771 {\scriptsize$\pm$0.001} & 2.00 \\
+Banditron & 59.5 {\scriptsize$\pm$0.8} & 57 & $+$2.5 & 0.799 {\scriptsize$\pm$0.008} & 0.95 \\
+LinUCB & 71.9 {\scriptsize$\pm$0.1} & 72 & $-$0.1 & 0.475 {\scriptsize$\pm$0.001} & 0.45--0.55 \\
+CTS & 72.0 {\scriptsize$\pm$0.1} & 73 & $-$1.0 & 0.475 {\scriptsize$\pm$0.001} & 0.45--0.55 \\
+NB2 & 81.1 {\scriptsize$\pm$0.2} & 76 & $+$5.1 & 0.329 {\scriptsize$\pm$0.004} & 0.45--0.55 \\
+NB3 & 72.0 {\scriptsize$\pm$0.7} & 73 & $-$1.0 & 0.533 {\scriptsize$\pm$0.007} & 0.45--0.55 \\
+\bottomrule
+\end{tabular}
+\caption{Reproduction on stationary Covertype (mean $\pm$ 95\% CI over 10 seeds). $\Delta$ is our accuracy minus the paper's, in percentage points; the paper states no tolerance, so gaps are reported without a verdict. Paper regret values are read off the paper's Figure~1 and ranges are given as such. Random has no reported accuracy.}
+\label{tab:reproduction}
+\end{table*}

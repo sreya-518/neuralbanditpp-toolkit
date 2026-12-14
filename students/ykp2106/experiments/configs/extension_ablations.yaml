@@ -1,0 +1,31 @@
+# Ablations (iid, q = 0.5) and the topic-shift stream (PLAN 4.5, task 11; EXTENSION X21, X22).
+# Read by launch_extension.py and summarize_extension.py (same CLI as extension.yaml).
+# The default (`ca_nb2`), `committee_nb3` (= the main study's `ca_nb3`) and "controller off" (the main study's
+# `ca_nb2_fixed_*`) need no runs: the summary reads them from results/routing (`main_reuse` below). A label
+# that already exists under `main_results_dir` for the same stream is never planned again.
+arms: [mistralai/mistral-7b-chat, gpt-3.5-turbo-1106, gpt-4-1106-preview]  # CHOSEN_TRIO (EXTENSION X11)
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+streams: [iid]
+budgets: [0.5]
+features: embed+cat
+results_dir: results/routing_ablations
+main_config: experiments/configs/extension.yaml
+main_results_dir: results/routing
+main_reuse: {default: ca_nb2, committee_nb3: ca_nb3}  # variant -> main-study label (read at q = 0.5, not rerun)
+controller: {eta: 0.01, lambda_max: 2.0}  # the main study's tuned values (EXTENSION X17)
+methods:  # label: change from the default `ca_nb2` (controller budget, eta 0.01, gamma 0.005, scalarized EXP3 reward)
+  eta_small: {algo: ca_nb2, controller: budget, eta: 0.001}  # one grid step below the tuned eta
+  eta_large: {algo: ca_nb2, controller: budget, eta: 0.1}    # one grid step above
+  single_nb1: {algo: ca_nb1, controller: budget, hidden: 25, lr: 0.1}  # EXTENSION X21: mid-grid single model
+  cat_only: {algo: ca_nb2, controller: budget, features: cat}
+  gamma_0.05: {algo: ca_nb2, controller: budget, gamma: 0.05}
+  exp3_correctness: {algo: ca_nb2, controller: budget, exp3_reward: correctness}
+  # EXTENSION X18/X22: fair controller on/off. Fixed lam 0.25 but lambda_max 2.0 (only the EXP3 reward rescale), so
+  # EXP3 learns at the same speed as under the budget controller; budget-free (nobudget), one run per seed.
+  controller_off_fair: {algo: ca_nb2, controller: fixed, lam: 0.25, lambda_max: 2.0}
+# Robustness: every main method (methods + controller block of main_config) on the shift stream.
+shift:
+  streams: [shift]
+  budgets: [0.25, 0.5, 0.75]
+  methods: main
+smoke: {seeds: [0, 1], T: 2000, results_dir: results/smoke_routing_ablations, main_results_dir: results/smoke_routing}

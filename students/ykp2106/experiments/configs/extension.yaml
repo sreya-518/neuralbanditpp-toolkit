@@ -1,0 +1,24 @@
+# Budget-aware LLM routing study (PLAN 4.3-4.5, task 10). Read by launch_extension.py,
+# summarize_extension.py and tune_extension.py.
+arms: [mistralai/mistral-7b-chat, gpt-3.5-turbo-1106, gpt-4-1106-preview]  # CHOSEN_TRIO (EXTENSION X11)
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+streams: [iid]
+budgets: [0.25, 0.5, 0.75]
+features: embed+cat
+# Merged only into methods with `controller: budget` (EXTENSION X17, X18).
+controller: {eta: 0.01, lambda_max: 2.0}  # eta tuned by tune_extension.py (EXTENSION X17)
+methods:  # label: {algo, hparams}; methods without `controller: budget` run once per seed (nobudget)
+  random: {algo: random}
+  nb2: {algo: nb2}
+  nb3: {algo: nb3}
+  always_cheap: {algo: always_cheap}
+  always_mid: {algo: always_mid}
+  always_exp: {algo: always_exp}
+  ca_nb2_fixed_0.25: {algo: ca_nb2, controller: fixed, lam: 0.25}
+  ca_nb2_fixed_0.5: {algo: ca_nb2, controller: fixed, lam: 0.5}
+  ca_nb2_fixed_1.0: {algo: ca_nb2, controller: fixed, lam: 1.0}
+  ca_nb2: {algo: ca_nb2, controller: budget}
+  ca_nb3: {algo: ca_nb3, controller: budget}
+  ca_linucb: {algo: ca_linucb, controller: budget, alpha: 0.05}  # tuned (X17)
+  ca_lints: {algo: ca_lints, controller: budget, v: 0.05}  # tuned (X17)
+smoke: {seeds: [0, 1], T: 2000, results_dir: results/smoke_routing}

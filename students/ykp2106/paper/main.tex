@@ -1,0 +1,47 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+% Figures live in the repository's figures/ directory (../figures/ from paper/);
+% the Overleaf zip built by `make overleaf` places them in figures/ next to main.tex.
+\graphicspath{{figures/}{../figures/}}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+% Let full-width floats sit on top of a page (or on a float page) near their first mention
+% instead of being deferred to the end of the document.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+
+\begin{document}
+
+\title{Budget-Aware Neural Bandits for LLM Routing: A NeuralBandit Reproduction and Extension}
+
+\author{Yash Patel}
+\affiliation{%
+  \institution{Columbia University Deep Learning Project}
+  \country{}}
+
+\input{sections/abstract}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/background}
+\input{sections/reproduction}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

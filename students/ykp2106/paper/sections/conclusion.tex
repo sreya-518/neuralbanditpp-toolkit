@@ -1,0 +1,7 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We reproduced NeuralBandit on Forest Cover Type and confirmed five of its six qualitative claims; NB3 did not handle drift better than NB2 in our runs. We then turned NeuralBandit into a budget-aware LLM router. Its controller holds the budget closely without knowing the right price in advance, and the router beats a cost-matched mix of GPT-3.5 and GPT-4. The gains are small, though: linear bandits with the same controller do as well or better, the prompt embedding adds nothing over the task category, and a well-chosen fixed price is more accurate than the controller. On this task the controller is what makes the router usable under a budget, while the neural committee gives no advantage over a linear model with the same features and controller.
+
+\paragraph{Reproducibility.}
+Code, configurations and tests are at \url{https://github.com/y3pat/deep-learning}. The code needs Python 3.11 with the pinned \texttt{requirements.txt} and runs on a CPU. No LLM is called: the routing experiments replay RouterBench. The make targets \texttt{setup}, \texttt{data}, \texttt{data-routerbench}, \texttt{test}, \texttt{reproduce}, \texttt{extension}, \texttt{extension-ablations} and \texttt{figures}, run in this order, rebuild every result, table and figure in the paper. The reproduction runs take hours of CPU time and the routing runs minutes; each run records its own runtime, and the repository's README describes every target.

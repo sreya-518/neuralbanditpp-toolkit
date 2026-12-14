@@ -1,0 +1,84 @@
+\section{Reproduction}
+\label{sec:reproduction}
+
+We first reproduce the Forest Cover Type experiments of~\cite{allesiardo2014neural}. Code and configurations are in our repository. Its README lists every interpretation and deviation with its reason, \url{tests/test_fidelity.py} tests the details the paper specifies, and \url{paper/results/reproduction_report.md} holds the result snapshot quoted here.
+
+\input{tables/reproduction}
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{fig1_reproduction.pdf}
+\caption{Cumulative regret against the 93\%-accuracy offline classifier on the stationary stream (left) and the drifting stream (right), mean over 10 seeds with shaded 95\% confidence intervals. Dashed vertical lines mark the label shifts. Compare with Figure~1 of~\cite{allesiardo2014neural}.}
+\label{fig:reproduction}
+\end{figure*}
+
+\subsection{Setup}
+\label{sec:repro-setup}
+
+\paragraph{Data and stream.}
+We use the Forest Cover Type dataset~\cite{blackard1999comparative} as the paper does. Each continuous variable is split into 5 equal-frequency bins and one-hot encoded, and the categorical variables are already binary, which gives the paper's 94 binary features. The 7 cover types are the 7 arms, and the reward is 1 if the chosen arm is the true class and 0 otherwise. The dataset is shuffled once per seed and played in a loop from a random start position. In the non-stationary stream the labels shift cyclically ($1 \to 2 \to \dots \to 7 \to 1$) every $P = 500{,}000$ steps. Every run lasts $T = 2{,}250{,}000$ steps, and each algorithm is run with 10 seeds on each stream.
+
+\paragraph{Algorithms.}
+We run NB2 and NB3 with the paper's settings (Section~\ref{sec:background}) and four baselines: Random, Banditron~\cite{kakade2008efficient}, LinUCB~\cite{li2010contextual} and contextual Thompson sampling (CTS)~\cite{agrawal2013thompson}. LinUCB and CTS use one linear model per arm on the 94 features. The paper gives no settings for LinUCB and CTS, so we tuned the LinUCB exploration parameter $\alpha$ and the CTS scale $v$ on 100k-step stationary runs with held-out seeds 1000--1002, which are not used in any reported result. This selected $\alpha = 0.05$ and $v = 0.05$. Banditron uses $\gamma = 0.005$, the value the paper states for all algorithms, without tuning.
+
+\paragraph{Metrics.}
+Following the paper, accuracy is measured on the last 100{,}000 predictions of each run. The paper defines regret against an offline classifier with 93\% accuracy. We read this as an expected-reward regret, $\mathrm{Reg}_t = 0.93\,t - \sum_{s \le t} r_s(k_s)$. We report means with 95\% confidence intervals over seeds; the paper reports no intervals.
+
+\subsection{Fidelity}
+\label{sec:repro-fidelity}
+
+The paper leaves several details open. Table~\ref{tab:fidelity} lists the interpretations with the most effect on the results. We made no knowing deviations from what the paper states.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Detail & Paper $\to$ our choice \\
+\midrule
+Update indicator (Eq.~\eqref{eq:nb-update}) &
+Eq.~(1) and Theorem~1 use $\mathbb{1}[\hat k_t = k]$; the Algorithm~1 box uses $\mathbb{1}[k_t = k]$. We follow the equation (see text). \\
+Importance weight in NB2/NB3 &
+Not stated. Every model uses the probability with which the arm was actually played. \\
+EXP3 updates in NB3 &
+``Update each EXP3'' is ambiguous. Only the played arm's EXP3 is updated, since no other reward is seen. \\
+Baseline settings &
+Not given. LinUCB $\alpha$ and CTS $v$ tuned on held-out seeds; Banditron uses the paper's $\gamma = 0.005$, untuned. \\
+Regret &
+``vs.\ a 93\% offline classifier''. We use $0.93\,t - \sum_s r_s$. \\
+Re-stabilization &
+No definition given. First step after a drift where the 50k-step mean reward on the seed-mean reward curve is back within 0.02 of its pre-drift level. \\
+\bottomrule
+\end{tabular}
+\caption{The most consequential interpretations in our reproduction. The repository's README lists every interpretation and deviation with its reason.}
+\label{tab:fidelity}
+\end{table}
+
+The update indicator matters most. With the played-arm reading of the Algorithm~1 box, the rare exploration rounds carry weight $1/P_t(k) = K/\gamma = 1400$. In our early single-seed runs these large steps saturated the networks and NB2 and NB3 lost much of their accuracy. Equation~(1) and the paper's proof both use the predicted arm, so we treat the box as a typo. All results below use the Eq.~(1) reading.
+
+\subsection{Results}
+\label{sec:repro-results}
+
+\paragraph{Accuracy.}
+Table~\ref{tab:reproduction} compares our stationary accuracy with the paper's. The paper states no tolerance, so we report each gap rather than a verdict. LinUCB is 0.1 points below the paper's value. NB3 and CTS are each 1.0 point below it. Banditron is 2.5 points above it. NB2 has the largest gap: 81.1\% against the paper's 76\%, or 5.1 points above. As in the paper, NB2 is the most accurate method and Banditron the least accurate of the learning methods.
+
+\paragraph{Regret.}
+Figure~\ref{fig:reproduction} shows the regret curves. On the stationary stream NB2 ends at $0.329 \times 10^6$, the lowest of all methods, and below the paper's 0.45--0.55 million range. LinUCB and CTS both end at $0.475 \times 10^6$ and NB3 at $0.533 \times 10^6$, all inside that range. Banditron ends at $0.799 \times 10^6$, below the paper's value of about 0.95 million. On the drifting stream the order at $T$ is NB2 ($0.525 \times 10^6$), NB3 ($0.689 \times 10^6$), Banditron ($0.909 \times 10^6$), CTS ($1.177 \times 10^6$) and LinUCB ($1.185 \times 10^6$). The paper's values, read off its Figure~1 by eye, are about 0.75, 0.65, 1.05 and 1.50 million for NB2, NB3, Banditron and LinUCB/CTS.
+
+\paragraph{Qualitative claims.}
+We test the six claims the paper makes about Figure~1:
+\begin{itemize}
+  \item[(a)] \emph{Stationary: NB2 has the lowest regret, at $T$ and at $P/2$.} Holds.
+  \item[(b)] \emph{Stationary: Banditron has higher regret than LinUCB, CTS, NB2 and NB3.} Holds ($0.799 \times 10^6$ against $0.329$--$0.533 \times 10^6$).
+  \item[(c)] \emph{Drift: LinUCB and CTS beat Banditron at the first drift ($t = P$) but are worse at $T$.} Holds; they end at $1.185$ and $1.177 \times 10^6$ against Banditron's $0.909 \times 10^6$.
+  \item[(d)] \emph{Drift: NB2 and NB3 end with lower regret than Banditron.} Holds.
+  \item[(e)] \emph{Drift: NB3 ends with lower regret than NB2.} Does not hold. We measure the opposite: NB2 ends at $0.525 \times 10^6$ and NB3 at $0.689 \times 10^6$, so in our runs NB2 is the more robust of the two under drift.
+  \item[(f)] \emph{Drift: NB2 and NB3 re-stabilize within $0.7P$ steps after each drift.} Holds for the three drifts we can evaluate. NB2 takes 231,400 to 327,635 steps and NB3 150,518 to 334,911 steps. The last drift, at 2,000,000, is censored: too few steps follow it to apply our test.
+\end{itemize}
+We did not tune anything to change the result of claim~(e). Its cause is open. The NB3 EXP3 update (Table~\ref{tab:fidelity}) is one detail the paper leaves ambiguous, but we have not tested whether it explains the gap.
+
+\paragraph{Random regret.}
+Our Random baseline ends at $1.771 \times 10^6$, while the paper's figure shows about $2.00 \times 10^6$. Under the regret definition above, a random policy with 14.3\% accuracy should reach about $(0.93 - 0.143) \times 2.25 \times 10^6 \approx 1.77 \times 10^6$ at $T$, which matches our value. We cannot explain the paper's value from its stated definition, and we leave this difference unresolved.
+
+\paragraph{Summary.}
+The reproduction agrees with five of the paper's six qualitative claims, and the accuracy gaps range from 0.1 to 5.1 points. Our NB2 is more accurate than the paper reports, and claim~(e), that NB3 handles drift better than NB2, does not hold in our runs. We use NB2 and NB3 as reproduced here as the starting point for the routing extension.

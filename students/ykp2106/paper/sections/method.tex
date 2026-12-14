@@ -1,0 +1,34 @@
+\section{Method: Budget-Aware NeuralBandit Router}
+\label{sec:method}
+
+We turn NeuralBandit into a router that sends each prompt to one of several LLMs and keeps the average spend near a budget. The networks of Section~\ref{sec:background} are reused unchanged. Three parts are added around them: a cost penalty in the arm score, a controller that sets the size of that penalty, and a cost term in the EXP3 reward.
+
+\paragraph{Routing as a contextual bandit.}
+At round $t$ a prompt arrives and the router sees its context $x_t$. We embed the prompt with all-MiniLM-L6-v2 (sentence-transformers)~\cite{wang2020minilm,reimers2019sentence}, reduce the embedding to 32 dimensions with PCA, scale each dimension to $[0,1]$ and split it into 5 equal-frequency bins. A one-hot code of the prompt's task category (11 categories) is appended. This gives $d = 171$ binary features with 33 active per prompt, so the original networks can be used without change. The arms are $K = 3$ LLMs, ordered from cheapest to most expensive. The router plays arm $k_t$ and observes two numbers for that arm only: whether the answer is correct, $y_t \in \{0,1\}$, and its cost $c_t$. The reward is correctness, $r_t(k_t) = y_t$.
+
+\paragraph{Cost-aware score.}
+Each network still predicts the probability $\hat p_k$ that arm $k$ answers correctly. Cost is kept out of the networks. The router tracks the running mean of the observed cost of each arm and divides it by the largest of these means, giving $\hat c_k \in [0,1]$. An arm that has not been played yet has $\hat c_k = 0$, so it is not penalized before it is tried. The arm score is
+\begin{equation}
+  s_k = \hat p_k - \lambda_t\,\hat c_k ,
+  \label{eq:score}
+\end{equation}
+where $\lambda_t \ge 0$ is the price of cost at round $t$. (Here $\lambda_t$ is this price, not the network learning rate of Eq.~\eqref{eq:nb-update}.) The greedy arm is $\hat k_t = \arg\max_k s_k$, and the arm is drawn with the $\gamma$-mixing of Eq.~\eqref{eq:gamma-mix}. The networks are trained as before, on correctness only: the network of $\hat k_t$ is updated when $k_t = \hat k_t$, with weight $1/P_t(\hat k_t)$. Because the networks do not learn cost, $\lambda_t$ can change at any time without making their predictions stale.
+
+\paragraph{Budget controller.}
+The operator sets a budget $B$, the target mean cost per prompt. A dual-ascent controller raises $\lambda$ when the router overspends and lowers it when it underspends:
+\begin{equation}
+  \lambda_{t+1} = \mathrm{clip}\bigl(\lambda_t + \eta\,(\bar c_t - B),\; 0,\; \lambda_{\max}\bigr) ,
+  \label{eq:controller}
+\end{equation}
+where $\bar c_t$ is the running mean of the observed costs up to round $t$. We use $\lambda_0 = 0$ and $\lambda_{\max} = 2$. The controller receives $c_t$ divided by the dataset's mean GPT-4 cost, the fixed unit in which $B$ is set, so this adds no information. We do not use the router's own normalized cost, because its running GPT-4 mean depends on which prompts it sends to GPT-4 and a budget held in those units can be missed in real cost.
+
+\paragraph{EXP3 reward with cost.}
+In NB2 and NB3 the committee members are chosen by EXP3 (Eq.~\eqref{eq:exp3}), which needs a reward in $[0,1]$. Rewarding correctness alone would favor members that pick expensive arms. We instead reward the drawn member with
+\begin{equation}
+  r^{\mathrm{EXP3}}_t = \frac{y_t - \lambda_t \min(\tilde c_t, 1) + \lambda_{\max}}{1 + \lambda_{\max}} ,
+  \label{eq:exp3-reward}
+\end{equation}
+where $\tilde c_t$ is the observed cost divided by the router's largest running mean cost. The shift by $\lambda_{\max}$ and the division keep the reward in $[0,1]$. The clip at 1 is needed because about a quarter of GPT-4 calls cost more than the router's running GPT-4 mean, and the most expensive about 15 times as much. Without it, one such call can wipe out a member's EXP3 weight. The clip applies to this reward only; the controller always receives the unclipped cost, so the budget accounting is not biased. We call the resulting routers CA-NB2 and CA-NB3 (cost-aware NB2 and NB3). In CA-NB3, as in our NB3, only the played arm's EXP3 is updated.
+
+\paragraph{Cost-aware linear baselines.}
+As strong baselines we give LinUCB~\cite{li2010contextual} and linear Thompson sampling~\cite{agrawal2013thompson} the same treatment. Each keeps one linear model per arm on the same 171 features, and its usual score (the upper confidence bound, or the sampled estimate) takes the place of $\hat p_k$ in Eq.~\eqref{eq:score}. The cost estimate and the controller are the same as for the neural router, and, as in the originals, there is no $\gamma$-mixing. We call these CA-LinUCB and CA-LinTS. One caveat is that their scores are not probabilities: they can fall below 0 or rise above 1, so the same $\lambda$ trades accuracy against cost at a different rate than for CA-NB2. The controller sets $\lambda$ separately for each method, so the comparison at matched spend stays fair as long as $\lambda$ does not sit at the cap $\lambda_{\max}$. In our runs it never reached the cap.

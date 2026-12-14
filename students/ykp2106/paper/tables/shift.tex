@@ -1,0 +1,28 @@
+\begin{table}[tp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+$q = 0.5$ & Before (\%) & After (\%) & Change (pts) \\
+\midrule
+CA-NB2 & 77.9 {\scriptsize$\pm$0.3} & 77.1 {\scriptsize$\pm$0.6} & $-$0.8 {\scriptsize$\pm$0.7} \\
+CA-NB3 & 78.0 {\scriptsize$\pm$0.4} & 75.8 {\scriptsize$\pm$0.5} & $-$2.2 {\scriptsize$\pm$0.7} \\
+CA-LinUCB & 79.3 {\scriptsize$\pm$0.3} & 78.4 {\scriptsize$\pm$0.6} & $-$0.9 {\scriptsize$\pm$0.7} \\
+Oracle & 90.2 {\scriptsize$\pm$0.2} & 93.4 {\scriptsize$\pm$0.1} & $+$3.2 {\scriptsize$\pm$0.2} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+
+\begin{tabular}{lrr}
+\toprule
+CA-NB2, $q$ & First half (\%) & Second half (\%) \\
+\midrule
+0.25 & 102.3 {\scriptsize$\pm$2.4} & 94.6 {\scriptsize$\pm$4.2} \\
+0.5 & 99.3 {\scriptsize$\pm$0.7} & 99.6 {\scriptsize$\pm$1.7} \\
+0.75 & 90.6 {\scriptsize$\pm$0.7} & 109.8 {\scriptsize$\pm$1.4} \\
+\bottomrule
+\end{tabular}
+\caption{Topic-shift stream (mean $\pm$ 95\% CI over 20 seeds). Top: accuracy before and after the midpoint, where the topic mix changes, with the change in points, at $q = 0.5$. Bottom: CA-NB2 spend in each half as a percentage of that half's budget share (100\% is on pace).}
+\label{tab:shift}
+\end{table}

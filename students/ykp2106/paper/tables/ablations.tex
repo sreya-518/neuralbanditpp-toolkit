@@ -1,0 +1,32 @@
+\begin{table*}[tp]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Variant & $\Delta$ acc.\ (pts) & Budget (\%) \\
+\midrule
+Default CA-NB2 & 0.0 {\scriptsize$\pm$0.0} & 99.5 {\scriptsize$\pm$1.0} \\
+Step size $\eta = 0.001$ & $+$0.2 {\scriptsize$\pm$0.3} & 99.6 {\scriptsize$\pm$2.7} \\
+Step size $\eta = 0.1$ & 0.0 {\scriptsize$\pm$0.2} & 100.0 {\scriptsize$\pm$0.3} \\
+Single NB model (NB1) & $-$0.6 {\scriptsize$\pm$0.4} & 98.9 {\scriptsize$\pm$1.5} \\
+Per-arm committees (NB3) & $-$1.1 {\scriptsize$\pm$0.3} & 100.2 {\scriptsize$\pm$1.1} \\
+Category features only & 0.0 {\scriptsize$\pm$0.3} & 99.8 {\scriptsize$\pm$0.9} \\
+Exploration $\gamma = 0.05$ & $-$0.8 {\scriptsize$\pm$0.2} & 99.5 {\scriptsize$\pm$0.9} \\
+EXP3 reward: correctness & $+$0.2 {\scriptsize$\pm$0.3} & 99.0 {\scriptsize$\pm$0.7} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+
+\begin{tabular}{lrrr}
+\toprule
+Variant ($q = 0.25$) & Acc.\ (\%) & Mean cost & $\Delta$ acc.\ on $-$ off (pts) \\
+\midrule
+CA-NB2, controller on & 72.3 {\scriptsize$\pm$0.3} & 0.262 {\scriptsize$\pm$0.005} & -- \\
+Controller off, fixed $\lambda = 0.25$ ($\lambda_{\max} = \lambda$) & 73.8 {\scriptsize$\pm$0.2} & 0.260 {\scriptsize$\pm$0.007} & $-$1.5 {\scriptsize$\pm$0.3} \\
+Controller off, fixed $\lambda = 0.25$ ($\lambda_{\max} = 2$, as controller) & 73.2 {\scriptsize$\pm$0.2} & 0.249 {\scriptsize$\pm$0.007} & $-$0.9 {\scriptsize$\pm$0.4} \\
+\bottomrule
+\end{tabular}
+\caption{Ablations of CA-NB2 on the i.i.d.\ stream (mean $\pm$ 95\% CI over 20 seeds). Top: $q = 0.5$; $\Delta$ acc.\ is the paired change in accuracy points relative to the default CA-NB2, and budget is spend as a percentage of the budget. Bottom: the budget controller against a fixed $\lambda$ at $q = 0.25$; the last column is the paired accuracy of the controller minus the fixed-$\lambda$ variant, so a negative value means the controller is worse. The two controller-off rows differ only in the EXP3 reward scale ($\lambda_{\max}$); the second uses the same scale as the controller and is the fair comparison.}
+\label{tab:ablations}
+\end{table*}

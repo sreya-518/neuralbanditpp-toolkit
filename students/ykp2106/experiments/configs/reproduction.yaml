@@ -1,0 +1,12 @@
+T: 2250000
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+envs: [covertype, covertype_drift]
+drift_period: 500000
+algos:
+  random: {}
+  banditron: {gamma: 0.005}
+  linucb: {alpha: 0.05}
+  cts: {v: 0.05}
+  nb2: {gamma: 0.005, gamma_model: 0.1}
+  nb3: {gamma: 0.005, gamma_model: 0.1}
+smoke: {T: 20000, seeds: [0, 1], drift_period: 5000, results_dir: results/smoke}
