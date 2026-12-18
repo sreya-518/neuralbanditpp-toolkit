@@ -1,0 +1,13 @@
+# Python 3.13 recommended (recorded in Colab output paths).
+# NVIDIA Linux GPU (CUDA 12). For other platforms see README.
+# JAX version was recorded in the executed notebooks; other exact versions were not.
+jax[cuda12]==0.11.1
+numpy
+pandas
+matplotlib
+scikit-learn==1.8.0
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6,<8
+jupyter-client>=8,<9
+matplotlib-inline
