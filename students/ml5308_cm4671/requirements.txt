@@ -1,0 +1,19 @@
+# Core dependencies
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+
+# Parallel computing and progress tracking
+joblib
+threadpoolctl
+tqdm
+
+# LLM and AG News experiments
+torch
+transformers
+datasets
+
+# Notebook display
+ipython

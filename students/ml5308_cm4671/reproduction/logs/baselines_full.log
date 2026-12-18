@@ -1,0 +1,24 @@
+(581012, 94) [211840 283301  35754   2747   9493  17367  20510]
+Output: /home/mtlmtl6789/neuralbandit/baseline_checkpoints/0acf678e0f053221 Workers: 60
+[Parallel(n_jobs=60)]: Using backend LokyBackend with 60 concurrent workers.
+[Parallel(n_jobs=60)]: Done   1 tasks      | elapsed:   39.3s
+[Parallel(n_jobs=60)]: Done   4 out of  60 | elapsed:   59.1s remaining: 13.8min
+[Parallel(n_jobs=60)]: Done  11 out of  60 | elapsed:  1.1min remaining:  4.9min
+[Parallel(n_jobs=60)]: Done  18 out of  60 | elapsed:  1.2min remaining:  2.8min
+[Parallel(n_jobs=60)]: Done  25 out of  60 | elapsed:  1.6min remaining:  2.2min
+[Parallel(n_jobs=60)]: Done  32 out of  60 | elapsed:  1.7min remaining:  1.5min
+[Parallel(n_jobs=60)]: Done  39 out of  60 | elapsed:  1.8min remaining:   57.4s
+[Parallel(n_jobs=60)]: Done  46 out of  60 | elapsed:  1.8min remaining:   33.3s
+[Parallel(n_jobs=60)]: Done  53 out of  60 | elapsed:  1.9min remaining:   15.3s
+[Parallel(n_jobs=60)]: Done  60 out of  60 | elapsed:  2.0min finished
+                      accuracy  accuracy_sd  ...     reward  oracle_regret
+model     setting                            ...                          
+Banditron Drift       0.550697     0.002091  ...  1376742.8      1123257.2
+          Stationary  0.559935     0.001826  ...  1399837.1      1100162.9
+CTS       Drift       0.423468     0.008053  ...  1058669.0      1441331.0
+          Stationary  0.714320     0.000149  ...  1785799.8       714200.2
+LinUCB    Drift       0.457640     0.016043  ...  1144098.8      1355901.2
+          Stationary  0.718962     0.000449  ...  1797404.4       702595.6
+
+[6 rows x 6 columns]
+Wall seconds: 121.27679626800006

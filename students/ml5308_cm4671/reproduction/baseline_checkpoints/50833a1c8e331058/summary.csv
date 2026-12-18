@@ -1,0 +1,7 @@
+model,setting,accuracy,accuracy_sd,tail_accuracy,tail_sd,reward,oracle_regret
+Banditron,Drift,0.3846,,0.3846,,3846.0,6154.0
+Banditron,Stationary,0.4633,,0.4633,,4633.0,5367.0
+CTS,Drift,0.1942,,0.1942,,1942.0,8058.0
+CTS,Stationary,0.474,,0.474,,4740.0,5260.0
+LinUCB,Drift,0.3402,,0.3402,,3402.0,6598.0
+LinUCB,Stationary,0.631,,0.631,,6310.0,3690.0
