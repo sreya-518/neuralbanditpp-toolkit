@@ -1,0 +1,5 @@
+numpy
+pandas
+scikit-learn
+torch
+# TODO: pin the versions you used, for example with `pip freeze > requirements-full.txt`

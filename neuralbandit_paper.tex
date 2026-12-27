@@ -1,0 +1,288 @@
+% ACM Web Conference (WWW) format: acmart, sigconf.
+% Compile: pdflatex -> bibtex -> pdflatex -> pdflatex
+\documentclass[sigconf]{acmart}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% \figfile{path without extension}{width}{placeholder height}{what to put here}:
+% includes path.pdf or path.png if it exists, otherwise a placeholder box.
+\newcommand{\figfile}[4]{%
+  \IfFileExists{#1.pdf}{\includegraphics[width=#2]{#1.pdf}}{%
+  \IfFileExists{#1.png}{\includegraphics[width=#2]{#1.png}}{%
+  \fbox{\parbox[c][#3][c]{\dimexpr#2-1em\relax}{\centering\todo{#4}}}}}}
+\newcommand{\tbd}{\textcolor{red}{TODO}}
+% Value of gamma_model used in the combined activation + exploration runs (0.01, the best value in the sweep).
+\newcommand{\combgm}{0.01}
+
+% Float placement: let figures and tables fill pages instead of being pushed to the end
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{7}
+\setcounter{dbltopnumber}{4}
+
+\begin{document}
+
+\title{Evaluating NeuralBandit Under Repeated Concept Drift}
+
+\author{Adnan Quayyum}
+
+\begin{abstract}
+Contextual bandits must learn online while choosing actions, and in real deployments the relationship between context, action, and reward can change over time (concept drift). NeuralBandit, a neural-network contextual bandit, does not assume stationarity, but its original evaluation uses a single dataset and, to our knowledge, does not study how its design choices affect recovery from drift. We reproduce it and ask which simple design choices, the hidden-layer activation and the two exploration rates $\gamma$ and $\gamma_{\text{model}}$, improve its performance under repeated concept drift, and whether the answer holds across datasets. We rotate the class labels every 5{,}000 steps in 100{,}000-step runs (19 drifts, 5 seeds per condition) on Forest Cover Type, MNIST, and Statlog Shuttle. Drift roughly halves the reward on Forest Cover Type and Shuttle and reduces it to near the random level on MNIST. ReLU, tanh, and leaky ReLU each earn more reward than the original sigmoid on all three datasets, but in paired comparisons the gain excludes zero only for leaky ReLU on Forest Cover Type and for tanh on MNIST and Shuttle, and a control without drift shows that much of this advantage is general learning rather than drift-specific. Changing $\gamma$ did not help, and $\gamma_{\text{model}}$ alone had little effect. More importantly, simple baselines that forget old data outperform every NeuralBandit variant: a sliding-window LinUCB earns more reward on all three datasets (for example 0.481 against at most 0.134 on MNIST), and a context-free sliding window beats all variants on Forest Cover Type. We therefore propose forgetting mechanisms for NeuralBandit as the next step. The results rest on five seeds, one drift pattern, and untuned baselines.
+\end{abstract}
+
+\ccsdesc[500]{Computing methodologies~Neural networks}
+\ccsdesc[300]{Information systems~Recommender systems}
+\keywords{contextual bandits, neural networks, concept drift, non-stationarity, forgetting, activation functions}
+
+\maketitle
+
+%--------------------------------------------------------------------
+\section{Introduction}
+%--------------------------------------------------------------------
+In the contextual bandit problem, at each step an agent observes a context, chooses one of $K$ actions, and observes the reward of \emph{only} the chosen action. It must learn while serving decisions, balancing exploitation against exploration, as in recommendation, advertising, and content selection. In practice the relationship between context, action, and reward changes over time (\emph{concept drift}), so a deployed bandit must not only learn a good policy but also \emph{recover} when that policy stops being good.
+
+NeuralBandit~\cite{allesiardo2014} models the reward of each action using an online-updated neural network and uses EXP3 to select among different network configurations. The original method is designed to operate without assuming stationary contexts or rewards, and its evaluation includes simulated concept drift on the Forest Cover Type dataset. However, the study does not examine how recovery varies across activation functions or systematically investigate the effects of its two exploration rates.
+
+\paragraph{Related work.} Non-stationary bandits are usually handled by forgetting: sliding-window and discounted UCB policies~\cite{garivier2011}, adversarial algorithms such as EXP3 and its switching variants~\cite{auer2002}, and, for contextual bandits, LinUCB~\cite{li2010linucb} with a window or discounting. Concept drift more broadly is surveyed in~\cite{gama2014}. NeuralBandit uses EXP3 over network configurations but has no explicit forgetting; we use these methods as baselines.
+
+\paragraph{Research questions.} We ask: (1) do ReLU, tanh, or leaky ReLU, or different exploration rates $\gamma$ and $\gamma_{\text{model}}$, improve NeuralBandit's reward and recovery under repeated drift, and do the findings hold across datasets? (2) Is an improvement specific to drift, or a general improvement in learning? (3) How far is NeuralBandit from simple baselines?
+
+\paragraph{Contributions.} We (1) reproduce NeuralBandit and measure its recovery from 19 successive drifts on three datasets, with five seeds and paired comparisons; (2) extend it with ReLU, tanh, and leaky ReLU activations and study $\gamma$ and $\gamma_{\text{model}}$; (3) add a no-drift control and random, majority-class, context-free, and LinUCB baselines, which show that forgetting matters more than these design choices; and (4) propose forgetting mechanisms for NeuralBandit (Section~\ref{sec:limits}).
+
+%--------------------------------------------------------------------
+\section{Background: NeuralBandit}\label{sec:background}
+%--------------------------------------------------------------------
+NeuralBandit~\cite{allesiardo2014} learns the reward of each action with neural networks trained online and adapts through two kinds of exploration, over actions and over network configurations. There is no explicit drift detector: it adapts only because its networks keep training and its selectors keep exploring. We describe the algorithm as implemented.
+
+\paragraph{Networks.} A committee of $M$ configurations, each a pair (hidden size, learning rate), gives for every action $k$ and configuration $m$ a network $f_{k,m}$ that predicts the reward of action $k$ from the context $x$ ($K\cdot M$ networks). Each has one hidden layer and a sigmoid output, weights initialized uniformly in $[-0.5,0.5]$, and is trained by SGD. We use $M=4$ (hidden size $\in\{5,25\}$, learning rate $\in\{0.01,0.1\}$), the code's ``small'' grid.
+
+\paragraph{Choosing a configuration.} Each action $k$ has an EXP3-style selector with weights $w_{k,m}$, all starting equal. It samples a configuration $m_k$ with probability
+\begin{equation}
+  p_{k,m} = (1-\gamma_{\text{model}})\,\frac{e^{w_{k,m}}}{\sum_{j} e^{w_{k,j}}} + \frac{\gamma_{\text{model}}}{M}.
+  \label{eq:pm}
+\end{equation}
+
+\paragraph{Choosing an action.} The score of action $k$ is $s_k = f_{k,m_k}(x)$. The greedy action is $\arg\max_k s_k$, and the played action $a$ is sampled with probability $\pi(a) = (1-\gamma)\,\mathbb{1}[a=\text{greedy}] + \gamma/K$.
+
+\paragraph{Learning.} Only the reward $r\in\{0,1\}$ of the played action $a$ is observed. (i) Every network of action $a$ takes one gradient step on the importance-weighted squared error $\min\{1/\pi(a),100\}\,(f_{a,m}(x)-r)^2$. (ii) The selector of $a$ updates the weight of the configuration $m_a$ that supplied the score,
+\begin{equation}
+  w_{a,m_a} \leftarrow w_{a,m_a}\,\exp\!\Big(\frac{\gamma_{\text{model}}\, r}{M\,p_{a,m_a}}\Big),
+  \label{eq:exp3}
+\end{equation}
+and divides all weights of that action by the largest. Networks and selectors of unplayed actions are unchanged. Because the weights stay in $(0,1]$, the probabilities in Eq.~\eqref{eq:pm} differ between configurations by at most a factor of $e$.
+
+%--------------------------------------------------------------------
+\section{Experimental Setup}
+%--------------------------------------------------------------------
+\subsection{Datasets and Drift}
+We use three classification datasets as bandit problems: rows are contexts, classes are actions, and the reward is 1 if the chosen action equals the (possibly drifted) class. Table~\ref{tab:datasets} summarizes them.
+
+\begin{table}[tbp]
+  \caption{The datasets. ``Inputs'' is the number of features after preprocessing; ``largest'' is the share of the largest class; ``random'' is the reward of random actions.}
+  \label{tab:datasets}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Dataset & Rows & Inputs & $K$ & Largest & Random \\
+    \midrule
+    Forest Cover Type & 581{,}012 & 94 & 7 & 48.8\% & 14.3\% \\
+    MNIST & 70{,}000 & 784 & 10 & 11.3\% & 10.0\% \\
+    Statlog Shuttle & 58{,}000 & 37 & 7 & 78.6\% & 14.3\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Forest Cover Type} \cite{blackard1999}, used by the original paper, describes 30\,m $\times$ 30\,m forest cells in northern Colorado by 54 cartographic attributes (10 quantitative, 4 wilderness-area and 40 soil-type indicators); the 7 cover types are the actions, and the classes are unbalanced. As in the original setup, each quantitative attribute is cut into five equal-frequency bins and one-hot encoded, giving 94 binary inputs.
+\paragraph{MNIST} \cite{lecun1998mnist} has 70{,}000 images of handwritten digits; the context is the 784 pixel intensities scaled to $[0,1]$, and the classes are roughly balanced.
+\paragraph{Statlog Shuttle} \cite{statlogshuttle} has 58{,}000 observations with 9 numeric sensor attributes of a NASA Space Shuttle subsystem and 7 operating states as classes. It is extremely imbalanced (the largest class covers 78.6\%); the attributes are binned as for Forest Cover Type (37 binary inputs).
+
+\paragraph{Concept drift.} Every 5{,}000 steps (a \emph{cycle}), all true labels rotate forward by one modulo $K$, so a context that rewarded action $k$ now rewards $(k+1) \bmod K$, as in the original paper's non-stationary experiment. A 100{,}000-step run has 19 drifts that can be recovered from (the rotation at the final step is not counted). The original mapping returns after $K$ drifts. Rows are shuffled once per seed and streamed in order; MNIST and Shuttle have fewer rows than steps, so their rows are replayed in the same order after 70{,}000 and 58{,}000 steps (\texttt{--reshuffle} was not used).
+
+\subsection{Metrics}\label{sec:metrics}
+Metrics are logged every 500 steps and at each drift. A drift is \emph{recovered} at the first logged step before the next drift at which the 1{,}000-step rolling reward has increased at each of three consecutive logged points, all after the drift; the earliest possible recovery is therefore 1{,}500 steps after the drift. This is a rebound detector: it does not require a return to the pre-drift reward, and it can fire by chance when the reward is near random (random action has a recovery rate of 0.37--0.44). Recovery times of about 2{,}500 steps are largely set by the detector (a 1{,}000-step window plus three increases). We therefore rely mainly on the \emph{mean rolling reward} and the \emph{cumulative regret}, which equals the number of mistakes, and also report the \emph{recovery rate} (fraction of the 19 drifts recovered). Metrics are computed per run and summarized over seeds as means with 95\% $t$-intervals (4 degrees of freedom); \emph{paired differences} compare each condition with the sigmoid default of the same seed, which uses the same data order.
+
+\subsection{Conditions and Baselines}\label{sec:baselines}
+Defaults are sigmoid, $\gamma=0.005$, $\gamma_{\text{model}}=0.10$. Each dataset has 14 NeuralBandit conditions: four activations; sigmoid with $\gamma\in\{0.01,0.05,0.10\}$ or $\gamma_{\text{model}}\in\{0.01,0.05,0.20,0.30\}$; and ReLU, tanh, and leaky ReLU with $\gamma_{\text{model}}=\combgm$. All use seeds 123--127. Five conditions were also run without drift as a control.
+
+Five baselines see the same contexts, data order, drift, and bandit feedback: \emph{random action}; a \emph{majority-class oracle} that always plays the action of the current largest class (it knows the drift; its reward is the largest-class share); a \emph{context-free sliding window}, an $\epsilon$-greedy ($\epsilon=0.1$) bandit using the mean reward of each action over the last 2{,}000 steps; \emph{LinUCB}~\cite{li2010linucb} (one linear model per action, $\alpha=0.5$); and \emph{sliding-window LinUCB}, which uses only the last 2{,}000 steps, in the spirit of sliding-window bandits~\cite{garivier2011}. The baselines were not tuned. Code, loaders, runner, and analysis report: \url{https://github.com/adnanq2004/NeuralBandit} (PyTorch implementation).
+
+\paragraph{Reproduction check.} In the stationary Forest Cover Type experiment, sigmoid NeuralBandit achieved a mean reward of 0.49 over steps 20,000--100,000, approximately matching the largest-class baseline of 0.488. This is substantially below the original paper's reported classification rates of 73\% for NeuralBandit3 and 76\% for NeuralBandit2, measured over the final 100,000 predictions~\cite{allesiardo2014}. Although our implementation reproduces the general online learning setup, it does not reproduce the original stationary performance. Differences in experimental duration, model configurations, and implementation may contribute to this gap.
+
+%--------------------------------------------------------------------
+\section{Results}\label{sec:results}
+%--------------------------------------------------------------------
+Table~\ref{tab:main} gives, for all 14 conditions on the three datasets, the recovery rate, the mean rolling reward, and the paired reward difference from the sigmoid default.
+
+\begin{table*}[tp]
+  \caption{NeuralBandit conditions on the three datasets (100{,}000 steps, 19 drifts, 5 seeds). Rate is the recovery rate; reward is the mean rolling reward; $\Delta$ is the paired reward difference from sigmoid (mean $\pm$ 95\% half-width; positive favors the condition). Random action earns 0.144, 0.099, and 0.143.}
+  \label{tab:main}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lccccccccc}
+    \toprule
+    & \multicolumn{3}{c}{Forest Cover Type} & \multicolumn{3}{c}{MNIST} & \multicolumn{3}{c}{Shuttle} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+    Condition & Rate & Reward & $\Delta$ & Rate & Reward & $\Delta$ & Rate & Reward & $\Delta$ \\
+    \midrule
+    Sigmoid (original) & 0.69 & 0.229 & -- & 0.59 & 0.111 & -- & 0.91 & 0.334 & -- \\
+    ReLU & 0.88 & 0.292 & $+0.063\pm0.088$ & 0.68 & 0.119 & $+0.008\pm0.012$ & 0.92 & 0.438 & $+0.104\pm0.309$ \\
+    Tanh & 0.77 & 0.297 & $+0.068\pm0.093$ & 0.69 & 0.128 & $+0.018\pm0.012$ & 0.96 & 0.549 & $+0.215\pm0.169$ \\
+    Leaky ReLU & 0.83 & 0.325 & $+0.096\pm0.087$ & 0.56 & 0.113 & $+0.003\pm0.012$ & 0.89 & 0.407 & $+0.073\pm0.289$ \\
+    \midrule
+    $\gamma=0.01$ & 0.62 & 0.177 & $-0.052\pm0.025$ & 0.44 & 0.103 & $-0.007\pm0.010$ & 0.93 & 0.443 & $+0.110\pm0.215$ \\
+    $\gamma=0.05$ & 0.66 & 0.249 & $+0.020\pm0.023$ & 0.46 & 0.105 & $-0.006\pm0.007$ & 0.86 & 0.419 & $+0.086\pm0.167$ \\
+    $\gamma=0.10$ & 0.62 & 0.233 & $+0.005\pm0.071$ & 0.51 & 0.110 & $-0.001\pm0.014$ & 0.74 & 0.469 & $+0.135\pm0.213$ \\
+    \midrule
+    $\gamma_{\text{model}}=0.01$ & 0.78 & 0.235 & $+0.006\pm0.041$ & 0.55 & 0.107 & $-0.004\pm0.007$ & 0.94 & 0.322 & $-0.012\pm0.124$ \\
+    $\gamma_{\text{model}}=0.05$ & 0.65 & 0.232 & $+0.003\pm0.019$ & 0.59 & 0.107 & $-0.003\pm0.006$ & 0.92 & 0.322 & $-0.012\pm0.098$ \\
+    $\gamma_{\text{model}}=0.20$ & 0.71 & 0.230 & $+0.001\pm0.034$ & 0.63 & 0.112 & $+0.001\pm0.005$ & 0.92 & 0.340 & $+0.006\pm0.026$ \\
+    $\gamma_{\text{model}}=0.30$ & 0.69 & 0.226 & $-0.003\pm0.034$ & 0.55 & 0.110 & $-0.001\pm0.005$ & 0.94 & 0.330 & $-0.004\pm0.057$ \\
+    \midrule
+    ReLU, $\gamma_{\text{model}}=\combgm$ & 0.79 & 0.288 & $+0.059\pm0.067$ & 0.62 & 0.117 & $+0.006\pm0.011$ & 0.87 & 0.435 & $+0.102\pm0.292$ \\
+    Tanh, $\gamma_{\text{model}}=\combgm$ & 0.86 & 0.300 & $+0.071\pm0.097$ & 0.79 & 0.134 & $+0.023\pm0.013$ & 0.94 & 0.607 & $+0.273\pm0.213$ \\
+    Leaky ReLU, $\gamma_{\text{model}}=\combgm$ & 0.82 & 0.306 & $+0.077\pm0.094$ & 0.55 & 0.114 & $+0.003\pm0.009$ & 0.91 & 0.405 & $+0.071\pm0.291$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Forest Cover Type}
+\paragraph{Activation.} All three alternatives recovered more often than sigmoid (0.69): ReLU 0.88, leaky ReLU 0.83, tanh 0.77, and earned more reward (0.292, 0.325, and 0.297 against 0.229; regret 70{,}858, 67{,}512, and 70{,}133 against 77{,}126). In the paired comparison only ReLU's recovery gain ($+0.19\pm0.16$) and leaky ReLU's reward gain ($+0.096\pm0.087$) exclude zero; seed by seed, ReLU recovered from more drifts than sigmoid in all five seeds, leaky ReLU in four, and tanh in three. Mean recovery times (2620--2725 steps) did not differ, as expected from the detector's timing. No activation is best on every measure. Figure~\ref{fig:activation} shows that every drift is followed by a sharp drop and a rebound; sigmoid's reward stays low (peaks of roughly 20--30\%) from about step 15{,}000, while the alternatives peak at roughly 35--45\%.
+
+\begin{figure}[tbp]
+  \centering
+  \figfile{figures/covertype/fig_activation_curves}{\linewidth}{4.5cm}{Export fig\_activation\_curves.pdf from the .qmd.}
+  \caption{Rolling reward on Forest Cover Type for each activation (mean over 5 seeds; bands are $\pm1$ standard deviation). Dashed red lines mark drifts; the dotted line is the random-action level.}
+  \label{fig:activation}
+\end{figure}
+
+\paragraph{Exploration.} Raising $\gamma$ gave no improvement: only $\gamma=0.01$ differs from the default (paired reward $-0.052\pm0.025$). $\gamma_{\text{model}}$ had little effect on reward (0.226--0.235); $\gamma_{\text{model}}=0.01$ had the highest recovery rate ($0.78\pm0.05$, paired $+0.08\pm0.12$) and was used for the combined conditions. Adding it raised tanh's recovery rate from 0.77 to 0.86 but lowered ReLU's from 0.88 to 0.79 and left leaky ReLU's unchanged, with similar rewards, so we cannot claim that it helps.
+
+\subsection{MNIST and Shuttle}
+\paragraph{MNIST} was by far the hardest dataset: mean reward 0.103--0.134 against 0.100 for random choice, and regret 86{,}570--89{,}614 of the about 90{,}000 expected from a random policy. The reward at recovery is only 0.112--0.135, so recoveries are mostly rebounds of a nearly random signal (random action has the same recovery rate, 0.44, as $\gamma=0.01$). Tanh stands out: tanh ($+0.018\pm0.012$) and tanh with $\gamma_{\text{model}}=\combgm$ ($+0.023\pm0.013$) are the only conditions whose reward gain excludes zero, both beat sigmoid in all five seeds, and tanh with $\gamma_{\text{model}}=\combgm$ has the only recovery gain that excludes zero ($+0.20\pm0.13$). The gains are small in absolute terms (about 0.02).
+
+\paragraph{Shuttle} shows rewards of 0.32--0.61 (random 0.143, majority class 0.79) and recovery rates of 0.86--0.96 in all but one condition. Tanh ($+0.215\pm0.169$) and tanh with $\gamma_{\text{model}}=\combgm$ ($+0.273\pm0.213$) are again the only conditions whose reward gain excludes zero, both beating sigmoid in all five seeds (mean rewards 0.549 and 0.607 against 0.334). ReLU and leaky ReLU have higher means (0.438, 0.407) but very wide intervals: the seeds differ strongly.
+
+\subsection{Learning Versus Drift: A Control Without Drift}\label{sec:control}
+Five conditions were also run without drift (Table~\ref{tab:stationary}). Mean rewards without drift ranged from 0.491 to 0.560 on Forest Cover Type, 0.224 to 0.582 on MNIST, and 0.581 to 0.893 on Shuttle; tanh reached 0.582 on MNIST and 0.893 on Shuttle. The model can therefore learn each dataset when the mapping is fixed, and the much lower rewards under drift (roughly half on Forest Cover Type and Shuttle, 0.108--0.121 on MNIST) reflect difficulty adapting within each 5{,}000-step cycle. The control also shows that the alternatives already exceed sigmoid without drift on Forest Cover Type (0.517--0.560 against 0.491), with gaps of similar size as under drift, so most of their advantage is better learning in general, and the evidence that they recover better from drift as such is weak.
+
+\begin{table}[tbp]
+  \caption{Control without drift (5 seeds; mean $\pm$ 95\% half-width). Reward is the mean rolling reward over steps 20{,}000 to the end of the first pass through the data, identical for both settings; drift cost is the paired difference (no drift minus drift, same seed).}
+  \label{tab:stationary}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lccc}
+    \toprule
+    Condition & No drift & With drift & Drift cost \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Forest Cover Type (random 0.143, largest class 0.488)}} \\
+    Sigmoid & $0.491\pm0.042$ & $0.207\pm0.028$ & $0.284\pm0.038$ \\
+    ReLU & $0.560\pm0.052$ & $0.282\pm0.098$ & $0.279\pm0.055$ \\
+    Tanh & $0.517\pm0.072$ & $0.269\pm0.102$ & $0.248\pm0.062$ \\
+    Leaky ReLU & $0.548\pm0.082$ & $0.313\pm0.081$ & $0.235\pm0.088$ \\
+    Tanh, $\gamma_{\text{model}}=\combgm$ & $0.517\pm0.069$ & $0.275\pm0.117$ & $0.243\pm0.120$ \\
+    \midrule
+    \multicolumn{4}{l}{\emph{MNIST (random 0.100, largest class 0.113)}} \\
+    Sigmoid & $0.224\pm0.146$ & $0.110\pm0.010$ & $0.114\pm0.140$ \\
+    ReLU & $0.260\pm0.106$ & $0.111\pm0.008$ & $0.149\pm0.104$ \\
+    Tanh & $0.582\pm0.208$ & $0.117\pm0.007$ & $0.465\pm0.207$ \\
+    Leaky ReLU & $0.328\pm0.241$ & $0.108\pm0.010$ & $0.220\pm0.233$ \\
+    Tanh, $\gamma_{\text{model}}=\combgm$ & $0.484\pm0.272$ & $0.121\pm0.005$ & $0.362\pm0.271$ \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Shuttle (random 0.143, largest class 0.786)}} \\
+    Sigmoid & $0.581\pm0.350$ & $0.302\pm0.155$ & $0.279\pm0.226$ \\
+    ReLU & $0.807\pm0.215$ & $0.417\pm0.252$ & $0.390\pm0.119$ \\
+    Tanh & $0.893\pm0.018$ & $0.510\pm0.113$ & $0.383\pm0.099$ \\
+    Leaky ReLU & $0.788\pm0.213$ & $0.384\pm0.229$ & $0.404\pm0.171$ \\
+    Tanh, $\gamma_{\text{model}}=\combgm$ & $0.889\pm0.040$ & $0.564\pm0.078$ & $0.325\pm0.050$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%--------------------------------------------------------------------
+\section{Comparison with Baselines}\label{sec:baseline-results}
+%--------------------------------------------------------------------
+\begin{table*}[tp]
+  \caption{NeuralBandit and the baselines (5 seeds; recovery rate, mean rolling reward, cumulative regret). The majority-class policy is an oracle. The best variant by reward is leaky ReLU on Forest Cover Type and tanh with $\gamma_{\text{model}}=\combgm$ on MNIST and Shuttle.}
+  \label{tab:baselines}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lccccccccc}
+    \toprule
+    & \multicolumn{3}{c}{Forest Cover Type} & \multicolumn{3}{c}{MNIST} & \multicolumn{3}{c}{Shuttle} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+    Method & Rate & Reward & Regret & Rate & Reward & Regret & Rate & Reward & Regret \\
+    \midrule
+    Random action & 0.39 & 0.144 & 85{,}662 & 0.44 & 0.099 & 90{,}057 & 0.37 & 0.143 & 85{,}749 \\
+    Majority class (oracle) & 0.34 & 0.486 & 51{,}311 & 0.42 & 0.112 & 88{,}740 & 0.42 & 0.787 & 21{,}408 \\
+    Context-free sliding window & 0.84 & 0.417 & 58{,}190 & 0.39 & 0.103 & 89{,}771 & 0.79 & 0.585 & 41{,}271 \\
+    LinUCB & 1.00 & 0.332 & 66{,}656 & 0.99 & 0.133 & 86{,}652 & 0.99 & 0.382 & 61{,}706 \\
+    Sliding-window LinUCB & 0.98 & 0.520 & 47{,}753 & 1.00 & 0.481 & 51{,}631 & 0.57 & 0.841 & 15{,}570 \\
+    \midrule
+    NeuralBandit, sigmoid (original) & 0.69 & 0.229 & 77{,}126 & 0.59 & 0.111 & 88{,}886 & 0.91 & 0.334 & 66{,}492 \\
+    NeuralBandit, best variant & 0.83 & 0.325 & 67{,}512 & 0.79 & 0.134 & 86{,}570 & 0.94 & 0.607 & 39{,}210 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Table~\ref{tab:baselines} compares NeuralBandit with the baselines, and Figure~\ref{fig:baselines} shows the reward over time on Forest Cover Type. NeuralBandit beats random action on all three datasets, but on MNIST only slightly (0.111--0.134 against 0.099). It does not beat simple baselines that forget old data: on Forest Cover Type a context-free sliding window earns 0.417 against at most 0.325 for any variant, and on Shuttle 0.585, about the same as the best variants (0.549 and 0.607). LinUCB without forgetting is comparable to NeuralBandit (0.332 against 0.325 at best; 0.133 against 0.134; 0.382 on Shuttle). The sliding-window LinUCB beats every variant on all three datasets (rewards 0.520, 0.481, and 0.841 against at most 0.325, 0.134, and 0.607; regrets about 47{,}800, 51{,}600, and 15{,}600 against about 67{,}500, 86{,}600, and 39{,}200). It exceeds the majority-class oracle on Forest Cover Type and Shuttle, so it uses the context, and it is the only method that learns MNIST under drift, which shows that MNIST can be learned within a cycle by a model that forgets. The gap between a linear model with and without a window (0.520 against 0.332 on Forest Cover Type) is larger than any difference among the NeuralBandit variants. NeuralBandit has no way to forget, which suggests that forgetting is the missing ingredient (Section~\ref{sec:limits}).
+
+\emph{Caveats.} The baselines were not tuned, and their 2{,}000-step window is shorter than the 5{,}000-step cycle, which favors forgetting. The oracle knows the drift. Recovery rates do not track quality (random action and the oracle have 0.34--0.44, and the best baseline on Shuttle has 0.57), so we rely on reward and regret.
+
+\begin{figure}[tbp]
+  \centering
+  \figfile{figures/covertype/fig_baseline_curves}{\linewidth}{4.5cm}{Export fig\_baseline\_curves.pdf (covertype) from the .qmd.}
+  \caption{Rolling reward on Forest Cover Type for NeuralBandit (sigmoid and tanh with $\gamma_{\text{model}}=\combgm$) and the baselines (mean over 5 seeds). The dotted line is the random-action level.}
+  \label{fig:baselines}
+\end{figure}
+
+%--------------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+%--------------------------------------------------------------------
+\paragraph{What the results suggest.} The alternative activations have higher mean reward than sigmoid on all three datasets, but paired comparisons give limited evidence that they improve recovery specifically; the clearest reward gains are leaky ReLU on Forest Cover Type and tanh on MNIST and Shuttle, and no activation is best on every measure. The exploration sweeps show no consistent improvement. These design changes produce smaller gains than a sliding window.
+
+\paragraph{Cumulative regret.} Regret, here the number of mistakes, is the standard bandit metric (Table~\ref{tab:baselines} and Figure~\ref{fig:regret}). On all three datasets, each of the three alternatives had a lower mean final regret than sigmoid. The paired reduction excludes zero for leaky ReLU on Forest Cover Type ($-9{,}613\pm8{,}606$) and for tanh and tanh with $\gamma_{\text{model}}=\combgm$ on MNIST ($-1{,}800\pm1{,}204$ and $-2{,}316\pm1{,}273$) and Shuttle ($-21{,}424\pm16{,}829$ and $-27{,}282\pm21{,}129$). On Forest Cover Type (Figure~\ref{fig:regret}) all curves rise roughly linearly and stay close to the random-policy line during the first 25{,}000 steps; the alternatives then fall steadily below sigmoid, ending at about 67{,}000--71{,}000 mistakes against 77{,}000, i.e., 17--21\% fewer mistakes than a random policy against 10\% for sigmoid, although the bands overlap.
+
+\begin{figure}[tbp]
+  \centering
+  \figfile{figures/covertype/fig_cumulative_regret}{\linewidth}{4.5cm}{Export fig\_cumulative\_regret.pdf (covertype) from the .qmd.}
+  \caption{Cumulative regret on Forest Cover Type (mean over 5 seeds; 95\% intervals). The dotted line is a random policy. Lower is better.}
+  \label{fig:regret}
+\end{figure}
+
+\paragraph{Possible explanations.} We did not measure hidden-unit activity or gradients, so these remain hypotheses. Sigmoid units are bounded in $(0,1)$ and saturate, which may slow learning after a mapping change~\cite{glorot2010,lecun1998backprop}; tanh is zero-centered with a larger maximum derivative, and ReLU and leaky ReLU do not saturate for positive inputs~\cite{nair2010,maas2013}. Tanh may also be more stable than unbounded activations when the importance weights (capped at 100) produce large updates. Leaky ReLU keeps a small gradient for negative inputs, but we found no consistent advantage over ReLU.
+
+%--------------------------------------------------------------------
+\section{Limitations and Future Work}\label{sec:limits}
+%--------------------------------------------------------------------
+\paragraph{Limitations.} Each condition uses five seeds, and intervals assume roughly normal variation; we applied no correction for multiple comparisons. We test one cyclic label-rotation schedule with a fixed interval, so the original mapping eventually returns, and MNIST and Shuttle rows are replayed after their first pass. The recovery metric detects a short-term rebound and random policies sometimes trigger it, so we rely on reward and regret. The baselines were not tuned, and their 2{,}000-step window is shorter than the known drift interval, which favors them. The no-drift control covers five conditions, and $\gamma$ and $\gamma_{\text{model}}$ were varied separately. Earlier single-seed pilot runs suggested larger effects that the final runs did not reproduce; the available run metadata do not identify the cause.
+
+\paragraph{Proposed extension: forgetting for NeuralBandit.} The baselines suggest that NeuralBandit needs a way to reduce the influence of observations collected under older reward mappings. We propose two mechanisms. \emph{EXP3 discounting:} every $R$ steps each selector weight moves toward the neutral value 1, $w_{k,m}\leftarrow 1+(1-\lambda)(w_{k,m}-1)$ with $\lambda\in[0,1]$; because the weights lie in $(0,1]$ and Eq.~\eqref{eq:pm} varies the probabilities by at most a factor $e$, we expect this alone to change little. \emph{Network window:} for each action we keep the interactions of the last $W$ steps and periodically rebuild its networks from them (from scratch or from a partial reset toward a fresh initialization), the neural counterpart of the sliding-window baselines. We have implemented both in the code but not evaluated them. A focused ablation would compare the original, EXP3 discounting only, the network window only, and both, against the same baselines, with the forgetting rate and window tuned on separate drift schedules and tested on unseen intervals and on gradual and non-cyclic drift.
+
+%--------------------------------------------------------------------
+\section{Conclusion}
+%--------------------------------------------------------------------
+We reproduced NeuralBandit and measured its recovery from 19 successive concept drifts on Forest Cover Type, MNIST, and Shuttle. ReLU, tanh, and leaky ReLU each earned more reward than sigmoid on every dataset, but most gains are within the uncertainty of five seeds, much of the advantage is general learning, tanh with $\gamma_{\text{model}}=\combgm$ was the strongest variant on MNIST and Shuttle, and the exploration rates mattered little. The main finding comes from the baselines: a sliding-window LinUCB earned more than every NeuralBandit variant on all three datasets (0.520, 0.481, and 0.841 against at most 0.325, 0.134, and 0.607), and a context-free sliding window beat every variant on Forest Cover Type. Explicit forgetting therefore matters more than the activation function or the exploration rates, and adding it to NeuralBandit is the natural next step. These conclusions rest on five seeds, one drift pattern, and untuned baselines.
+
+\section*{Reproducibility}
+The implementation, runner, baselines, and analysis report are at \url{https://github.com/adnanq2004/NeuralBandit}. Experiments use 100{,}000 steps, 19 drifts, seeds 123--127, a 5{,}000-step drift interval, and metrics logged every 500 steps; the README lists the commands. Experiments were conducted using Python 3.13.9 and R 4.6.1.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

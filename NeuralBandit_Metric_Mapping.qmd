@@ -1,0 +1,790 @@
+---
+title: "NeuralBandit Metric Mapping"
+format: pdf
+execute:
+  echo: false
+  warning: false
+  message: false
+  fig-width: 9
+  fig-height: 5
+---
+
+This report compares NeuralBandit3 experiments and measures how often the model
+recovers after each simulated concept drift. The analysis is organized into four
+steps: load the experiment results, identify recovery events, summarize results
+across seeds, and visualize reward and recovery patterns.
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(knitr)
+
+# Experiment settings ---------------------------------------------------------
+# Update these values when the experiment setup changes.
+
+DRIFT_EVERY <- 5000       # Number of training steps between simulated drifts
+LOG_EVERY   <- 500        # Number of training steps between logged rows (set in the Python script)
+N_UP        <- 3          # Number of consecutive reward increases required for recovery
+
+# Dataset selection -----------------------------------------------------------
+# The dataset is chosen when the report is rendered, using an environment variable:
+#   Mac/Linux:   NB_DATASET=letter quarto render <this file> --output report_letter.pdf
+#   PowerShell:  $env:NB_DATASET="letter"; quarto render <this file> --output report_letter.pdf
+# If NB_DATASET is not set, the covertype results are analyzed.
+
+DATASET <- Sys.getenv("NB_DATASET", "shuttle")
+
+# Number of actions (classes) in each dataset. Add a line here for any new dataset.
+N_ACTIONS_BY_DATASET <- c(
+  covertype     = 7,
+  mnist         = 10,
+  fashion_mnist = 10,
+  letter        = 26,
+  shuttle       = 7,
+  pendigits     = 10,
+  satimage      = 6,
+  digits        = 10
+)
+if (!DATASET %in% names(N_ACTIONS_BY_DATASET)) {
+  stop("Unknown dataset '", DATASET, "'. Add it to N_ACTIONS_BY_DATASET or use one of: ",
+       paste(names(N_ACTIONS_BY_DATASET), collapse = ", "))
+}
+N_ACTIONS <- N_ACTIONS_BY_DATASET[[DATASET]]
+
+CHANCE      <- 1 / N_ACTIONS  # Expected reward from choosing randomly among the actions
+
+# Folders ---------------------------------------------------------------------
+# run_experiments.py writes results/<dataset>/<condition>_seed<seed>.csv.
+# The summary tables saved by this report go to analysis/<dataset>/.
+
+RESULTS_DIR <- file.path("results", DATASET)
+OUT_DIR     <- file.path("analysis", DATASET)
+FIG_DIR     <- file.path("figures", DATASET)  # PDF figures for the paper are saved here
+dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
+dir.create(FIG_DIR, recursive = TRUE, showWarnings = FALSE)
+
+# Set to TRUE to add the long appendix with one plot and table per condition.
+SHOW_SINGLE_RUNS <- FALSE
+
+# Experiment names ------------------------------------------------------------
+# The names on the left must match the condition part of each CSV filename:
+# <condition>_seed<seed>.csv. The names on the right appear in tables and plots.
+
+condition_labels <- c(
+  sigmoid_default = "Sigmoid (default)",
+  relu            = "ReLU",
+  tanh            = "Tanh",
+  leaky_relu      = "Leaky ReLU",
+  `gamma_0.01`    = "gamma = 0.01",
+  `gamma_0.05`    = "gamma = 0.05",
+  `gamma_0.10`    = "gamma = 0.10",
+  `gm_0.01`       = "gamma_model = 0.01",
+  `gm_0.05`       = "gamma_model = 0.05",
+  `gm_0.20`       = "gamma_model = 0.20",
+  `gm_0.30`       = "gamma_model = 0.30",
+  `relu_gm_0.01`  = "ReLU + gamma_model = 0.01",
+  `tanh_gm_0.01`  = "Tanh + gamma_model = 0.01",
+  `leaky_gm_0.01` = "Leaky ReLU + gamma_model = 0.01",
+  # Baselines (run with run_experiments.py --baselines)
+  baseline_random        = "Random action",
+  baseline_majority      = "Majority class (oracle)",
+  baseline_windowed      = "Context-free sliding window",
+  baseline_linucb        = "LinUCB",
+  baseline_linucb_window = "Sliding-window LinUCB",
+  # Forgetting variants (run with run_experiments.py --forgetting)
+  `fg_exp3_0.50`     = "EXP3 discounting (0.5)",
+  fg_net_2000        = "Network window 2,000",
+  fg_net_5000        = "Network window 5,000",
+  fg_net_2000_soft   = "Network window 2,000 (soft reset)",
+  fg_both_2000       = "Window 2,000 + EXP3 discounting"
+)
+
+# Plot groups -----------------------------------------------------------------
+# Each group produces one rolling-reward plot. The default experiment uses
+# gamma = 0.005 and gamma_model = 0.10.
+
+# Conditions compared with the baselines in the paper (shown only if they exist)
+baseline_group <- c("sigmoid_default", "tanh_gm_0.01", "fg_net_2000", "fg_net_5000",
+                    "baseline_windowed", "baseline_linucb_window", "baseline_random", "baseline_majority")
+
+groups <- list(
+  "Activation functions"      = c("sigmoid_default", "relu", "tanh", "leaky_relu"),
+  "Per-step exploration (gamma; default = 0.005)" =
+    c("sigmoid_default", "gamma_0.01", "gamma_0.05", "gamma_0.10"),
+  "Configuration exploration (gamma_model; default = 0.10)" =
+    c("gm_0.01", "gm_0.05", "sigmoid_default", "gm_0.20", "gm_0.30"),
+  "Combined settings"         =
+    c("relu", "relu_gm_0.01", "tanh", "tanh_gm_0.01", "leaky_relu", "leaky_gm_0.01"),
+  "Baselines" = baseline_group
+)
+
+# File names for the saved figure of each group (saved in FIG_DIR as PDF).
+group_files <- c(
+  "Activation functions" = "fig_activation_curves",
+  "Per-step exploration (gamma; default = 0.005)" = "fig_gamma_curves",
+  "Configuration exploration (gamma_model; default = 0.10)" = "fig_gammamodel_curves",
+  "Combined settings" = "fig_combined_curves",
+  "Baselines" = "fig_baseline_curves"
+)
+
+# Conditions shown in the recovery-dynamics figures. The exploration sweeps overlap with
+# the default, so only the activation and combined conditions are compared there.
+dyn_conds <- c("sigmoid_default", "relu", "tanh", "leaky_relu", "tanh_gm_0.01", "leaky_gm_0.01")
+```
+
+**Dataset analyzed:** `r DATASET` (`r N_ACTIONS` actions, so random choice earns a reward of 1/`r N_ACTIONS`).
+
+```{r}
+#| label: functions
+
+# Helper functions ------------------------------------------------------------
+
+# Read one experiment file and put its rows in training-step order.
+read_run <- function(file) {
+  read_csv(file, show_col_types = FALSE) %>%
+    arrange(step) %>%
+    mutate(drift_event = as.logical(drift_event))
+}
+
+# Return TRUE when the most recent n changes in x are all positive.
+# For example, n = 3 requires three increases in a row.
+run_of_rises <- function(x, n) {
+  up  <- c(FALSE, diff(x) > 0)
+  out <- up
+  if (n > 1) for (k in 1:(n - 1)) out <- out & dplyr::lag(up, k, default = FALSE)
+  out
+}
+
+# Find the first recovery point after each drift in one experiment run.
+#
+# Recovery rule:
+#   1. Start looking immediately after a drift.
+#   2. Stop looking when the next drift occurs.
+#   3. Mark recovery when rolling reward has increased N_UP times consecutively.
+#
+# With post_drift_only = TRUE, all increases must occur after the drift. The
+# drift row is used as the starting value for measuring the first increase.
+# A drift on the final recorded step is excluded because there is no time to
+# observe a recovery after it.
+detect_recoveries <- function(metrics, n_up = N_UP, post_drift_only = TRUE) {
+  last_step    <- max(metrics$step)
+  drift_points <- metrics %>% filter(drift_event) %>% pull(step) %>% sort()
+  drift_points <- drift_points[drift_points < last_step]
+  next_drifts  <- c(drift_points[-1], Inf)
+
+  if (!post_drift_only) {
+    metrics <- metrics %>% mutate(signal = run_of_rises(rolling_reward, n_up))
+  }
+
+  map2_dfr(drift_points, next_drifts, function(d, nb) {
+    pre_drift_reward <- metrics$rolling_reward[metrics$step == d][1]
+
+    if (post_drift_only) {
+      # segment starts at the drift row, which serves as the baseline for the first rise
+      seg <- metrics %>% filter(step >= d, step < nb)
+      seg$signal <- run_of_rises(seg$rolling_reward, n_up)
+      cand <- seg %>% filter(step > d, signal)
+    } else {
+      cand <- metrics %>% filter(step > d, step < nb, signal)
+    }
+
+    found <- nrow(cand) > 0
+    tibble(
+      drift_step       = d,
+      recovered        = found,
+      recovery_step    = if (found) cand$step[1] else NA_real_,
+      rolling_reward   = if (found) cand$rolling_reward[1] else NA_real_,
+      pre_drift_reward = pre_drift_reward
+    )
+  }) %>%
+    mutate(
+      recovery_time = recovery_step - drift_step,
+      above_chance  = rolling_reward > CHANCE   # NA when not recovered
+    )
+}
+
+# Draw the rolling reward for one run and mark drift and recovery points.
+plot_run <- function(metrics, rec, title) {
+  ggplot(metrics, aes(x = step, y = rolling_reward)) +
+    geom_line(linewidth = 0.8) +
+    geom_hline(yintercept = CHANCE, linetype = "dotted", color = "grey40") +
+    geom_vline(xintercept = metrics$step[metrics$drift_event],
+               linetype = "dashed", color = "red", linewidth = 0.6) +
+    geom_vline(xintercept = rec$recovery_step[rec$recovered],
+               linetype = "dotted", color = "blue", linewidth = 0.6) +
+    labs(title = title,
+         subtitle = paste0("Red = concept drift | Blue = detected recovery | Grey = random-action level (1/", N_ACTIONS, ")"),
+         x = "Training steps", y = "Rolling reward") +
+    scale_y_continuous(limits = c(0, 1), labels = scales::percent) +
+    theme_minimal()
+}
+
+# Save a plot as a PDF in FIG_DIR (sizes are in inches; 7 wide = full page width in the
+# paper, 3.4 wide = one column).
+save_fig <- function(plot, name, width, height) {
+  ggsave(file.path(FIG_DIR, paste0(name, ".pdf")), plot, width = width, height = height)
+}
+
+# Compact theme for the figures saved for the paper. Titles are left out because the
+# paper's figure captions replace them.
+theme_paper <- function() {
+  theme_minimal(base_size = 9) +
+    theme(
+      legend.position = "bottom",
+      legend.title = element_blank(),
+      panel.grid.minor = element_blank()
+    )
+}
+
+# Calculate the 95% confidence-interval half-width across seeds.
+# The t distribution is used because the number of seeds is usually small.
+ci95 <- function(x) {
+  x <- x[!is.na(x)]
+  n <- length(x)
+  if (n < 2) return(NA_real_)
+  qt(0.975, n - 1) * sd(x) / sqrt(n)
+}
+```
+
+## Load experiment results
+
+The file name identifies both the experimental condition and the random seed.
+The code below builds an index of the available CSV files before reading them.
+
+```{r}
+#| label: load
+
+result_files <- list.files(
+  RESULTS_DIR,
+  pattern = "_seed[0-9]+\\.csv$",
+  full.names = TRUE
+)
+
+run_index <- tibble(file = result_files) %>%
+  mutate(
+    condition = sub("_seed[0-9]+\\.csv$", "", basename(file)),
+    seed = as.integer(
+      sub(".*_seed([0-9]+)\\.csv$", "\\1", basename(file))
+    )
+  )
+
+if (nrow(run_index) == 0) stop("No result files found in '", RESULTS_DIR, "'. Run run_experiments.py first.")
+
+unknown <- setdiff(unique(run_index$condition), names(condition_labels))
+if (length(unknown) > 0) stop("Add these conditions to condition_labels: ", paste(unknown, collapse = ", "))
+
+runs <- run_index %>% mutate(metrics = map(file, read_run))
+
+cond_label <- function(x) factor(unname(condition_labels[x]), levels = unname(condition_labels))
+
+# Sanity check: every condition should have the same seeds and the same run length.
+run_index %>%
+  mutate(steps = map_dbl(runs$metrics, ~ max(.x$step))) %>%
+  group_by(condition) %>%
+  summarise(seeds = n(), min_steps = min(steps), max_steps = max(steps), .groups = "drop") %>%
+  mutate(condition = condition_labels[condition]) %>%
+  kable(caption = "Runs found per condition (check: same number of seeds and steps everywhere).")
+```
+
+## Identify recovery events
+
+Recovery is evaluated separately for each drift in each run. The resulting
+`recoveries` data contains one row per drift event, including events where no
+recovery was detected.
+
+```{r}
+#| label: recoveries
+
+recoveries <- runs %>%
+  mutate(rec = map(metrics, detect_recoveries)) %>%
+  select(condition, seed, rec) %>%
+  unnest(rec)
+
+per_run <- recoveries %>%
+  group_by(condition, seed) %>%
+  summarise(
+    drifts                  = n(),
+    recovered               = sum(recovered),
+    recovery_rate           = recovered / drifts,
+    mean_recovery_time      = mean(recovery_time, na.rm = TRUE),
+    mean_reward_at_recovery = mean(rolling_reward, na.rm = TRUE),
+    recoveries_below_chance = sum(!above_chance, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  left_join(
+    runs %>%
+      mutate(
+        mean_rolling_reward   = map_dbl(metrics, ~ mean(.x$rolling_reward)),
+        final_cumulative_regret = map_dbl(metrics, ~ dplyr::last(.x$cumulative_regret))
+      ) %>%
+      select(condition, seed, mean_rolling_reward, final_cumulative_regret),
+    by = c("condition", "seed")
+  )
+
+by_condition <- per_run %>%
+  group_by(condition) %>%
+  summarise(
+    n_seeds = n(),
+    across(
+      c(recovery_rate, mean_recovery_time, mean_reward_at_recovery,
+        mean_rolling_reward, final_cumulative_regret),
+      list(mean = ~ mean(.x, na.rm = TRUE), ci95 = ci95),
+      .names = "{.col}__{.fn}"
+    ),
+    .groups = "drop"
+  ) %>%
+  mutate(condition = cond_label(condition)) %>%
+  arrange(condition)
+
+write_csv(recoveries, file.path(OUT_DIR, "recoveries_all_runs.csv"))
+write_csv(per_run, file.path(OUT_DIR, "summary_per_run.csv"))
+write_csv(by_condition, file.path(OUT_DIR, "summary_by_condition.csv"))
+```
+
+## Summary across seeds
+
+The table reports the mean and 95% confidence half-width (t distribution) over seeds. Recovery rate is the fraction of
+drifts with a detected recovery; a drift on the final step is excluded.
+
+```{r}
+#| label: summary-table
+by_condition %>%
+  transmute(
+    Condition = condition,
+    Seeds = n_seeds,
+    `Recovery rate` = sprintf("%.2f ± %.2f", recovery_rate__mean, recovery_rate__ci95),
+    `Mean recovery time` = sprintf("%.0f ± %.0f", mean_recovery_time__mean, mean_recovery_time__ci95),
+    `Reward at recovery` = sprintf("%.3f ± %.3f", mean_reward_at_recovery__mean, mean_reward_at_recovery__ci95),
+    `Mean rolling reward` = sprintf("%.3f ± %.3f", mean_rolling_reward__mean, mean_rolling_reward__ci95),
+    `Cumulative regret (mistakes)` = sprintf("%.0f ± %.0f", final_cumulative_regret__mean, final_cumulative_regret__ci95)
+  ) %>%
+  kable()
+```
+
+## Paired differences from the default
+
+Every condition receives the same data order for a given seed, so conditions can be
+compared seed by seed. Each value is the mean difference from the sigmoid default with
+a 95% confidence half-width. Higher recovery rate and reward, and lower regret, are
+better than the default.
+
+```{r}
+#| label: paired
+
+# The default condition's results for each seed.
+default_results <- per_run %>%
+  filter(condition == "sigmoid_default") %>%
+  select(
+    seed,
+    default_rate   = recovery_rate,
+    default_reward = mean_rolling_reward,
+    default_regret = final_cumulative_regret
+  )
+
+# Subtract the default from every other condition, seed by seed, then average.
+paired <- per_run %>%
+  filter(condition != "sigmoid_default") %>%
+  left_join(default_results, by = "seed") %>%
+  mutate(
+    diff_rate   = recovery_rate - default_rate,
+    diff_reward = mean_rolling_reward - default_reward,
+    diff_regret = final_cumulative_regret - default_regret
+  ) %>%
+  group_by(condition) %>%
+  summarise(
+    across(
+      c(diff_rate, diff_reward, diff_regret),
+      list(mean = ~ mean(.x), ci95 = ci95),
+      .names = "{.col}__{.fn}"
+    ),
+    .groups = "drop"
+  ) %>%
+  mutate(condition = cond_label(condition)) %>%
+  arrange(condition)
+
+write_csv(paired, file.path(OUT_DIR, "paired_vs_default.csv"))
+
+paired %>%
+  transmute(
+    Condition = condition,
+    `Recovery rate` = sprintf("%+.2f ± %.2f", diff_rate__mean, diff_rate__ci95),
+    `Mean rolling reward` = sprintf("%+.3f ± %.3f", diff_reward__mean, diff_reward__ci95),
+    `Cumulative regret` = sprintf("%+.0f ± %.0f", diff_regret__mean, diff_regret__ci95)
+  ) %>%
+  kable()
+```
+
+## Paired differences of the forgetting variants
+
+Each forgetting variant is compared with tanh with gamma_model = 0.01 (the variant it is built on) using the same seed.
+This chunk produces output only if forgetting runs exist (`run_experiments.py --forgetting`).
+
+```{r}
+#| label: paired-forgetting
+
+ref_fg <- per_run %>%
+  filter(condition == "tanh_gm_0.01") %>%
+  select(seed, ref_rate = recovery_rate, ref_reward = mean_rolling_reward,
+         ref_regret = final_cumulative_regret)
+
+paired_fg <- per_run %>%
+  filter(grepl("^fg_", condition)) %>%
+  left_join(ref_fg, by = "seed") %>%
+  mutate(
+    diff_rate   = recovery_rate - ref_rate,
+    diff_reward = mean_rolling_reward - ref_reward,
+    diff_regret = final_cumulative_regret - ref_regret
+  ) %>%
+  group_by(condition) %>%
+  summarise(
+    across(c(diff_rate, diff_reward, diff_regret),
+           list(mean = ~ mean(.x), ci95 = ci95), .names = "{.col}__{.fn}"),
+    .groups = "drop"
+  ) %>%
+  mutate(condition = cond_label(condition)) %>%
+  arrange(condition)
+
+if (nrow(paired_fg) > 0) {
+  write_csv(paired_fg, file.path(OUT_DIR, "paired_forgetting_vs_tanh_gm.csv"))
+  paired_fg %>%
+    transmute(
+      Condition = condition,
+      `Recovery rate` = sprintf("%+.2f ± %.2f", diff_rate__mean, diff_rate__ci95),
+      `Mean rolling reward` = sprintf("%+.3f ± %.3f", diff_reward__mean, diff_reward__ci95),
+      `Cumulative regret` = sprintf("%+.0f ± %.0f", diff_regret__mean, diff_regret__ci95)
+    ) %>%
+    kable()
+}
+```
+
+## Rolling reward by experiment
+
+Each line is the mean rolling reward across seeds for one condition. Shaded
+bands show one standard deviation across seeds. Dashed red lines are drifts and
+the dotted grey line is the random-action level (1/`r N_ACTIONS`).
+
+```{r}
+#| label: curves
+
+# First calculate the mean and standard deviation at each training step.
+curve_summary <- runs %>%
+  select(condition, seed, metrics) %>%
+  unnest(metrics) %>%
+  # Drop the first logged row (step 1): its "rolling reward" is a single 0/1 reward,
+  # which would draw a misleading spike at the left edge of every plot.
+  filter(step >= LOG_EVERY) %>%
+  group_by(condition, step) %>%
+  summarise(
+    mean = mean(rolling_reward, na.rm = TRUE),
+    sd = sd(rolling_reward, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(label = cond_label(condition))
+max_step <- max(curve_summary$step)
+drift_steps <- seq(DRIFT_EVERY, max_step - 1, by = DRIFT_EVERY)
+
+# Make one plot for each experiment group defined in the setup section.
+for (group_name in names(groups)) {
+
+  selected_conditions <- groups[[group_name]]
+
+  # Skip groups whose conditions were not run on this dataset (for example, the
+  # exploration sweeps, which are only run on covertype).
+  if (sum(selected_conditions %in% unique(runs$condition)) < 2) next
+
+  plot_data <- curve_summary %>%
+    filter(condition %in% selected_conditions)
+
+  p <- plot_data %>%
+    ggplot(aes(x = step, y = mean, color = label, fill = label)) +
+    geom_ribbon(
+      aes(
+        ymin = pmax(mean - sd, 0),
+        ymax = pmin(mean + sd, 1)
+      ),
+      alpha = 0.07,
+      color = NA
+    ) +
+    geom_line(linewidth = 1.1) +
+    geom_vline(
+      xintercept = drift_steps,
+      linetype = "dashed",
+      color = "red",
+      linewidth = 0.5,
+      alpha = 0.5
+    ) +
+    geom_hline(
+      yintercept = CHANCE,
+      linetype = "dotted",
+      color = "grey40"
+    ) +
+    scale_color_viridis_d(option = "D", end = 0.85) +
+    scale_fill_viridis_d(option = "D", end = 0.85) +
+    scale_x_continuous(
+      breaks = seq(0, max_step, by = DRIFT_EVERY),
+      labels = scales::label_number(
+        scale = 1 / 1000,
+        suffix = "k"
+      )
+    ) +
+    scale_y_continuous(
+      breaks = seq(0, 1, by = 0.2),
+      labels = scales::percent
+    ) +
+    coord_cartesian(ylim = c(0, 1)) +
+    labs(
+      title = paste("Rolling reward:", group_name),
+      subtitle = "Shaded regions = ±1 SD across seeds | Red dashed lines = concept drift",
+      x = "Training steps",
+      y = "Mean rolling reward",
+      color = NULL,
+      fill = NULL
+    ) +
+    theme_minimal(base_size = 12) +
+    theme(
+      legend.position = "bottom",
+      legend.text = element_text(size = 9),
+      legend.key.width = unit(1.5, "cm"),
+      panel.grid.minor = element_blank(),
+      plot.title = element_text(face = "bold")
+    ) +
+    guides(fill = "none", color = guide_legend(ncol = 2))
+  print(p)
+
+  # Save a title-free version for the paper (3.4 x 3.0 inches, one column).
+  save_fig(
+    p + labs(title = NULL, subtitle = NULL) + theme_paper(),
+    group_files[[group_name]],
+    width = 3.4, height = 3.0   # single-column width in the paper
+  )
+}
+```
+
+## Cumulative regret
+
+Cumulative regret is the number of mistakes made so far. Each line is the mean over seeds
+with a 95% confidence band; the dotted line is the expected regret of a random policy.
+
+```{r}
+#| label: cumulative-regret
+#| fig-height: 3.5
+
+regret_curve <- runs %>%
+  select(condition, seed, metrics) %>%
+  unnest(metrics) %>%
+  filter(step >= LOG_EVERY, condition %in% dyn_conds) %>%
+  group_by(condition, step) %>%
+  summarise(
+    mean = mean(cumulative_regret),
+    ci = ci95(cumulative_regret),
+    .groups = "drop"
+  ) %>%
+  mutate(label = cond_label(condition))
+
+p_regret <- ggplot(regret_curve, aes(x = step, y = mean, color = label, fill = label)) +
+  geom_ribbon(aes(ymin = mean - ci, ymax = mean + ci), alpha = 0.12, color = NA) +
+  geom_line(linewidth = 0.7) +
+  # Expected regret of choosing actions uniformly at random: (1 - 1/K) mistakes per step
+  geom_abline(slope = 1 - CHANCE, intercept = 0, linetype = "dotted", color = "grey40") +
+  scale_color_viridis_d(option = "D", end = 0.85) +
+  scale_fill_viridis_d(option = "D", end = 0.85) +
+  scale_x_continuous(
+    breaks = seq(0, 100000, by = 25000),
+    labels = function(x) paste0(x / 1000, "k")
+  ) +
+  scale_y_continuous(labels = scales::comma) +
+  # Wrap long condition names so the legend fits inside the 3.4-inch figure
+  scale_color_viridis_d(
+    option = "D", end = 0.85,
+    labels = function(x) stringr::str_wrap(x, width = 16)
+  ) +
+  guides(color = guide_legend(ncol = 2), fill = "none") +
+  labs(x = "Training steps", y = "Cumulative regret") +
+  theme_paper() +
+  theme(legend.text = element_text(size = 6.5), legend.key.width = unit(0.5, "cm"))
+
+print(p_regret)
+save_fig(p_regret, "fig_cumulative_regret", width = 3.4, height = 2.8)
+```
+
+## Recovery dynamics
+
+Two views of how the model responds to drifts, for the activation and combined
+conditions. Bands are 95% confidence intervals across seeds.
+
+- **Panel (a):** rolling reward as a function of the number of steps since the drift,
+  averaged over all drifts and then over seeds. It shows how deep the drop is and how
+  quickly the reward rebounds.
+- **Panel (b):** rolling reward just before each drift, by drift number. It shows
+  whether the reward reached at the end of each cycle declines over the run.
+
+```{r}
+#| label: dynamics
+#| fig-height: 3.5
+
+# (a) Response after a drift ---------------------------------------------------
+# For each run and each drift, collect the rolling reward in the cycle that follows
+# it, labelled by the number of steps since the drift.
+post_drift <- runs %>%
+  mutate(cycle_rows = map(metrics, function(m) {
+    drift_steps_in_run <- m$step[m$drift_event]
+    drift_steps_in_run <- drift_steps_in_run[drift_steps_in_run < max(m$step)]
+    map_dfr(drift_steps_in_run, function(d) {
+      m %>%
+        filter(step >= d, step < d + DRIFT_EVERY) %>%
+        transmute(drift_step = d, since = step - d, rolling_reward)
+    })
+  })) %>%
+  select(condition, seed, cycle_rows) %>%
+  unnest(cycle_rows)
+
+# Average over the drifts within each seed first, then summarize across seeds.
+post_curve <- post_drift %>%
+  group_by(condition, seed, since) %>%
+  summarise(seed_mean = mean(rolling_reward), .groups = "drop") %>%
+  group_by(condition, since) %>%
+  summarise(mean = mean(seed_mean), ci = ci95(seed_mean), .groups = "drop") %>%
+  filter(condition %in% dyn_conds) %>%
+  mutate(label = cond_label(condition))
+
+p_post <- ggplot(post_curve, aes(x = since, y = mean, color = label, fill = label)) +
+  geom_ribbon(aes(ymin = pmax(mean - ci, 0), ymax = mean + ci), alpha = 0.12, color = NA) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 1) +
+  geom_hline(yintercept = CHANCE, linetype = "dotted", color = "grey40") +
+  scale_color_viridis_d(option = "D", end = 0.85) +
+  scale_fill_viridis_d(option = "D", end = 0.85) +
+  scale_x_continuous(breaks = seq(0, DRIFT_EVERY, by = 1000)) +
+  scale_y_continuous(labels = scales::percent) +
+  coord_cartesian(ylim = c(0, 0.6)) +
+  guides(color = guide_legend(nrow = 3), fill = "none") +
+  labs(x = "Steps since drift", y = "Rolling reward") +
+  theme_paper()
+
+print(p_post)
+save_fig(p_post, "fig_post_drift_response", width = 3.4, height = 2.8)
+
+# (b) Reward at the end of each cycle -------------------------------------------
+# pre_drift_reward is the rolling reward at the step where each drift happens.
+end_of_cycle <- recoveries %>%
+  filter(condition %in% dyn_conds) %>%
+  group_by(condition, drift_step) %>%
+  summarise(mean = mean(pre_drift_reward), ci = ci95(pre_drift_reward), .groups = "drop") %>%
+  mutate(label = cond_label(condition))
+
+p_end <- ggplot(end_of_cycle, aes(x = drift_step / 1000, y = mean, color = label, fill = label)) +
+  geom_ribbon(aes(ymin = pmax(mean - ci, 0), ymax = mean + ci), alpha = 0.10, color = NA) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 1) +
+  geom_hline(yintercept = CHANCE, linetype = "dotted", color = "grey40") +
+  scale_color_viridis_d(option = "D", end = 0.85) +
+  scale_fill_viridis_d(option = "D", end = 0.85) +
+  scale_x_continuous(breaks = seq(5, 95, by = 10)) +
+  scale_y_continuous(labels = scales::percent) +
+  coord_cartesian(ylim = c(0, 0.6)) +
+  guides(color = guide_legend(nrow = 3), fill = "none") +
+  labs(x = "Drift (thousand steps)", y = "Rolling reward just before the drift") +
+  theme_paper()
+
+print(p_end)
+save_fig(p_end, "fig_end_of_cycle", width = 3.4, height = 2.8)
+```
+
+## Recovery map
+
+Each tile shows the fraction of seeds in which each drift was recovered (1 = every seed).
+
+```{r}
+#| label: recovery-map
+#| fig-height: 5.5
+
+p_map <- recoveries %>%
+  group_by(condition, drift_step) %>%
+  summarise(frac = mean(recovered), .groups = "drop") %>%
+  mutate(label = forcats::fct_rev(cond_label(condition))) %>%
+  ggplot(aes(x = factor(drift_step / 1000), y = label, fill = frac)) +
+  geom_tile(color = "white") +
+  scale_fill_viridis_c(limits = c(0, 1), labels = scales::percent) +
+  labs(x = "Drift (thousand steps)", y = NULL, fill = "Seeds recovered",
+       title = "Recovery by drift and condition") +
+  theme_minimal()
+
+print(p_map)
+
+# Save a title-free, compact version for the paper (7 x 4 inches).
+save_fig(
+  p_map + labs(title = NULL) + theme_minimal(base_size = 9),
+  "fig_recovery_map",
+  width = 7, height = 4
+)
+```
+
+## Single-run plots for the paper
+
+Saves a title-free plot of one run (the first available seed) for the conditions shown in the
+paper's figures, as `figures/<dataset>/seed<seed>_<condition>.pdf`.
+
+```{r}
+#| label: save-seed-plots
+#| include: false
+
+paper_seed <- min(runs$seed)
+paper_single_runs <- c("sigmoid_default", "relu", "tanh", "leaky_relu", "tanh_gm_0.01")
+
+for (cond in paper_single_runs) {
+  i <- which(runs$condition == cond & runs$seed == paper_seed)
+  if (length(i) == 0) next
+  rec <- detect_recoveries(runs$metrics[[i]])
+  p_single <- plot_run(runs$metrics[[i]], rec, title = NULL) +
+    labs(title = NULL, subtitle = NULL) +
+    theme_paper()
+  save_fig(p_single, paste0("seed", paper_seed, "_", cond), width = 3.4, height = 2.4)
+}
+```
+
+## Appendix: individual runs
+
+The appendix displays the first available seed for each condition. These plots
+make it possible to inspect individual runs rather than relying only on averages
+across seeds. It is long, so it is only included when `SHOW_SINGLE_RUNS <- TRUE` in
+the setup section.
+
+```{r}
+#| label: single-runs
+#| fig-height: 4
+#| eval: !expr SHOW_SINGLE_RUNS
+
+first_seed <- min(runs$seed)
+
+for (condition_name in names(condition_labels)) {
+
+  # Find this condition's run for the first seed.
+  run_index_for_condition <- which(
+    runs$condition == condition_name & runs$seed == first_seed
+  )
+
+  # Skip conditions that do not have this seed.
+  if (length(run_index_for_condition) == 0) next
+
+  run_metrics <- runs$metrics[[run_index_for_condition]]
+  recovery_results <- detect_recoveries(run_metrics)
+
+  run_title <- paste0(
+    condition_labels[[condition_name]],
+    " (seed ", first_seed, ")"
+  )
+
+  print(plot_run(run_metrics, recovery_results, run_title))
+
+  recovery_table <- recovery_results %>%
+    select(
+      drift_step,
+      recovered,
+      recovery_step,
+      recovery_time,
+      rolling_reward
+    )
+
+  print(kable(recovery_table))
+}
+```

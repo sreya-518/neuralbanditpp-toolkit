@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.partial
+.DS_Store
+.Rproj.user/
+.quarto/
+*_files/
+*_cache/
+# rendered reports and LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
