@@ -1,0 +1,45 @@
+# Market data and generated datasets
+data/
+*.dbn
+*.dbn.zst
+*.npy
+*.npz
+*.parquet
+
+# Model checkpoints
+models/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+secrets.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Generated experiment outputs
+results/executed_notebooks/
+results/final_held_out_2025/
